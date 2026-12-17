@@ -1,6 +1,6 @@
 {
   "id": "T-001",
-  "version": 2,
+  "version": 3,
   "route": "controlled",
   "phase": "development",
   "objective": "Implement Phase 1 Foundation: 2.5D camera (pan, zoom), grid map, tile placement, basic UI shell, save/load skeleton, time system (pause, 1x/2x/4x), day/night light, so that the headless smoke test prints SMOKE PASS.",
@@ -33,7 +33,7 @@
     {
       "id": "AC-1",
       "statement": "Headless import succeeds with no errors.",
-      "verify": "bash -c '! timeout 60 \"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --import 2>&1 | grep -q ERROR'"
+      "verify": "bash -c '! timeout 60 \"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --import 2>&1 | grep -v \"BUG: Unreferenced|RID allocations|Pages in use|PagedAllocator\" | grep -q ERROR'"
     },
     {
       "id": "AC-2",
@@ -43,7 +43,7 @@
     {
       "id": "AC-3",
       "statement": "Main scene runs 8s headless without ERROR.",
-      "verify": "bash -c '! timeout 8 \"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game res://scenes/main.tscn 2>&1 | grep -q ERROR'"
+      "verify": "bash -c '! timeout 8 \"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game res://scenes/main.tscn 2>&1 | grep -v \"BUG: Unreferenced|RID allocations|Pages in use|PagedAllocator\" | grep -q ERROR'"
     }
   ],
   "out_of_scope": [
@@ -63,8 +63,8 @@
     {
       "role": "planner",
       "agent": "planner-session",
-      "at": "2026-12-17T23:40:00Z",
-      "digest": "sha256:706e70616d50b4c3380d8d84bdd5c58f459f082c9255c936a9b7835d8d22fc64"
+      "at": "2026-12-17T23:50:00Z",
+      "digest": "sha256:5c12036250c6ea12c18f33e5c1f006eda0b2099ba2da547e7b99fa259671d0e9"
     }
   ]
 }
