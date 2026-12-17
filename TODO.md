@@ -11,8 +11,8 @@
 - Game name: Royaume (D-003).
 
 ## Proposals
-- 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session)
-- Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session)
+- 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session) — planned: ROADMAP Phase 6, SYSTEMS.md §5.
+- Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — planned: ROADMAP Phase 12, SYSTEMS.md §12.
 
 ## Done log
 - T-002 (passerbys travel the road) accepted. Smoke PASS. Low findings F-001, F-002 noted.
@@ -20,3 +20,6 @@
 - T-004 (income from passerbys) accepted. Phase 2 exit check met. Smoke PASS. Low findings F-005, F-006 noted.
 - Contract verify commands tightened to grep -w (T-002/T-003/T-004 v2, D-004).
 - Retro: Phase 2 loop shipped feature by feature; friction: loose AC verify substrings (fixed by D-004).
+- T-005 (fix Phase 2 low findings) accepted. Pause gating, inn cost, single income trigger, T-004 v3 verify. Smoke PASS.
+- T-006 (future plan) accepted. NPC movement in ROADMAP Phase 6; developer tools in ROADMAP Phase 12; SYSTEMS.md updated.
+- Retro: smoke test pinned every low finding fix; friction: tightening T-004 AC-3 needed a full contract v3; proposal: none.
