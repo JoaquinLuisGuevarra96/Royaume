@@ -14,23 +14,29 @@ func _init():
 		_fail("could not instantiate main.tscn")
 		return
 	root.add_child(instance)
+	await process_frame
+	await process_frame
 
-	var failures: Array[String] = []
+	var failures: Array = []
 
+	# Structural checks.
 	if instance.get_node_or_null("Camera2D") == null:
 		failures.append("Camera2D missing")
 
-	var has_grid := (instance.get_node_or_null("TileMap") != null
-		or instance.get_node_or_null("GridMap") != null
-		or instance.get_node_or_null("World/TileMap") != null
-		or instance.get_node_or_null("World/GridMap") != null)
-	if not has_grid:
+	var grid = instance.get_node_or_null("GridMap")
+	if grid == null:
+		grid = instance.get_node_or_null("TileMap")
+	if grid == null:
 		failures.append("grid map (TileMap/GridMap) missing")
 
-	if instance.get_node_or_null("UI") == null:
+	var ui = instance.get_node_or_null("UI")
+	if ui == null:
 		failures.append("UI node missing")
 
-	if instance.get_node_or_null("TimeSystem") == null and instance.get_node_or_null("Time") == null:
+	var ts = instance.get_node_or_null("TimeSystem")
+	if ts == null:
+		ts = instance.get_node_or_null("Time")
+	if ts == null:
 		failures.append("TimeSystem/Time node missing")
 
 	if not instance.has_method("save_game"):
@@ -42,15 +48,49 @@ func _init():
 		_fail(", ".join(failures))
 		return
 
-	# Save/load round-trip check (best effort).
-	var save_result = instance.save_game()
-	var saved_ok: bool = (save_result != false)
-	var load_result = null
-	if saved_ok:
-		load_result = instance.load_game()
-	var loaded_ok: bool = (load_result != false)
-	if not (saved_ok and loaded_ok):
-		_fail("save/load round-trip failed")
+	# Behavior: tile placement persists across save/load.
+	var cell := Vector2i(2, 3)
+	if not grid.place_tile(cell):
+		failures.append("place_tile failed")
+	else:
+		var placed: Dictionary = grid.get_placed()
+		if not placed.has(cell):
+			failures.append("placed tile not tracked")
+		if not instance.save_game():
+			failures.append("save_game returned false")
+		else:
+			grid.load_placed_from_array([])
+			if grid.get_placed().size() != 0:
+				failures.append("in-memory clear failed")
+			if not instance.load_game():
+				failures.append("load_game returned false")
+			else:
+				if not grid.get_placed().has(cell):
+					failures.append("tile did not persist across save/load")
+
+	# Behavior: time advances (direct _process, deterministic).
+	if ts != null:
+		var hour_before: float = ts.hour
+		ts._process(60.0)
+		if ts.hour == hour_before:
+			failures.append("time did not advance")
+		var hour_mid: float = ts.hour
+		ts.set_speed(4.0)
+		ts._process(60.0)
+		if ts.hour == hour_mid:
+			failures.append("time did not advance at 4x")
+
+	# Behavior: UI reflects state.
+	if ui != null:
+		ui._process(0.0)
+		var lbl = ui.get("lbl_date")
+		if lbl == null or str(lbl.text).find("Day") == -1:
+			failures.append("UI date label not updated")
+		if ui.get_child_count() == 0:
+			failures.append("UI has no children")
+
+	if failures.size() > 0:
+		_fail(", ".join(failures))
 		return
 
 	print("SMOKE PASS")
