@@ -1,6 +1,6 @@
 {
   "id": "T-004",
-  "version": 2,
+  "version": 3,
   "route": "controlled",
   "phase": "development",
   "objective": "When a passerby visits an inn, the player's money increases.",
@@ -39,7 +39,7 @@
     {
       "id": "AC-3",
       "statement": "main.gd handles a passerby visit.",
-      "verify": "grep -qw \"on_passerby_visited\\|visited_inn\" game/scripts/main.gd"
+      "verify": "grep -qw \"func on_passerby_visited\" game/scripts/main.gd"
     },
     {
       "id": "AC-4",
@@ -64,14 +64,14 @@
     {
       "role": "planner",
       "agent": "planner-session",
-      "at": "2026-12-17T18:26:46Z",
-      "digest": "sha256:2518501a6530b5084c7dfae8bf632fac2aa265008cfe485a7b32352dac661d8f"
+      "at": "2026-12-17T19:06:00Z",
+      "digest": "sha256:04992be0cbecf0d33f03bddb245356fcf2abe2b1cc89fca77a6c606cd5b70955"
     },
     {
       "role": "director",
       "agent": "director",
-      "at": "2026-12-17T18:26:46Z",
-      "digest": "sha256:2518501a6530b5084c7dfae8bf632fac2aa265008cfe485a7b32352dac661d8f"
+      "at": "2026-12-17T19:06:00Z",
+      "digest": "sha256:04992be0cbecf0d33f03bddb245356fcf2abe2b1cc89fca77a6c606cd5b70955"
     }
   ]
 }
