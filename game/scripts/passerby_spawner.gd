@@ -7,7 +7,16 @@ const PASSERBY_SCRIPT = preload("res://scripts/passerby.gd")
 var road_y := 8.0 * 64.0
 var _timer := 0.0
 
+func _get_time() -> Node:
+	var main_node = get_parent()
+	if main_node == null:
+		return null
+	return main_node.get_node_or_null("TimeSystem")
+
 func _process(delta: float) -> void:
+	var ts = _get_time()
+	if ts != null and ts.paused:
+		return
 	_timer += delta
 	if _timer >= SPAWN_INTERVAL:
 		_timer -= SPAWN_INTERVAL
@@ -16,6 +25,7 @@ func _process(delta: float) -> void:
 func spawn_one() -> Node2D:
 	var p := PASSERBY_SCRIPT.new()
 	p.position = Vector2(-32.0, road_y)
+	p.time_sys = _get_time()
 	var main_node = get_parent()
 	if main_node != null:
 		var g = main_node.get_node_or_null("GridMap")

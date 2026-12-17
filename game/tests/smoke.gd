@@ -120,8 +120,43 @@ func _init():
 			p2.position = Vector2(income_cell.x * 64 + 32, income_cell.y * 64 + 32)
 			p2.grid = grid
 			p2._process(0.0)
+			p2._process(0.0)
 			if instance.money <= money_before:
 				failures.append("income not granted on inn visit")
+			elif instance.money != money_before + 10:
+				failures.append("income granted more than once per visit")
+
+	# Behavior: pause stops movement and spawning (F-002).
+	if ts != null and passerbys != null and passerbys.has_method("spawn_one"):
+		ts.set_paused(true)
+		var p3 = passerbys.spawn_one()
+		if p3 != null:
+			var paused_x: float = p3.position.x
+			p3._process(1.0)
+			if p3.position.x != paused_x:
+				failures.append("passerby moved while paused")
+		var count_before: int = passerbys.get_child_count()
+		passerbys._process(100.0)
+		if passerbys.get_child_count() != count_before:
+			failures.append("spawner spawned while paused")
+		ts.set_paused(false)
+
+	# Behavior: inn cost gate (F-004).
+	if instance.has_method("try_place_building"):
+		var cost_cell := Vector2i(9, 8)
+		var money_pre: int = instance.money
+		if not instance.try_place_building(cost_cell, "inn"):
+			failures.append("try_place_building failed with enough money")
+		elif instance.money != money_pre - 50:
+			failures.append("inn cost not deducted")
+		instance.money = 0
+		var poor_cell := Vector2i(10, 8)
+		if instance.try_place_building(poor_cell, "inn"):
+			failures.append("inn placed without enough money")
+		elif grid.get_buildings().has(poor_cell):
+			failures.append("inn tracked after failed cost gate")
+	else:
+		failures.append("try_place_building missing")
 
 	# Behavior: UI reflects state.
 	if ui != null:
