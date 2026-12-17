@@ -1,17 +1,17 @@
 # Plan
 
 ## Goal
-Phase 2 Core Loop (First Playable): Starting Inn loop, executed feature by feature. Passerbys (T-002) accepted. This session: inn placement (T-003). Then income (T-004). (AGENDA_ACCEPTED, Option A. Game name settled as Royaume, D-003.)
+Phase 2 Core Loop (First Playable): Starting Inn loop, executed feature by feature. Passerbys (T-002) and inn placement (T-003) accepted. This session: income from passerbys visiting the inn (T-004). (AGENDA_ACCEPTED, Option A. Game name Royaume, D-003.)
 
 ## Milestones
 - M1: Passerbys travel the road (T-002) — accepted
-- M2: Inn placement (T-003) — this session
-- M3: Income from passerbys visiting the inn (T-004)
+- M2: Inn placement (T-003) — accepted
+- M3: Income from passerbys visiting the inn (T-004) — this session
 - M4: Phase 2 exit check: place first building, attract passerbys, earn income
 
 ## Scope
-In: inn placement on the grid (tracked, drawn distinctly). (later) income, cost, build menu.
-Out: markets, farms, passerby depth, art pass, politics, seasons, external economy, sound, income, cost.
+In: income when a passerby visits an inn (money increases by a fixed amount). (later) cost, build menu, economy.
+Out: markets, farms, passerby depth, art pass, politics, seasons, external economy, sound, cost, build menu.
 Deferred: final v1 building list; post-Black Death scenario.
 
 ## Budgets
@@ -24,14 +24,13 @@ Deferred: final v1 building list; post-Black Death scenario.
 - Whether to include the post-Black Death event.
 
 ## Tasks this session
-- T-003 Inn placement (ready, controlled, development) — contracted this session.
-- T-004 Income from passerbys (blocked on T-003) — contract later.
+- T-004 Income from passerbys (ready, controlled, development) — contracted this session.
 
-## G6 preview — T-003 Inn placement
-Objective: A player can place an inn building on a grid cell; the inn is tracked and drawn distinctly.
-Files touched: game/scripts/grid_map.gd (add buildings dict and place_building), game/scripts/main.gd (add build interaction for inn), game/tests/smoke.gd (add inn checks).
-What it does NOT do: no income, no cost, no build menu, no save/load of buildings, no pause integration, no art.
-How it is checked: smoke test prints SMOKE PASS and exits 0; place_building returns true and tracks the inn; placing on an occupied cell returns false.
+## G6 preview — T-004 Income from passerbys
+Objective: When a passerby visits an inn, the player's money increases.
+Files touched: game/scripts/passerby.gd (add visited_inn signal and inn detection), game/scripts/passerby_spawner.gd (connect signal to main), game/scripts/main.gd (add on_passerby_visited handler), game/scripts/grid_map.gd (add is_inn_at), game/tests/smoke.gd (add income checks).
+What it does NOT do: no cost, no build menu, no save/load, no pause integration, no art, no economy.
+How it is checked: smoke test prints SMOKE PASS and exits 0; placing a passerby on an inn cell increases money by the fixed amount.
 
 ## Verification (mechanical)
 - Import: `godot --headless --path game --import` exits 0, no ERROR.
@@ -39,6 +38,6 @@ How it is checked: smoke test prints SMOKE PASS and exits 0; place_building retu
 - Scene run: `timeout 8 godot --headless --path game res://scenes/main.tscn` shows no ERROR (exit 124 acceptable).
 
 ## Carry-forward (written at session close)
-- T-003 accepted. Inn placement on grid, tracked and drawn distinctly. Smoke test passes.
-- T-004 (income) remains blocked; contract next session.
-- Low findings F-003 (loose verify substring) and F-004 (no cost) noted; not blocking.
+- T-004 accepted. Income granted when a passerby visits an inn. Smoke test passes.
+- Phase 2 exit check now met: place first building (inn), attract passerbys, earn income.
+- Low findings F-005, F-006 noted; not blocking.
