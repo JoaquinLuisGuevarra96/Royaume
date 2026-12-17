@@ -31,4 +31,5 @@ Deferred: none.
 - Scene run: `timeout 8 godot --headless --path game res://scenes/main.tscn` shows no ERROR (exit 124 acceptable).
 
 ## Carry-forward (written at session close)
-(none)
+- T-001 accepted. Phase 1 Foundation complete (camera, grid, time, UI, save/load). Smoke test passes.
+- Next: Phase 2 (inn, passerbys, income) in a new session.
