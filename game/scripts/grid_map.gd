@@ -45,6 +45,9 @@ func place_building(cell: Vector2i, btype: String = "inn") -> bool:
 func get_buildings() -> Dictionary:
 	return buildings.duplicate()
 
+func is_inn_at(cell: Vector2i) -> bool:
+	return buildings.has(cell) and str(buildings[cell]) == "inn"
+
 func remove_building(cell: Vector2i) -> void:
 	if buildings.erase(cell):
 		queue_redraw()

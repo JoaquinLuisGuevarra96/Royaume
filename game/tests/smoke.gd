@@ -110,6 +110,19 @@ func _init():
 			if grid.place_building(inn_cell, "inn"):
 				failures.append("place_building allowed duplicate")
 
+	# Behavior: income when a passerby visits an inn.
+	if grid != null and grid.has_method("place_building") and grid.has_method("is_inn_at") and passerbys != null and passerbys.has_method("spawn_one"):
+		var income_cell := Vector2i(7, 8)
+		grid.place_building(income_cell, "inn")
+		var money_before: int = instance.money
+		var p2 = passerbys.spawn_one()
+		if p2 != null:
+			p2.position = Vector2(income_cell.x * 64 + 32, income_cell.y * 64 + 32)
+			p2.grid = grid
+			p2._process(0.0)
+			if instance.money <= money_before:
+				failures.append("income not granted on inn visit")
+
 	# Behavior: UI reflects state.
 	if ui != null:
 		ui._process(0.0)

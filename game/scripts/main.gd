@@ -8,6 +8,8 @@ var happiness: float = 50.0
 
 var build_mode: String = ""
 
+const INCOME_PER_VISIT := 10
+
 var grid: Node2D
 var time_sys: Node
 
@@ -51,6 +53,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					build_mode = "inn"
 				KEY_ESCAPE:
 					build_mode = ""
+
+func on_passerby_visited() -> void:
+	money += INCOME_PER_VISIT
 
 func save_game() -> bool:
 	var g = _get_grid()

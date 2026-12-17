@@ -16,5 +16,12 @@ func _process(delta: float) -> void:
 func spawn_one() -> Node2D:
 	var p := PASSERBY_SCRIPT.new()
 	p.position = Vector2(-32.0, road_y)
+	var main_node = get_parent()
+	if main_node != null:
+		var g = main_node.get_node_or_null("GridMap")
+		if g != null:
+			p.grid = g
+		if main_node.has_method("on_passerby_visited"):
+			p.visited_inn.connect(main_node.on_passerby_visited)
 	add_child(p)
 	return p
