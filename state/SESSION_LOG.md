@@ -7,3 +7,5 @@
 | 3 | 2026-12-17T23:58:00Z | T-001 | [4] | TEST_PASS | All three ACs pass (import, smoke, scene run). |
 | 4 | 2026-12-17T23:59:00Z | T-001 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 5 | 2026-12-18T00:00:00Z | T-001 | [8] | FINALIZE | Task accepted. Phase 1 complete. |
+| 6 | 2026-12-17T17:47:00Z | - | [0] | AGENDA_ACCEPTED | Option A: Phase 2 Core Loop (Starting Inn loop), feature by feature, starting with passerbys (T-002). Game name still deferred (non-blocking). |
+| 7 | 2026-12-17T17:50:07Z | T-002 | [2] | CO_SIGNED | Director co-signed T-002 v1 (digest sha256:af9ac54b5379c1003a48de03ed95645825360c4c76f4c6aa2904fe044a6f6890). Status set to active. |
