@@ -1,0 +1,41 @@
+extends Node2D
+
+const CELL_SIZE := 64
+const GRID_W := 24
+const GRID_H := 16
+
+var placed: Dictionary = {}  # Vector2i -> Color
+
+func _draw() -> void:
+	for x in range(GRID_W + 1):
+		draw_line(Vector2(x * CELL_SIZE, 0), Vector2(x * CELL_SIZE, GRID_H * CELL_SIZE), Color(0.25, 0.25, 0.25), 1.0)
+	for y in range(GRID_H + 1):
+		draw_line(Vector2(0, y * CELL_SIZE), Vector2(GRID_W * CELL_SIZE, y * CELL_SIZE), Color(0.25, 0.25, 0.25), 1.0)
+	for cell in placed:
+		var c: Color = placed[cell]
+		draw_rect(Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE), c)
+
+func place_tile(cell: Vector2i, color: Color = Color(0.6, 0.4, 0.2)) -> bool:
+	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_W or cell.y >= GRID_H:
+		return false
+	placed[cell] = color
+	queue_redraw()
+	return true
+
+func remove_tile(cell: Vector2i) -> void:
+	if placed.erase(cell):
+		queue_redraw()
+
+func world_to_cell(world_pos: Vector2) -> Vector2i:
+	return Vector2i(int(floor(world_pos.x / CELL_SIZE)), int(floor(world_pos.y / CELL_SIZE)))
+
+func get_placed() -> Dictionary:
+	return placed.duplicate()
+
+func load_placed_from_array(arr: Array) -> void:
+	placed.clear()
+	for e in arr:
+		var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
+		var c := Color(float(e.get("r", 0.6)), float(e.get("g", 0.4)), float(e.get("b", 0.2)))
+		placed[cell] = c
+	queue_redraw()

@@ -1,0 +1,18 @@
+{
+  "task_id": "T-001",
+  "contract_version": 3,
+  "gate": {
+    "rerun": true,
+    "commands": [
+      "godot --headless --path game --import",
+      "godot --headless --path game --script res://tests/smoke.gd",
+      "timeout 8 godot --headless --path game res://scenes/main.tscn"
+    ],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "All three ACs pass. Reviewer same-context (Freebuff has no subagents). No findings."
+}

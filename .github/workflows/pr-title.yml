@@ -1,6 +1,6 @@
 name: PR title lint
 
-on:
+'on':
   pull_request:
     types: [opened, edited, synchronize, reopened]
 

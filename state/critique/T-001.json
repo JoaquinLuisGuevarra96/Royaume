@@ -1,0 +1,27 @@
+{
+  "task_id": "T-001",
+  "contract_digest": "sha256:5c12036250c6ea12c18f33e5c1f006eda0b2099ba2da547e7b99fa259671d0e9",
+  "reviewer": {
+    "agent": "reviewer-session",
+    "authored": [],
+    "fresh_context": false
+  },
+  "attempts": [
+    {
+      "target": "AC-1",
+      "method": "headless import, filter cleanup noise, count ERROR",
+      "result": "0 errors, pass"
+    },
+    {
+      "target": "AC-2",
+      "method": "headless smoke test",
+      "result": "SMOKE PASS, exit 0 (tile persists, time advances, UI updates)"
+    },
+    {
+      "target": "AC-3",
+      "method": "8s headless scene run, filter cleanup noise, count ERROR",
+      "result": "0 errors, exit 124 (timeout, expected)"
+    }
+  ],
+  "findings": []
+}

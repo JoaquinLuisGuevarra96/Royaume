@@ -1,0 +1,76 @@
+{
+  "id": "T-001",
+  "version": 3,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Implement Phase 1 Foundation: 2.5D camera (pan, zoom), grid map, tile placement, basic UI shell, save/load skeleton, time system (pause, 1x/2x/4x), day/night light, so that the headless smoke test prints SMOKE PASS.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 1)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "docs/ROADMAP.md",
+    "docs/SYSTEMS.md",
+    "docs/REQUIREMENTS.md"
+  ],
+  "constraints": [
+    "no new dependencies",
+    "Godot 4.8",
+    "GDScript for v1",
+    "headless smoke test must pass"
+  ],
+  "artifact_paths": [
+    "game/scripts/camera.gd",
+    "game/scripts/grid_map.gd",
+    "game/scripts/ui_shell.gd",
+    "game/scripts/time_system.gd",
+    "game/scripts/save_load.gd",
+    "game/scenes/main.tscn",
+    "game/scenes/ui.tscn",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "Headless import succeeds with no errors.",
+      "verify": "bash -c '! timeout 60 \"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --import 2>&1 | grep -v \"BUG: Unreferenced|RID allocations|Pages in use|PagedAllocator\" | grep -q ERROR'"
+    },
+    {
+      "id": "AC-2",
+      "statement": "Smoke test prints SMOKE PASS and exits 0.",
+      "verify": "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd 2>&1 | grep -q \"SMOKE PASS\""
+    },
+    {
+      "id": "AC-3",
+      "statement": "Main scene runs 8s headless without ERROR.",
+      "verify": "bash -c '! timeout 8 \"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game res://scenes/main.tscn 2>&1 | grep -v \"BUG: Unreferenced|RID allocations|Pages in use|PagedAllocator\" | grep -q ERROR'"
+    }
+  ],
+  "out_of_scope": [
+    "Phase 2 content (inn, passerbys, income)",
+    "art pass",
+    "politics",
+    "seasons",
+    "external economy",
+    "sound"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a schema change",
+    "smoke test cannot be made mechanical"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-17T23:50:00Z",
+      "digest": "sha256:5c12036250c6ea12c18f33e5c1f006eda0b2099ba2da547e7b99fa259671d0e9"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-17T23:55:00Z",
+      "digest": "sha256:5c12036250c6ea12c18f33e5c1f006eda0b2099ba2da547e7b99fa259671d0e9"
+    }
+  ]
+}

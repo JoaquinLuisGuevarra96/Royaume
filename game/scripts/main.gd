@@ -1,0 +1,95 @@
+extends Node2D
+
+const SAVE_PATH := "user://save.json"
+
+var money: int = 100
+var population: int = 0
+var happiness: float = 50.0
+
+var grid: Node2D
+var time_sys: Node
+
+func _ready() -> void:
+	grid = get_node_or_null("GridMap")
+	time_sys = get_node_or_null("TimeSystem")
+
+func _get_grid() -> Node2D:
+	if grid == null:
+		grid = get_node_or_null("GridMap")
+	return grid
+
+func _get_time() -> Node:
+	if time_sys == null:
+		time_sys = get_node_or_null("TimeSystem")
+	return time_sys
+
+func _unhandled_input(event: InputEvent) -> void:
+	var g = _get_grid()
+	var ts = _get_time()
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if g != null and g.has_method("world_to_cell"):
+			var cell: Vector2i = g.world_to_cell(get_global_mouse_position())
+			g.place_tile(cell)
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if ts != null:
+			match event.keycode:
+				KEY_P, KEY_SPACE:
+					ts.set_paused(not ts.paused)
+				KEY_1:
+					ts.set_speed(1.0)
+				KEY_2:
+					ts.set_speed(2.0)
+				KEY_4:
+					ts.set_speed(4.0)
+
+func save_game() -> bool:
+	var g = _get_grid()
+	if g == null:
+		return false
+	var placed_arr: Array = []
+	var placed: Dictionary = g.get_placed()
+	for cell in placed:
+		var c: Color = placed[cell]
+		placed_arr.append({"x": cell.x, "y": cell.y, "r": c.r, "g": c.g, "b": c.b})
+	var ts = _get_time()
+	var data := {
+		"placed": placed_arr,
+		"time_hour": ts.hour if ts != null else 8.0,
+		"time_day": ts.day if ts != null else 1,
+		"speed": ts.speed if ts != null else 1.0,
+		"paused": ts.paused if ts != null else false,
+		"money": money,
+		"population": population,
+		"happiness": happiness,
+	}
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(data))
+	f.close()
+	return true
+
+func load_game() -> bool:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return false
+	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if f == null:
+		return false
+	var txt := f.get_as_text()
+	f.close()
+	var parsed = JSON.parse_string(txt)
+	if parsed == null or not (parsed is Dictionary):
+		return false
+	var g = _get_grid()
+	if g != null and parsed.has("placed") and parsed["placed"] is Array:
+		g.load_placed_from_array(parsed["placed"])
+	var ts = _get_time()
+	if ts != null:
+		ts.hour = float(parsed.get("time_hour", 8.0))
+		ts.day = int(parsed.get("time_day", 1))
+		ts.speed = float(parsed.get("speed", 1.0))
+		ts.paused = bool(parsed.get("paused", false))
+	money = int(parsed.get("money", money))
+	population = int(parsed.get("population", population))
+	happiness = float(parsed.get("happiness", happiness))
+	return true

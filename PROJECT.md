@@ -8,8 +8,20 @@ Medieval town management simulation game (codename: royaume).
 - Import project (headless): `"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --import`
 - Version check: `"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe" --version`
 
+## Versioning
+- This project follows Semantic Versioning (https://semver.org/): MAJOR.MINOR.PATCH.
+- Version is stored in the VERSION file at the repository root (currently 0.1.0).
+- Releases and changelog are managed by release-please (release-please-config.json + .release-please-manifest.json).
+- Commit messages use Conventional Commits (feat, fix, chore, docs, ...); the commit type drives the semver bump:
+  - feat  -> MINOR bump
+  - fix   -> PATCH bump
+  - feat! / BREAKING CHANGE -> MAJOR bump
+- Branch names follow <type>/<theme-slug> (for example feat/town-economy), matching the dominant commit type.
+- Merges and pull requests carry the predicted semver bump in their title or body, per docs/ORCHESTRATION.md section 6.1 (A1.8).
+- Tagging and deploying are not authorized by a session plan; they happen through the release-please release PR.
+
 ## Version file
-- (none yet; release-please not configured for this project)
+- VERSION (repository root). Managed by release-please (release-type: simple).
 
 ## ID formats
 - Tasks: T-### (monotonic, never reused)
