@@ -1,6 +1,6 @@
 {
   "id": "T-001",
-  "version": 1,
+  "version": 2,
   "route": "controlled",
   "phase": "development",
   "objective": "Implement Phase 1 Foundation: 2.5D camera (pan, zoom), grid map, tile placement, basic UI shell, save/load skeleton, time system (pause, 1x/2x/4x), day/night light, so that the headless smoke test prints SMOKE PASS.",
@@ -33,7 +33,7 @@
     {
       "id": "AC-1",
       "statement": "Headless import succeeds with no errors.",
-      "verify": "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --import 2>&1 | grep -qv ERROR"
+      "verify": "bash -c '! timeout 60 \"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --import 2>&1 | grep -q ERROR'"
     },
     {
       "id": "AC-2",
@@ -63,8 +63,8 @@
     {
       "role": "planner",
       "agent": "planner-session",
-      "at": "2026-12-17T23:35:00Z",
-      "digest": "sha256:9166b7c94b4d8cbd69aa06ba87233289e1896bd9cda5650398c89d80016380dc"
+      "at": "2026-12-17T23:40:00Z",
+      "digest": "sha256:706e70616d50b4c3380d8d84bdd5c58f459f082c9255c936a9b7835d8d22fc64"
     }
   ]
 }
