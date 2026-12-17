@@ -39,6 +39,12 @@ func _init():
 	if ts == null:
 		failures.append("TimeSystem/Time node missing")
 
+	var passerbys = instance.get_node_or_null("Passerbys")
+	if passerbys == null:
+		passerbys = instance.get_node_or_null("PasserbySpawner")
+	if passerbys == null:
+		failures.append("passerbys node missing")
+
 	if not instance.has_method("save_game"):
 		failures.append("save_game() method missing")
 	if not instance.has_method("load_game"):
@@ -79,6 +85,18 @@ func _init():
 		ts._process(60.0)
 		if ts.hour == hour_mid:
 			failures.append("time did not advance at 4x")
+
+	# Behavior: passerby spawns and moves.
+	if passerbys != null and passerbys.has_method("spawn_one"):
+		var before_count: int = passerbys.get_child_count()
+		var p = passerbys.spawn_one()
+		if passerbys.get_child_count() <= before_count:
+			failures.append("spawner did not create a passerby")
+		elif p != null:
+			var x_before: float = p.position.x
+			p._process(1.0)
+			if p.position.x == x_before:
+				failures.append("passerby did not move")
 
 	# Behavior: UI reflects state.
 	if ui != null:
