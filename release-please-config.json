@@ -3,7 +3,8 @@
   "release-type": "simple",
   "packages": {
     ".": {
-      "package-name": "royaume"
+      "package-name": "royaume",
+      "version-file": "VERSION"
     }
   }
 }
