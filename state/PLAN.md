@@ -41,4 +41,6 @@ How it is checked: smoke test prints SMOKE PASS and exits 0; a passerby's positi
 - Scene run: `timeout 8 godot --headless --path game res://scenes/main.tscn` shows no ERROR (exit 124 acceptable).
 
 ## Carry-forward (written at session close)
-(none yet)
+- T-002 accepted. Passerbys spawn and travel the road. Smoke test passes.
+- T-003 (inn placement) and T-004 (income) remain blocked; contract next session.
+- Low findings F-001 (loose verify substring) and F-002 (no pause gating) noted; not blocking.
