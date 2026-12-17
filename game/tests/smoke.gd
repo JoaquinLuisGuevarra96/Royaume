@@ -98,6 +98,18 @@ func _init():
 			if p.position.x == x_before:
 				failures.append("passerby did not move")
 
+	# Behavior: inn placement.
+	if grid != null and grid.has_method("place_building"):
+		var inn_cell := Vector2i(5, 5)
+		if not grid.place_building(inn_cell, "inn"):
+			failures.append("place_building failed")
+		else:
+			var b: Dictionary = grid.get_buildings()
+			if not b.has(inn_cell):
+				failures.append("inn not tracked")
+			if grid.place_building(inn_cell, "inn"):
+				failures.append("place_building allowed duplicate")
+
 	# Behavior: UI reflects state.
 	if ui != null:
 		ui._process(0.0)

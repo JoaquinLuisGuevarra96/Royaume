@@ -6,6 +6,8 @@ var money: int = 100
 var population: int = 0
 var happiness: float = 50.0
 
+var build_mode: String = ""
+
 var grid: Node2D
 var time_sys: Node
 
@@ -29,7 +31,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if g != null and g.has_method("world_to_cell"):
 			var cell: Vector2i = g.world_to_cell(get_global_mouse_position())
-			g.place_tile(cell)
+			if build_mode != "" and g.has_method("place_building"):
+				g.place_building(cell, build_mode)
+				build_mode = ""
+			else:
+				g.place_tile(cell)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		if ts != null:
 			match event.keycode:
@@ -41,6 +47,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					ts.set_speed(2.0)
 				KEY_4:
 					ts.set_speed(4.0)
+				KEY_I:
+					build_mode = "inn"
+				KEY_ESCAPE:
+					build_mode = ""
 
 func save_game() -> bool:
 	var g = _get_grid()
