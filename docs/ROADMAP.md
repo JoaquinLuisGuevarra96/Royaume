@@ -1,0 +1,113 @@
+# Roadmap: Medieval Town Management Simulation (codename: royaume)
+
+## How to Read This Roadmap
+
+- Phases are ordered. Each phase builds on the one before it.
+- Each phase has a goal, deliverables, and an exit check.
+- Do not start a phase until the previous phase's exit check passes.
+- Estimates are rough and assume one developer.
+- Realism target: systems match or try to match real medieval data (see SYSTEMS.md).
+
+## Phase 0: Project Setup
+
+- Goal: Prepare the Godot 4 project and tooling.
+- Deliverables: Godot 4 project, folder structure, version control, README, input map.
+- Exit check: Project opens and runs an empty scene.
+
+## Phase 1: Foundation
+
+- Goal: Core engine pieces the game needs.
+- Deliverables: 2.5D camera (pan, zoom), grid map, tile placement, basic UI shell, save/load skeleton, time system with pause and speed, day/night light.
+- Exit check: Player can place a tile, save, reload, and see it.
+
+## Phase 2: Core Loop (First Playable)
+
+- Goal: The smallest fun loop.
+- Deliverables: Starting building (inn), passerbys, income, basic building placement, time controls, HUD, money.
+- Exit check: Player can place the first building, attract passerbys, and earn income.
+
+## Phase 3: Macro Management v1
+
+- Goal: Manage the town as a whole.
+- Deliverables: Budget view, population counter, happiness, tech tree v1 (5 techs), zoning (residential, commercial, farming).
+- Exit check: Player can see town stats and research one tech.
+
+## Phase 4: Resources and Internal Economy
+
+- Goal: Goods flow inside the town.
+- Deliverables: Raw, refined, manufactured goods (full list from SYSTEMS.md); production chains; internal prices; supply and demand; storage.
+- Exit check: One full chain runs from raw to finished good with prices reacting.
+
+## Phase 5: Micro Sims Batch 1
+
+- Goal: First businesses as mini-sims.
+- Deliverables: Tavern, market, farm. Each has inputs, outputs, staff, customers, upgrades.
+- Exit check: Each of the three businesses runs on its own and affects the economy.
+
+## Phase 6: Population Depth
+
+- Goal: People feel real.
+- Deliverables: Demographics, needs, wants, alignment, values, virtues, expectations. Residents seek work and consume goods.
+- Exit check: Population reacts to shortages and surpluses; happiness changes.
+
+## Phase 7: Micro Sims Batch 2
+
+- Goal: More businesses.
+- Deliverables: Inn (upgraded), counting house, courthouse.
+- Exit check: All six businesses run together without breaking the economy.
+
+## Phase 8: External Economy
+
+- Goal: Trade with the outside world.
+- Deliverables: Trade routes, import, export, outside prices, caravans on a schedule, market days.
+- Exit check: Player can import and export goods for profit.
+
+## Phase 9: Technology Expansion
+
+- Goal: Deeper tech tree.
+- Deliverables: Full tech tree (agriculture, construction, industry, trade, social), tech effects on buildings and goods.
+- Exit check: A tech unlocks a new building or good and changes gameplay.
+
+## Phase 10: Politics (Optional)
+
+- Goal: Laws and factions.
+- Deliverables: Council, laws, alignment effects, faction relations (merchants, clergy, peasants, nobles).
+- Exit check: A law changes population behavior or prices.
+
+## Phase 11: Content and Balance
+
+- Goal: Enough content for a full playthrough.
+- Deliverables: More buildings (blacksmith, baker, church, warehouse, mine, mill, brewery), balance pass, difficulty levels.
+- Exit check: A 2-hour playthrough reaches mid-game without soft-locks.
+
+## Phase 12: Polish and Release
+
+- Goal: Ship the app.
+- Deliverables: Art pass (AI pixel art), audio, tutorial, performance pass, packaging for Windows installer.
+- Exit check: Installable Windows build runs end to end.
+
+## Phase 13 (Future): Seasons Update ("The Seasons' Giving")
+
+- Goal: Add seasons.
+- Deliverables: Four seasons, crop cycles, weather effects on trade and farming.
+- Exit check: Seasons change farming and prices.
+
+## Dependencies
+
+- Phase 4 depends on Phase 3 (economy needs macro view).
+- Phase 5 depends on Phase 4 (businesses need goods).
+- Phase 6 depends on Phase 5 (people need businesses).
+- Phase 8 depends on Phase 4 (trade needs goods and prices).
+- Phase 10 depends on Phase 6 (politics needs population depth).
+
+## Risks
+
+- Scope creep: the system list is large. Mitigate by shipping Phase 2 first.
+- Art asset volume: 2.5D needs many sprites. Mitigate with AI pixel art and a small palette.
+- Simulation performance: many agents. Mitigate with aggregation and level of detail.
+- Historical data gaps: not all prices exist. Use best estimates and document them.
+- Solo dev time: phases may slip. Re-scope per phase, not all at once.
+
+## Next Step
+
+Review the three docs (REQUIREMENTS.md, SYSTEMS.md, ROADMAP.md). When ready, say "start Phase 0" and I will set up the Godot 4 project.

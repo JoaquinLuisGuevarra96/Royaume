@@ -1,0 +1,14 @@
+# Godot
+.godot/
+*.tmp
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Exports
+*.exe
+*.zip
+" "instructions">
+Add Godot gitignore.

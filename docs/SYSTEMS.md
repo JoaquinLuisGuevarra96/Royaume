@@ -1,0 +1,230 @@
+# Systems Design: Medieval Town Management Simulation
+
+This document details each game system. It builds on REQUIREMENTS.md and ROADMAP.md.
+
+## 1. Map and World
+
+- Grid-based map. Tiles: grass, dirt road, stone road, water, forest, rock.
+- The town starts next to a main road. Passerbys travel along the road.
+- Buildings snap to the grid. Roads connect buildings to the main road.
+- Camera: 2.5D isometric view. Pan, zoom, rotate in 8 directions.
+
+## 2. Time System
+
+- Real-time with pause and speed (1x, 2x, 4x).
+- One in-game hour = one real minute. One in-game day = 24 real minutes.
+- Day and night cycle. Some businesses close at night.
+- Seasons deferred to a later update.
+
+## 3. Resources
+
+### Raw (goods, not living things)
+- Grain (wheat, barley, oats)
+- Wood
+- Stone
+- Iron ore
+- Clay
+- Wool
+- Herbs
+- Meat, milk, eggs, manure, hides (from livestock entities)
+- Fresh fish (from fish entities)
+
+### Refined
+- Flour (from grain)
+- Lumber (from wood)
+- Iron ingots (from ore)
+- Bricks (from clay)
+- Cloth (from wool)
+- Leather (from hides)
+- Ale (from grain)
+- Wine (from grapes; needs vineyard, optional)
+- Cheese (from milk)
+- Salted fish, salted meat
+
+### Manufactured
+- Bread, porridge
+- Tools, weapons, armor
+- Clothing, shoes
+- Furniture, barrels
+- Medicine (herbs)
+
+### Entities (not resources)
+- Livestock: cattle, sheep, pigs, chickens. Managed on farms. Produce raw goods.
+- Fish stocks: in rivers and ponds. Managed by fishing spots.
+
+Each good has: weight, base price, storage type, spoilage (some).
+
+## 4. Economy
+
+### Internal economy
+- "Listing Price": the price a seller sets for a good in a shop or market. This is the official term for the internal price. The seller can be the player or an NPC shopkeeper.
+- "Market Price": the town-wide average of listing prices. Used in reports.
+- Supply and demand are influenced by economic factors (wages, taxes, events, population). They affect sales volume and profit, not the set price directly.
+- The player or an NPC can tune listing prices.
+- Council (player) can set price ceilings and floors later (politics phase). Some medieval councils did regulate prices via assizes. Optional.
+
+### External economy
+- Some caravans arrive on a schedule. Others arrive at random.
+- Each caravan buys and sells goods at outside prices.
+- The player can import (buy from caravan) and export (sell to caravan).
+- Profit = outside price vs listing price.
+- Trade routes unlock with technology and reputation.
+
+### Market days
+- Default: weekly market days. Larger towns can run daily markets. Configurable.
+- Historical note: weekly markets were typical; daily markets existed in larger towns.
+- On market days, passerbys surge. Sellers pay stall fees.
+- Sellers of one good group together (historical practice).
+
+## 5. Population
+
+### Groups
+- Passerbys: travelers on the road. Stop if services exist. Spend money. Leave.
+  - Some visit regularly.
+  - If they like the town and want to move, they apply for residency at the Town Hall (or other structure).
+- Residents: people who live in town. Work, consume, pay taxes.
+
+### Resident attributes
+- Demographics: age, gender, family, origin.
+- Alignment: lawful/chaotic, good/evil (simple axes).
+- Values: Military, Faith, Culture, Wealth, Science, Nature (six axes; "hexagonal arrangement" details TBD by designer).
+- Vices and Virtues: tied to the 7 Deadly Sins and their opposites (the 7 Heavenly Virtues). Affect productivity, crime, happiness.
+- Expectations: housing, food, safety, work.
+- Needs: food, shelter, warmth, rest.
+- Wants: better food, drink, entertainment, status goods.
+
+### Behavior
+- Residents seek work matching skills.
+- Residents consume goods based on needs and wants.
+- Unmet needs lower happiness and may cause leaving.
+- Surplus goods lower prices and raise happiness.
+
+## 6. Buildings (Micro Sims)
+
+### Classification
+- Active buildings (managed): have a micro sim. Examples: tavern, market, farm, inn, counting house, courthouse, town hall, and production buildings.
+- Passive buildings (structural): no sim. Examples: houses, walls, roads, decorations, well.
+
+### v1 active buildings
+- Starting Inn: draws passerbys, sells ale and food, generates income. The first building.
+- Market: stalls for selling goods. Shows prices. Generates stall fees.
+- Farm: grows grain, raises livestock. Needs workers and land.
+- Tavern: sells ale and food. Higher appeal than inn. Needs ale supply.
+- Counting House: tracks money, taxes, loans. Unlocks finance tech.
+- Courthouse: handles disputes, crime, laws. Unlocks politics later.
+- Town Hall: handles residency applications, council, records.
+
+### Later active buildings
+- Blacksmith, carpenter, tailor, baker, butcher, tanner.
+- Church, school, hospital.
+- Warehouse, granary.
+- Mine, quarry, lumber camp.
+- Mill, brewery, winery.
+- Guardhouse.
+
+### Passive buildings
+- Houses, walls, gate, roads, decorations, well.
+
+### Building attributes
+- Level (upgrades).
+- Staff count and wages.
+- Input goods and output goods.
+- Capacity (customers, storage).
+- Condition (repair).
+- Appeal (attracts passerbys).
+- Cleanliness.
+
+## 7. Technology Tree
+
+Medieval advances, grouped:
+- Agriculture: heavy plow, three-field rotation, horse collar, crop rotation.
+- Construction: stone buildings, walls, roads.
+- Industry: water mill, windmill, forge improvements.
+- Trade: scales, ledgers, banking, contracts.
+- Social: guilds, courts, schools.
+- Military (optional): walls, militia, armor.
+
+Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
+
+## 8. Politics (Optional, Later Phase)
+
+- Council of elders or guild masters.
+- Laws: price controls, curfews, taxes, market rules.
+- Factions: merchants, clergy, peasants, nobles.
+- Alignment and values affect faction support.
+- A law can change prices, crime, happiness, or trade.
+
+## 9. Save and Load
+
+- Save to local file. Multiple slots.
+- Autosave on a timer.
+- Save includes: map, buildings, people, economy, time, tech.
+
+## 10. UI
+
+- Top bar: money, population, happiness, date, speed, pause.
+- Left panel: build menu.
+- Right panel: selected building or person details.
+- Bottom: alerts and messages.
+- Minimap (maybe later).
+
+## 11. Realism Notes
+
+- Use historical prices as base values, scaled for gameplay.
+- Crops and goods follow real production chains.
+- Occupations and roles follow historical town structure.
+- Market and trade rules follow historical practice where fun allows.
+- The game should try to be realistic, but not at the cost of fun, difficulty, or other experience.
+
+## 13. Values System (Hexagonal)
+
+Six values: Military, Wealth, Science, Culture, Nature, Faith.
+
+Definitions:
+- Military: force, command, defense, war, logistics, coercive power.
+- Wealth: accumulation, extraction, finance, trade, material surplus, economic capacity.
+- Science: methodical inquiry, evidence, education, innovation, applied technology.
+- Culture: expression, custom, art, identity, communication, institutions of meaning.
+- Nature: wildness, instinct, ecological embeddedness, untamed life, terrain mastery, survival wisdom. Not "natural resources" or "agriculture" broadly.
+- Faith: revelation, doctrine, sacred authority, devotion, religious institutions.
+
+Hex arrangement (cycle order):
+
+Military -> Wealth -> Science -> Culture -> Nature -> Faith -> Military
+
+Opposite pairs (across the hex). They are threshold-gated inverses: each degrades the other only when the gap between them exceeds a threshold. Below threshold, no automatic penalty.
+- Military <-> Culture
+- Wealth <-> Nature
+- Science <-> Faith
+
+Complements (adjacent on the hex). Mutual baseline boosters. Each value has two complements.
+- Military: Wealth, Faith
+- Wealth: Military, Science
+- Science: Wealth, Culture
+- Culture: Science, Nature
+- Nature: Culture, Faith
+- Faith: Nature, Military
+
+Complement effects (examples):
+- Military-Wealth: wealth funds armies and logistics; military protects trade and order.
+- Wealth-Science: wealth funds research; science yields productivity and new wealth.
+- Science-Culture: science gives education and inquiry; culture gives communication and exchange.
+- Culture-Nature: culture gives folklore and stewardship; nature gives symbols and identity.
+- Nature-Faith: nature gives sacred groves and rites; faith gives protection and taboo.
+- Faith-Military: faith gives morale and justification; military gives protection and patronage.
+
+Neutral pairs (distance-2 on the hex): neutral by default; may become situational via events, policies, or institutions.
+- Military-Science, Military-Nature
+- Wealth-Culture, Wealth-Faith
+- Science-Nature
+- Culture-Faith
+
+Core rules:
+1. Two complements per value, always adjacent.
+2. One opposite per value, across the hex.
+3. Opposites are threshold-gated inverses.
+4. Complements are mutual baseline boosters.
+5. Distance-2 pairs are neutral by default.
+6. Nature means wildness/instinct/ecological embeddedness, not "the environment" or "natural resources."
+" "instructions">
+Incorporate the user's bracketed comments into SYSTEMS.md and add new sections.
