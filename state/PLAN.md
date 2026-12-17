@@ -38,4 +38,6 @@ How it is checked: smoke test prints SMOKE PASS and exits 0; placing a passerby 
 - Scene run: `timeout 8 godot --headless --path game res://scenes/main.tscn` shows no ERROR (exit 124 acceptable).
 
 ## Carry-forward (written at session close)
-(none yet)
+- T-004 accepted. Income granted when a passerby visits an inn. Smoke test passes.
+- Phase 2 exit check now met: place first building (inn), attract passerbys, earn income.
+- Low findings F-005, F-006 noted; not blocking.

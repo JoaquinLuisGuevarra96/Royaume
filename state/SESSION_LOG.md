@@ -17,3 +17,5 @@
 | 13 | 2026-12-17T18:11:00Z | - | [8] | STOP | CONSENSUS. Terminal state: Complete (pending merge). |
 | 14 | 2026-12-17T18:10:39Z | - | [0] | AGENDA_ACCEPTED | Option A: T-004 income only. Proposals recorded: omni-directional NPC movement; developer features (debug/dashboard/god mode). |
 | 15 | 2026-12-17T18:12:26Z | T-004 | [2] | CO_SIGNED | Director co-signed T-004 v1 (digest sha256:0836567f208c4fb4a4b1f960542dacfe54080a24bdc0d28a195e40151d539861). Status set to active. |
+| 16 | 2026-12-17T18:20:00Z | T-004 | [8] | FINALIZE | Task accepted. Income on inn visit. Smoke PASS. Low findings F-005, F-006 noted. Phase 2 exit check met. |
+| 17 | 2026-12-17T18:21:00Z | - | [8] | STOP | CONSENSUS. Terminal state: Complete (pending merge). |
