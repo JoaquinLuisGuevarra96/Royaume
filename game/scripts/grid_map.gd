@@ -5,6 +5,7 @@ const GRID_W := 24
 const GRID_H := 16
 
 var placed: Dictionary = {}  # Vector2i -> Color
+var buildings: Dictionary = {}  # Vector2i -> String (building type)
 
 func _draw() -> void:
 	for x in range(GRID_W + 1):
@@ -14,6 +15,12 @@ func _draw() -> void:
 	for cell in placed:
 		var c: Color = placed[cell]
 		draw_rect(Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE), c)
+	for cell in buildings:
+		var btype: String = buildings[cell]
+		var bc: Color = Color(0.2, 0.4, 0.7)
+		if btype == "inn":
+			bc = Color(0.2, 0.4, 0.7)
+		draw_rect(Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE), bc)
 
 func place_tile(cell: Vector2i, color: Color = Color(0.6, 0.4, 0.2)) -> bool:
 	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_W or cell.y >= GRID_H:
@@ -24,6 +31,22 @@ func place_tile(cell: Vector2i, color: Color = Color(0.6, 0.4, 0.2)) -> bool:
 
 func remove_tile(cell: Vector2i) -> void:
 	if placed.erase(cell):
+		queue_redraw()
+
+func place_building(cell: Vector2i, btype: String = "inn") -> bool:
+	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_W or cell.y >= GRID_H:
+		return false
+	if placed.has(cell) or buildings.has(cell):
+		return false
+	buildings[cell] = btype
+	queue_redraw()
+	return true
+
+func get_buildings() -> Dictionary:
+	return buildings.duplicate()
+
+func remove_building(cell: Vector2i) -> void:
+	if buildings.erase(cell):
 		queue_redraw()
 
 func world_to_cell(world_pos: Vector2) -> Vector2i:

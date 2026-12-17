@@ -11,3 +11,7 @@
 | 7 | 2026-12-17T17:50:07Z | T-002 | [2] | CO_SIGNED | Director co-signed T-002 v1 (digest sha256:af9ac54b5379c1003a48de03ed95645825360c4c76f4c6aa2904fe044a6f6890). Status set to active. |
 | 8 | 2026-12-17T17:58:00Z | T-002 | [8] | FINALIZE | Task accepted. Passerbys travel the road. Smoke PASS. Low findings F-001, F-002 noted. |
 | 9 | 2026-12-17T18:00:00Z | - | [8] | STOP | CONSENSUS. Terminal state: Complete (pending merge). |
+| 10 | 2026-12-17T17:59:52Z | - | [0] | AGENDA_ACCEPTED | Option A: T-003 inn placement only. Game name settled as "Royaume" (D-003). |
+| 11 | 2026-12-17T18:01:47Z | T-003 | [2] | CO_SIGNED | Director co-signed T-003 v1 (digest sha256:c29348e0f0662f0b332b1be78de46f60180b8babec81e8c0da71a27602ecfaf7). Status set to active. |
+| 12 | 2026-12-17T18:10:00Z | T-003 | [8] | FINALIZE | Task accepted. Inn placement on grid. Smoke PASS. Low findings F-003, F-004 noted. |
+| 13 | 2026-12-17T18:11:00Z | - | [8] | STOP | CONSENSUS. Terminal state: Complete (pending merge). |

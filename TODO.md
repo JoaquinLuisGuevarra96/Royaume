@@ -4,9 +4,11 @@
 (empty; first session pending)
 
 ## Open decisions
-- Exact name of the game (codename "royaume" for now).
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Whether to include the post-Black Death event as a late-game scenario.
+
+## Decisions settled
+- Game name: Royaume (D-003).
 
 ## Proposals
 - Tighten AC verify commands to use word boundaries for code symbols (e.g. `grep -w`), not loose substrings. (from F-001, T-002)
