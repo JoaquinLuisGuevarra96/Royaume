@@ -11,9 +11,9 @@
 - Game name: Royaume (D-003).
 
 ## Proposals
-- Tighten AC verify commands to use word boundaries for code symbols (e.g. `grep -w`), not loose substrings. (from F-001, T-002)
 - 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session)
 - Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session)
 
 ## Done log
 - T-002 (passerbys travel the road) accepted. Smoke PASS. Low findings F-001, F-002 noted.
+- Contract verify commands tightened to grep -w (T-002/T-003/T-004 v2, D-004).

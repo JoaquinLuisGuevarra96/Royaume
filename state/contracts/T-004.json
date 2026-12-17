@@ -1,6 +1,6 @@
 {
   "id": "T-004",
-  "version": 1,
+  "version": 2,
   "route": "controlled",
   "phase": "development",
   "objective": "When a passerby visits an inn, the player's money increases.",
@@ -29,17 +29,17 @@
     {
       "id": "AC-1",
       "statement": "passerby.gd defines a visited_inn signal.",
-      "verify": "grep -q \"signal visited_inn\" game/scripts/passerby.gd"
+      "verify": "grep -qw \"signal visited_inn\" game/scripts/passerby.gd"
     },
     {
       "id": "AC-2",
       "statement": "grid_map.gd defines an is_inn_at method.",
-      "verify": "grep -q \"func is_inn_at\" game/scripts/grid_map.gd"
+      "verify": "grep -qw \"func is_inn_at\" game/scripts/grid_map.gd"
     },
     {
       "id": "AC-3",
       "statement": "main.gd handles a passerby visit.",
-      "verify": "grep -q \"on_passerby_visited\\|visited_inn\" game/scripts/main.gd"
+      "verify": "grep -qw \"on_passerby_visited\\|visited_inn\" game/scripts/main.gd"
     },
     {
       "id": "AC-4",
@@ -64,14 +64,14 @@
     {
       "role": "planner",
       "agent": "planner-session",
-      "at": "2026-12-17T18:10:39Z",
-      "digest": "sha256:0836567f208c4fb4a4b1f960542dacfe54080a24bdc0d28a195e40151d539861"
+      "at": "2026-12-17T18:26:46Z",
+      "digest": "sha256:2518501a6530b5084c7dfae8bf632fac2aa265008cfe485a7b32352dac661d8f"
     },
     {
       "role": "director",
       "agent": "director",
-      "at": "2026-12-17T18:12:26Z",
-      "digest": "sha256:0836567f208c4fb4a4b1f960542dacfe54080a24bdc0d28a195e40151d539861"
+      "at": "2026-12-17T18:26:46Z",
+      "digest": "sha256:2518501a6530b5084c7dfae8bf632fac2aa265008cfe485a7b32352dac661d8f"
     }
   ]
 }
