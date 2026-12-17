@@ -2,5 +2,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | T-001 | Phase 1 Foundation | controlled | accepted | development | - | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 1) | contracts/T-001.json | - | medium | 0 |
 | T-002 | Passerbys travel the road | controlled | accepted | development | T-001 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 2 and docs/REQUIREMENTS.md sections 2, 4, 6) | contracts/T-002.json | - | medium | 0 |
-| T-003 | Inn placement | controlled | accepted | development | T-002 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 2) | - | - | medium | 0 |
-| T-004 | Income from passerbys | controlled | accepted | development | T-002, T-003 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 2) | - | - | medium | 0 |
+| T-003 | Inn placement | controlled | accepted | development | T-002 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 2) | contracts/T-003.json | - | medium | 0 |
+| T-004 | Income from passerbys | controlled | accepted | development | T-002, T-003 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 2) | contracts/T-004.json | - | medium | 0 |
+| T-005 | Fix Phase 2 low findings | controlled | accepted | development | T-002, T-003, T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 2) | contracts/T-005.json | - | low | 1 |
+| T-006 | Put NPC movement and developer tools in the future plan | direct | accepted | requirements | T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md) | - | - | low | 1 |

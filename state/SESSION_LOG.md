@@ -21,3 +21,11 @@
 | 17 | 2026-12-17T18:21:00Z | - | [8] | STOP | CONSENSUS. Terminal state: Complete (pending merge). |
 | 18 | 2026-12-17T18:26:46Z | T-002,T-003,T-004 | [1] | AMEND_CONTRACTS | F-001 cleanup: tight AC verify to grep -w; v2 contracts (T-002 sha256:933b74db5f2118e5cda562101ee9c8c02846261247cc4206a1583c64fc19b1fc, T-003 sha256:2057e369282fa88f08f76ca693132318fe998484116d51fbba234b441716a695, T-004 sha256:2518501a6530b5084c7dfae8bf632fac2aa265008cfe485a7b32352dac661d8f); v1 archived. D-004. |
 | 19 | 2026-12-17T18:38:05Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. All Phase 2 tasks accepted; carry-forward written. |
+| 20 | 2026-12-17T19:06:00Z | - | [0] | AGENDA_ACCEPTED | Fix open low findings F-002, F-004, F-005, F-006 and put open proposals into the future plan (D-005). |
+| 21 | 2026-12-17T19:06:00Z | T-005 | [2] | CO_SIGNED | Director co-signed T-005 v1 (digest sha256:c5c4e309b994b3661c01b780d7a132acc4eb29bbdbe6c10fe7d1baf46c0857e6). Status set to active. |
+| 22 | 2026-12-17T19:06:00Z | T-004 | [1] | AMEND_CONTRACTS | F-005: T-004 AC-3 verify tightened to grep -qw "func on_passerby_visited"; contract v3 (digest sha256:04992be0cbecf0d33f03bddb245356fcf2abe2b1cc89fca77a6c606cd5b70955); v2 archived. |
+| 23 | 2026-12-17T19:08:00Z | T-005 | [4] | TEST_PASS | All five ACs pass; smoke SMOKE PASS exit 0. |
+| 24 | 2026-12-17T19:08:00Z | T-005 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 25 | 2026-12-17T19:08:00Z | T-005 | [8] | FINALIZE | Task accepted. Findings F-002, F-004, F-005, F-006 fixed. |
+| 26 | 2026-12-17T19:08:00Z | T-006 | [8] | FINALIZE | Proposal docs accepted: NPC movement (ROADMAP Phase 6, SYSTEMS §5); developer tools (ROADMAP Phase 12, SYSTEMS §12). |
+| 27 | 2026-12-17T19:09:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. Low findings fixed; proposals planned. |

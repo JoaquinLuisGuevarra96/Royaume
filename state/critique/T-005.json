@@ -1,0 +1,33 @@
+{
+  "task_id": "T-005",
+  "contract_digest": "sha256:c5c4e309b994b3661c01b780d7a132acc4eb29bbdbe6c10fe7d1baf46c0857e6",
+  "reviewer": {"agent": "reviewer-session", "fresh_context": false, "authored": []},
+  "attempts": [
+    {
+      "target": "AC-1",
+      "method": "set time system paused, then call passerby._process(1.0)",
+      "result": "passerby position does not change while paused (smoke check)"
+    },
+    {
+      "target": "AC-2",
+      "method": "set time system paused, then call spawner._process(100.0)",
+      "result": "no new passerby appears while paused (smoke check)"
+    },
+    {
+      "target": "AC-3",
+      "method": "call try_place_building with money >= cost and with money = 0",
+      "result": "cost is deducted on success; placement is refused and not tracked when money is short (smoke check)"
+    },
+    {
+      "target": "AC-4",
+      "method": "call passerby._process twice while on an inn cell",
+      "result": "money increases by exactly 10 once (smoke check)"
+    },
+    {
+      "target": "AC-5",
+      "method": "run headless smoke test",
+      "result": "SMOKE PASS, exit 0"
+    }
+  ],
+  "findings": []
+}

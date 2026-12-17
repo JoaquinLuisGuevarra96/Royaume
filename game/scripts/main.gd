@@ -9,6 +9,7 @@ var happiness: float = 50.0
 var build_mode: String = ""
 
 const INCOME_PER_VISIT := 10
+const INN_COST := 50
 
 var grid: Node2D
 var time_sys: Node
@@ -34,7 +35,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if g != null and g.has_method("world_to_cell"):
 			var cell: Vector2i = g.world_to_cell(get_global_mouse_position())
 			if build_mode != "" and g.has_method("place_building"):
-				g.place_building(cell, build_mode)
+				try_place_building(cell, build_mode)
 				build_mode = ""
 			else:
 				g.place_tile(cell)
@@ -53,6 +54,18 @@ func _unhandled_input(event: InputEvent) -> void:
 					build_mode = "inn"
 				KEY_ESCAPE:
 					build_mode = ""
+
+func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
+	var g = _get_grid()
+	if g == null or not g.has_method("place_building"):
+		return false
+	var cost := INN_COST if btype == "inn" else 0
+	if money < cost:
+		return false
+	if not g.place_building(cell, btype):
+		return false
+	money -= cost
+	return true
 
 func on_passerby_visited() -> void:
 	money += INCOME_PER_VISIT

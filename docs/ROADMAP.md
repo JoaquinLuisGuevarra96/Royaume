@@ -47,7 +47,7 @@
 ## Phase 6: Population Depth
 
 - Goal: People feel real.
-- Deliverables: Demographics, needs, wants, alignment, values, virtues, expectations. Residents seek work and consume goods.
+- Deliverables: Demographics, needs, wants, alignment, values, virtues, expectations. Residents seek work and consume goods. Passerbys and residents move in 8 directions (or omni-directional) around the map.
 - Exit check: Population reacts to shortages and surpluses; happiness changes.
 
 ## Phase 7: Micro Sims Batch 2
@@ -83,7 +83,7 @@
 ## Phase 12: Polish and Release
 
 - Goal: Ship the app.
-- Deliverables: Art pass (AI pixel art), audio, tutorial, performance pass, packaging for Windows installer.
+- Deliverables: Art pass (AI pixel art), audio, tutorial, performance pass, developer tools (debug mode, dashboard, god mode), packaging for Windows installer.
 - Exit check: Installable Windows build runs end to end.
 
 ## Phase 13 (Future): Seasons Update ("The Seasons' Giving")
@@ -110,4 +110,4 @@
 
 ## Next Step
 
-Review the three docs (REQUIREMENTS.md, SYSTEMS.md, ROADMAP.md). When ready, say "start Phase 0" and I will set up the Godot 4 project.
+Phase 2 (Core Loop) is complete. Next is Phase 3 (Macro Management v1).

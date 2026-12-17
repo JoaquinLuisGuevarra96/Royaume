@@ -1,0 +1,82 @@
+{
+  "id": "T-005",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Fix low findings F-002, F-004, F-005 and F-006 from Phase 2.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 2)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "state/critique/T-002.json",
+    "state/critique/T-003.json",
+    "state/critique/T-004.json",
+    "docs/ROADMAP.md#phase-2"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies",
+    "preserve existing smoke test checks",
+    "preserve passerbys, inn, and income behavior"
+  ],
+  "artifact_paths": [
+    "game/scripts/passerby.gd",
+    "game/scripts/passerby_spawner.gd",
+    "game/scripts/main.gd",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "Passerby movement stops while the time system is paused.",
+      "verify": "grep -qw \"paused\" game/scripts/passerby.gd"
+    },
+    {
+      "id": "AC-2",
+      "statement": "Passerby spawner stops spawning while the time system is paused.",
+      "verify": "grep -qw \"paused\" game/scripts/passerby_spawner.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "Inn placement is gated by money cost and deducts the cost.",
+      "verify": "grep -qw \"func try_place_building\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "A passerby emits visited_inn only once.",
+      "verify": "grep -qw \"_visited\" game/scripts/passerby.gd"
+    },
+    {
+      "id": "AC-5",
+      "statement": "Smoke test passes including pause, cost, and single-trigger checks.",
+      "verify": "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    }
+  ],
+  "out_of_scope": [
+    "build menu",
+    "additional buildings",
+    "tech tree",
+    "save/load of buildings",
+    "art"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a Godot plugin",
+    "needs a scene restructure beyond editing scripts"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-17T19:06:00Z",
+      "digest": "sha256:c5c4e309b994b3661c01b780d7a132acc4eb29bbdbe6c10fe7d1baf46c0857e6"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-17T19:06:00Z",
+      "digest": "sha256:c5c4e309b994b3661c01b780d7a132acc4eb29bbdbe6c10fe7d1baf46c0857e6"
+    }
+  ]
+}

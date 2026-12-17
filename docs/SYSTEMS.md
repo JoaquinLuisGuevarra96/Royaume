@@ -95,6 +95,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 
 ### Behavior
 - Residents seek work matching skills.
+- Passerbys and residents move in 8 directions (or omni-directional) around the map, not only along the road.
 - Residents consume goods based on needs and wants.
 - Unmet needs lower happiness and may cause leaving.
 - Surplus goods lower prices and raise happiness.
@@ -167,6 +168,14 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Right panel: selected building or person details.
 - Bottom: alerts and messages.
 - Minimap (maybe later).
+
+## 12. Developer Tools
+
+Developer-only tools, not shown to the player by default:
+
+- Debug mode: overlays for grid cells, paths, and AI state.
+- Dashboard: live numbers for money, income, passerbys, and population.
+- God mode: instant money and instant building, for testing.
 
 ## 11. Realism Notes
 
