@@ -16,4 +16,7 @@
 
 ## Done log
 - T-002 (passerbys travel the road) accepted. Smoke PASS. Low findings F-001, F-002 noted.
+- T-003 (inn placement) accepted. Smoke PASS. Low findings F-003, F-004 noted.
+- T-004 (income from passerbys) accepted. Phase 2 exit check met. Smoke PASS. Low findings F-005, F-006 noted.
 - Contract verify commands tightened to grep -w (T-002/T-003/T-004 v2, D-004).
+- Retro: Phase 2 loop shipped feature by feature; friction: loose AC verify substrings (fixed by D-004).

@@ -6,7 +6,7 @@ Phase 2 Core Loop (First Playable): Starting Inn loop, executed feature by featu
 ## Milestones
 - M1: Passerbys travel the road (T-002) — accepted
 - M2: Inn placement (T-003) — accepted
-- M3: Income from passerbys visiting the inn (T-004) — this session
+- M3: Income from passerbys visiting the inn (T-004) — accepted
 - M4: Phase 2 exit check: place first building, attract passerbys, earn income
 
 ## Scope
@@ -38,6 +38,9 @@ How it is checked: smoke test prints SMOKE PASS and exits 0; placing a passerby 
 - Scene run: `timeout 8 godot --headless --path game res://scenes/main.tscn` shows no ERROR (exit 124 acceptable).
 
 ## Carry-forward (written at session close)
-- T-004 accepted. Income granted when a passerby visits an inn. Smoke test passes.
-- Phase 2 exit check now met: place first building (inn), attract passerbys, earn income.
-- Low findings F-005, F-006 noted; not blocking.
+- Phase 2 complete. T-001..T-004 accepted. Phase 2 exit check met: place inn, attract passerbys, earn income.
+- Open tasks: none in scope. Phase 3 (Macro Management v1) not yet decomposed; blocker: needs a new session agenda.
+- Open decisions: final v1 building list; post-Black Death scenario.
+- Open proposals (TODO.md): omni-directional NPC movement; developer features (debug/dashboard/god mode).
+- Resolved: F-001 (AC verify commands tightened to grep -w, contracts v2, D-004). Open low findings: F-002 (pause gating), F-004 (inn cost), F-005, F-006.
+- Next smallest coherent step: open a new session and draft the agenda for Phase 3, or adopt a proposal.
