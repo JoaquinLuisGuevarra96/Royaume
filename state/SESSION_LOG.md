@@ -20,3 +20,4 @@
 | 16 | 2026-12-17T18:20:00Z | T-004 | [8] | FINALIZE | Task accepted. Income on inn visit. Smoke PASS. Low findings F-005, F-006 noted. Phase 2 exit check met. |
 | 17 | 2026-12-17T18:21:00Z | - | [8] | STOP | CONSENSUS. Terminal state: Complete (pending merge). |
 | 18 | 2026-12-17T18:26:46Z | T-002,T-003,T-004 | [1] | AMEND_CONTRACTS | F-001 cleanup: tight AC verify to grep -w; v2 contracts (T-002 sha256:933b74db5f2118e5cda562101ee9c8c02846261247cc4206a1583c64fc19b1fc, T-003 sha256:2057e369282fa88f08f76ca693132318fe998484116d51fbba234b441716a695, T-004 sha256:2518501a6530b5084c7dfae8bf632fac2aa265008cfe485a7b32352dac661d8f); v1 archived. D-004. |
+| 19 | 2026-12-17T18:38:05Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. All Phase 2 tasks accepted; carry-forward written. |
