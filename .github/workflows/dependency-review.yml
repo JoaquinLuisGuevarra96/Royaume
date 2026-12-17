@@ -1,6 +1,6 @@
 name: Dependency review
 
-on:
+'on':
   pull_request:
 
 permissions:

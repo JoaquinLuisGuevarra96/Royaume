@@ -1,6 +1,6 @@
 name: Commit and branch checks
 
-on:
+'on':
   pull_request:
   push:
     branches: [main]
@@ -57,9 +57,11 @@ jobs:
 
       - name: Check branch name
         if: github.event_name == 'pull_request'
+        env:
+          BRANCH_NAME: ${{ github.head_ref }}
         run: |
           set -euo pipefail
-          branch="${{ github.head_ref }}"
+          branch="$BRANCH_NAME"
           if ! echo "$branch" | grep -qE '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert|spike)/[a-z0-9-]+$'; then
             echo "::error::Branch name '$branch' does not match <type>/<kebab-description>."
             exit 1
