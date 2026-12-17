@@ -1,0 +1,17 @@
+{
+  "task_id": "T-003",
+  "contract_digest": "sha256:c29348e0f0662f0b332b1be78de46f60180b8babec81e8c0da71a27602ecfaf7",
+  "reviewer": {"agent": "reviewer-session", "authored": [], "fresh_context": false},
+  "attempts": [
+    {"target": "AC-1", "method": "grep place_building in grid_map.gd", "result": "criterion holds"},
+    {"target": "AC-2", "method": "grep buildings var in grid_map.gd", "result": "criterion holds"},
+    {"target": "AC-3", "method": "grep place_building in main.gd", "result": "criterion holds"},
+    {"target": "AC-4", "method": "run headless smoke test", "result": "SMOKE PASS, exit 0"},
+    {"target": "duplicate placement", "method": "place_building twice on same cell", "result": "second call returns false (smoke check)"},
+    {"target": "bounds", "method": "inspect place_building bounds check", "result": "out-of-bounds returns false"}
+  ],
+  "findings": [
+    {"id": "F-003", "target": "AC-3", "statement": "AC-3 verify uses loose substring 'place_building' that appears in main.gd; acceptable but could be tightened to the interaction key.", "severity": "low"},
+    {"id": "F-004", "target": "inn", "statement": "Inn placement is not gated by money or cost; cost is out of scope for T-003 (T-004/income session).", "severity": "low"}
+  ]
+}

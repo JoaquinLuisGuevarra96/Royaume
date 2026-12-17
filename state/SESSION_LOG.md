@@ -13,3 +13,5 @@
 | 9 | 2026-12-17T18:00:00Z | - | [8] | STOP | CONSENSUS. Terminal state: Complete (pending merge). |
 | 10 | 2026-12-17T17:59:52Z | - | [0] | AGENDA_ACCEPTED | Option A: T-003 inn placement only. Game name settled as "Royaume" (D-003). |
 | 11 | 2026-12-17T18:01:47Z | T-003 | [2] | CO_SIGNED | Director co-signed T-003 v1 (digest sha256:c29348e0f0662f0b332b1be78de46f60180b8babec81e8c0da71a27602ecfaf7). Status set to active. |
+| 12 | 2026-12-17T18:10:00Z | T-003 | [8] | FINALIZE | Task accepted. Inn placement on grid. Smoke PASS. Low findings F-003, F-004 noted. |
+| 13 | 2026-12-17T18:11:00Z | - | [8] | STOP | CONSENSUS. Terminal state: Complete (pending merge). |

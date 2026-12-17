@@ -39,4 +39,6 @@ How it is checked: smoke test prints SMOKE PASS and exits 0; place_building retu
 - Scene run: `timeout 8 godot --headless --path game res://scenes/main.tscn` shows no ERROR (exit 124 acceptable).
 
 ## Carry-forward (written at session close)
-(none yet)
+- T-003 accepted. Inn placement on grid, tracked and drawn distinctly. Smoke test passes.
+- T-004 (income) remains blocked; contract next session.
+- Low findings F-003 (loose verify substring) and F-004 (no cost) noted; not blocking.
