@@ -96,3 +96,6 @@
 | 92 | 2026-12-18T14:35:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. T-018 accepted. |
 | 93 | 2026-12-18T16:30:00Z | - | [0] | AGENDA_ACCEPTED | External economy v1 (trade routes, import/export, market days). T-019. MINOR. Branch feat/external-economy. Carry-forward from T-018. |
 | 94 | 2026-12-18T17:00:00Z | T-019 | [8] | FINALIZE | Task accepted. External economy v1: outside prices, import/export, caravan visits, market days, save/load, smoke PASS. Retro: worked - reusing existing market stock and caravan timer kept the diff small; friction - commit subjects exceeded 72 chars and needed amend/force-push; proposal - add a commit-msg hook or pre-push check for subject length. |
+| 95 | 2026-12-18T17:30:00Z | - | [0] | AGENDA_ACCEPTED | Developer tools v1 (debug mode, dashboard, god mode). T-020. MINOR. Branch feat/developer-tools. Carry-forward from T-019. |
+| 96 | 2026-12-18T17:35:00Z | T-020 | [2] | CO_SIGN | Director co-signed contract T-020 v1. Task active. |
+| 97 | 2026-12-18T18:00:00Z | T-020 | [8] | FINALIZE | Task accepted. Developer tools v1: debug mode (F1), dashboard (F2), god mode (F3/F4). Smoke PASS. Retro: worked - reusing existing UI panel patterns (budget/tech) kept the diff small; friction - none major; proposal - none. |

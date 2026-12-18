@@ -1,14 +1,14 @@
 # Plan
 
 ## Goal
-External economy v1: trade routes, import and export of ale and food at outside (caravan) prices, caravan visits on a schedule, market days with passerby surge and stall fees. Save/load and smoke checks. (T-019, MINOR). Deferred: politics and laws (Phase 10), new buildings, art pass and 2.5D (Phase 12), price supply and demand adjustment, trade route tech unlocks (Phase 9).
+Developer tools v1: debug mode (overlay + toggle), dashboard (live numbers), god mode (free placement + grant money). Save/load unaffected; smoke checks. (T-020, MINOR). Deferred: full canvas-drawn overlays, per-entity path rendering, performance profiling, packaging (Phase 12).
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
 
 ## Scope
-In: outside (caravan) buy and sell prices for ale and food; import_ale/import_food and export_ale/export_food methods gated on caravan presence; caravan arrival timer and caravan_present state; market day derived from in-game day with passerby surge and stall fee; save/load of new state; smoke checks; minimal trade status in UI; docs (SYSTEMS.md section 4, ROADMAP Phase 8).
-Out: politics and laws (Phase 10); new buildings; art pass and 2.5D (Phase 12); per-resident tracking; price supply and demand adjustment; trade route tech unlocks (Phase 9); developer tools.
+In: debug_mode flag + toggle (F1) with overlay label showing grid/building/passerby/AI state; dashboard panel (F2) with live money, income, passerbys, population; god_mode flag (F3) making try_place_building free and a grant_money method (F4); smoke checks; docs (SYSTEMS.md section 12).
+Out: full canvas-drawn overlays; per-entity path rendering; performance profiling; packaging (Phase 12); new buildings; art pass.
 
 ## Budgets
 - iterations: 20
@@ -68,3 +68,13 @@ Out: politics and laws (Phase 10); new buildings; art pass and 2.5D (Phase 12); 
 6. feat(main): persist external economy state in save/load
 7. docs(systems): describe external economy
 8. docs(state): close T-019 session
+
+## Agenda (step [0], accepted 2026-12-18)
+- Ready tasks: T-020 developer tools v1 (controlled, development, depends T-019).
+- Blocked tasks: none.
+- Deferred tasks: politics (Phase 10); art pass and 2.5D (Phase 12); full canvas overlays.
+- Open decisions: none blocking.
+- Accepted option: developer tools v1 (debug mode, dashboard, god mode) - Option A.
+- This session will NOT do: full canvas-drawn overlays, per-entity path rendering, performance profiling, packaging, new buildings, art pass.
+- Predicted semver bump: MINOR (feat). Branch: feat/developer-tools. Hold: none.
+- Review mode: same-context.

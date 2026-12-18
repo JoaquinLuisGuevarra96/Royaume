@@ -24,6 +24,13 @@ var build_menu: PanelContainer
 var lbl_hint: Label
 var lbl_sound: Label
 var lbl_trade: Label
+var debug_overlay: Label
+var dashboard_panel: PanelContainer
+var dashboard_open: bool = false
+var lbl_dash_money: Label
+var lbl_dash_income: Label
+var lbl_dash_passerbys: Label
+var lbl_dash_pop: Label
 
 func _ready() -> void:
 	_main = get_parent()
@@ -136,6 +143,38 @@ func _ready() -> void:
 	lbl_trade = _make_label("Trade: caravan away")
 	top_bar.add_child(lbl_trade)
 
+	# Debug overlay label (developer tools, T-020). Visible only when debug mode is on.
+	debug_overlay = _make_label("Debug: off")
+	debug_overlay.name = "DebugOverlay"
+	debug_overlay.visible = false
+	debug_overlay.anchor_top = 0.0
+	debug_overlay.anchor_bottom = 0.0
+	debug_overlay.offset_top = 36.0
+	debug_overlay.offset_left = 8.0
+	debug_overlay.custom_minimum_size = Vector2(900, 0)
+	add_child(debug_overlay)
+
+	# Dashboard panel (developer tools, T-020). Live numbers.
+	dashboard_panel = PanelContainer.new()
+	dashboard_panel.name = "DashboardPanel"
+	dashboard_panel.anchor_left = 1.0
+	dashboard_panel.anchor_right = 1.0
+	dashboard_panel.offset_left = -260.0
+	dashboard_panel.offset_top = 160.0
+	dashboard_panel.offset_right = -8.0
+	dashboard_panel.offset_bottom = 320.0
+	dashboard_panel.visible = false
+	add_child(dashboard_panel)
+	var dash_box := VBoxContainer.new()
+	dashboard_panel.add_child(dash_box)
+	dash_box.add_child(_make_label("Dashboard (F2)"))
+	lbl_dash_money = _make_label("Money: 0")
+	lbl_dash_income = _make_label("Income: 0")
+	lbl_dash_passerbys = _make_label("Passerbys: 0")
+	lbl_dash_pop = _make_label("Population: 0")
+	for l in [lbl_dash_money, lbl_dash_income, lbl_dash_passerbys, lbl_dash_pop]:
+		dash_box.add_child(l)
+
 	# Alert bar at the bottom.
 	lbl_alerts = _make_label("Alerts: none")
 	lbl_alerts.anchor_top = 1.0
@@ -165,6 +204,21 @@ func toggle_tech() -> void:
 	tech_open = not tech_open
 	tech_panel.visible = tech_open
 
+func toggle_debug() -> void:
+	if _main != null and _main.has_method("toggle_debug"):
+		_main.toggle_debug()
+	if debug_overlay != null:
+		debug_overlay.visible = _main.debug_mode if _main != null else false
+
+func toggle_dashboard() -> void:
+	dashboard_open = not dashboard_open
+	if dashboard_panel != null:
+		dashboard_panel.visible = dashboard_open
+
+func toggle_god() -> void:
+	if _main != null and _main.has_method("toggle_god"):
+		_main.toggle_god()
+
 func _on_research_pressed(tech_id: String) -> void:
 	if _main != null and _main.has_method("start_research"):
 		_main.start_research(tech_id)
@@ -192,6 +246,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				_main.toggle_audio()
 				if lbl_sound != null:
 					lbl_sound.text = "Sound: %s (K)" % ("on" if _main.audio_enabled else "off")
+		elif event.keycode == KEY_F1:
+			toggle_debug()
+		elif event.keycode == KEY_F2:
+			toggle_dashboard()
+		elif event.keycode == KEY_F3:
+			toggle_god()
+		elif event.keycode == KEY_F4:
+			if _main != null and _main.has_method("grant_money") and _main.is_god_mode():
+				_main.grant_money(1000)
 
 func _process(_delta: float) -> void:
 	if _main == null:
@@ -242,6 +305,25 @@ func _process(_delta: float) -> void:
 		if _main.has_method("is_market_day"):
 			md = _main.is_market_day()
 		lbl_trade.text = "Trade: %s%s" % ["caravan here" if cp else "caravan away", " (market day)" if md else ""]
+	# Debug overlay (developer tools, T-020).
+	if debug_overlay != null and _main != null:
+		var dm: bool = false
+		if _main.has_method("is_debug_mode"):
+			dm = _main.is_debug_mode()
+		debug_overlay.visible = dm
+		if dm and _main.has_method("get_debug_overlay_text"):
+			debug_overlay.text = _main.get_debug_overlay_text()
+	# Dashboard (developer tools, T-020).
+	if dashboard_panel != null and _main != null and dashboard_open:
+		if lbl_dash_money != null:
+			lbl_dash_money.text = "Money: %d" % _main.money
+		if lbl_dash_income != null and _main.has_method("get_budget"):
+			var b: Dictionary = _main.get_budget()
+			lbl_dash_income.text = "Income: %d" % int(b.get("income", 0))
+		if lbl_dash_passerbys != null and _main.has_method("get_passerby_count"):
+			lbl_dash_passerbys.text = "Passerbys: %d" % _main.get_passerby_count()
+		if lbl_dash_pop != null:
+			lbl_dash_pop.text = "Population: %d" % _main.population
 	if lbl_alerts != null and _main != null:
 		var alerts: Array = []
 		if _main.inn_food_stock <= 0:

@@ -186,11 +186,12 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 
 ## 12. Developer Tools
 
-Developer-only tools, not shown to the player by default:
+Developer-only tools, not shown to the player by default (Phase 12, T-020):
 
-- Debug mode: overlays for grid cells, paths, and AI state.
-- Dashboard: live numbers for money, income, passerbys, and population.
-- God mode: instant money and instant building, for testing.
+- Debug mode (F1): toggles an overlay label showing grid, building, passerby, population, money, research, and caravan state.
+- Dashboard (F2): panel with live money, income, passerbys, and population.
+- God mode (F3): when on, building placement is free (no cost deducted). Grant 1000 money with F4 while god mode is on.
+- Developer state is runtime-only and is not persisted in saves.
 
 ## 11. Realism Notes
 
