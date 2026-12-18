@@ -37,6 +37,7 @@ var inn_food_stock: int = 0
 var market_ale_stock: int = 0
 var market_food_stock: int = 0
 var farm_stock: int = 0
+var worker_assignments: Dictionary = {}  # Vector2i -> int (assigned workers per business building)
 var farm_timer: float = 0.0
 var caravan_timer: float = 0.0
 var consumption_timer: float = 0.0
@@ -155,6 +156,7 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 		return false
 	money -= cost
 	total_expenses += cost
+	_sync_worker_assignments()
 	return true
 
 func get_income_per_visit() -> int:
@@ -218,9 +220,48 @@ func get_business_count() -> int:
 func get_resident_count() -> int:
 	return get_housing_count() * RESIDENTS_PER_HOUSE
 
+func _business_cells_sorted() -> Array:
+	var g = _get_grid()
+	if g == null or not g.has_method("get_buildings"):
+		return []
+	var buildings: Dictionary = g.get_buildings()
+	var cells: Array = []
+	for cell in buildings:
+		var b: String = str(buildings[cell])
+		if b == "inn" or b == "tavern" or b == "market" or b == "farm":
+			cells.append(cell)
+	cells.sort()
+	return cells
+
+func _sync_worker_assignments() -> void:
+	var cells: Array = _business_cells_sorted()
+	var new_assign: Dictionary = {}
+	for cell in cells:
+		new_assign[cell] = 0
+	var total_slots: int = cells.size() * RESIDENTS_PER_HOUSE
+	var residents: int = get_resident_count()
+	var to_assign: int = min(residents, total_slots)
+	for cell in cells:
+		if to_assign <= 0:
+			break
+		var give: int = min(RESIDENTS_PER_HOUSE, to_assign)
+		new_assign[cell] = give
+		to_assign -= give
+	worker_assignments = new_assign
+
+func get_assigned_workers(cell: Vector2i) -> int:
+	_sync_worker_assignments()
+	return int(worker_assignments.get(cell, 0))
+
+func get_total_assigned() -> int:
+	_sync_worker_assignments()
+	var total: int = 0
+	for v in worker_assignments.values():
+		total += int(v)
+	return total
+
 func get_employed_count() -> int:
-	var jobs: int = get_business_count() * RESIDENTS_PER_HOUSE
-	return min(get_resident_count(), jobs)
+	return get_total_assigned()
 
 func get_unemployed_count() -> int:
 	return get_resident_count() - get_employed_count()
@@ -416,6 +457,10 @@ func save_game() -> bool:
 			zones_arr.append({"x": cell.x, "y": cell.y, "zone": str(zones[cell])})
 	if g.has_method("get_buildings_array"):
 		buildings_arr = g.get_buildings_array()
+	_sync_worker_assignments()
+	var assignments_arr: Array = []
+	for cell in worker_assignments:
+		assignments_arr.append({"x": cell.x, "y": cell.y, "count": int(worker_assignments[cell])})
 	var ts = _get_time()
 	var data := {
 		"placed": placed_arr,
@@ -433,6 +478,7 @@ func save_game() -> bool:
 		"research_hours_left": research_hours_left,
 		"zones": zones_arr,
 		"buildings": buildings_arr,
+		"worker_assignments": assignments_arr,
 		"inn_ale_stock": inn_ale_stock,
 		"inn_food_stock": inn_food_stock,
 		"market_ale_stock": market_ale_stock,
@@ -468,6 +514,12 @@ func load_game() -> bool:
 			g.load_buildings_from_array(parsed["buildings"])
 		else:
 			g.load_buildings_from_array([])
+	worker_assignments.clear()
+	if parsed.has("worker_assignments") and parsed["worker_assignments"] is Array:
+		for e in parsed["worker_assignments"]:
+			var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
+			worker_assignments[cell] = int(e.get("count", 0))
+	_sync_worker_assignments()
 	inn_ale_stock = int(parsed.get("inn_ale_stock", inn_ale_stock))
 	inn_food_stock = int(parsed.get("inn_food_stock", inn_food_stock))
 	market_ale_stock = int(parsed.get("market_ale_stock", market_ale_stock))

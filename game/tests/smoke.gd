@@ -91,6 +91,28 @@ func _init():
 				elif str(grid.get_buildings()[bcell]) != "inn":
 					failures.append("building type did not persist across save/load")
 
+	# Behavior: worker assignment persists across save/load.
+	if grid != null and grid.has_method("place_building") and grid.has_method("load_buildings_from_array"):
+		var wcell := Vector2i(7, 7)
+		var wcell2 := Vector2i(8, 8)
+		if grid.place_building(wcell, "housing") and grid.place_building(wcell2, "inn"):
+			if instance.get_total_assigned() != 4:
+				failures.append("assigned workers wrong (expected 4)")
+			if instance.get_employed_count() != 4:
+				failures.append("employed count wrong (expected 4)")
+			if not instance.save_game():
+				failures.append("save_game failed for worker check")
+			else:
+				instance.worker_assignments.clear()
+				if not instance.load_game():
+					failures.append("load_game failed for worker check")
+				elif instance.get_employed_count() != 4:
+					failures.append("assigned workers did not persist across save/load")
+				# cleanup so later checks see a clean slate
+				grid.remove_building(wcell)
+				grid.remove_building(wcell2)
+				instance._sync_worker_assignments()
+
 	# Behavior: time advances (direct _process, deterministic).
 	if ts != null:
 		var hour_before: float = ts.hour

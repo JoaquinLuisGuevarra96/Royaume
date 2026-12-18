@@ -10,6 +10,7 @@
 - Phase 6 slice: needs and wants for inn and tavern consumers — T-014, accepted. Smoke PASS.
 - Phase 5 slice: market (building, prices, caravan supply) — T-015, accepted. Smoke PASS.
 - Phase 6 slice: housing and residents — T-016, accepted. Smoke PASS.
+- Phase 7 session: worker assignment (feat/worker-assignment). MINOR. Per-building job slots and assigned counts; auto-assign unemployed to open slots on consumption tick; rent from assigned; save/load; smoke. Manual per-resident UI and passerbys-becoming-residents deferred.
 
 ## Open decisions
 - Design of tech tree v2: which present-feature techs (inn, passerbys, income, budget) and what effects.
@@ -25,6 +26,8 @@
 - Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — planned: ROADMAP Phase 12, SYSTEMS.md §12.
 - Done (PR #15): Cover UI key handlers in the smoke test. The smoke test now sends real key events for B and T and presses a Research button. Closes F-007 and F-010.
 - Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows.
+- Onboarding / tutorial: deferred to a later, playable version. (future plan) Why: first-run hints help only once the core loop is playable; revisit after worker assignment, alerts, and resident growth land.
+- Production chains (deferred): (a) farms can sell produce into market stock for caravans and merchants; (b) taverns get a small bonus when farm stock is above zero. (future plan) Why: connect farms to trade and taverns once production chains are designed; keep v1 aggregate stock simple.
 - Onboarding / tutorial: first-run hints or help overlay so players know what to do (addresses reported confusing UX). (future plan) Why: new players do not know the keys or goals.
 - Production chains (deferred): (a) farms can sell produce into market stock for caravans and merchants; (b) taverns get a small bonus when farm stock is above zero. (future plan) Why: connect farms to trade and taverns once production chains are designed; keep v1 aggregate stock simple.
 
