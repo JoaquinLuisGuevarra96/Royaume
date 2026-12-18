@@ -17,7 +17,7 @@
 ## Proposals
 - 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session) — planned: ROADMAP Phase 6, SYSTEMS.md §5.
 - Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — planned: ROADMAP Phase 12, SYSTEMS.md §12.
-- Cover UI key handlers in the smoke test (send key events for B and T, press a Research button). Why: F-007 and F-010 repeat the same gap. Expected benefit: key input is checked, not read. Cost: small smoke test change. Risk: input events in headless mode need a test hook. Measure: smoke test fails if the B or T handler is removed.
+- Done (PR #15): Cover UI key handlers in the smoke test. The smoke test now sends real key events for B and T and presses a Research button. Closes F-007 and F-010.
 
 ## Done log
 - T-002 (passerbys travel the road) accepted. Smoke PASS. Low findings F-001, F-002 noted.
@@ -29,11 +29,11 @@
 - T-006 (future plan) accepted. NPC movement in ROADMAP Phase 6; developer tools in ROADMAP Phase 12; SYSTEMS.md updated.
 - Retro: smoke test pinned every low finding fix; friction: tightening T-004 AC-3 needed a full contract v3; proposal: none.
 - Phase 3 session opened (Option A: town stats HUD and budget view, T-007). Post-Black Death event noted for a future discussion.
-- T-007 (town stats HUD and budget view) accepted. Top bar labels Population and Happiness; budget view (key B) shows income, expenses and net; totals saved. Low findings F-007, F-008 noted. Smoke PASS.
-- T-007 (town stats HUD and budget view) accepted. Top bar labels Population and Happiness; budget view (key B) shows income, expenses and net; totals saved. Low findings F-007, F-008 noted. Smoke PASS.
+- T-007 (town stats HUD and budget view) accepted. Top bar labels Population and Happiness; budget view (key B) shows income, expenses and net; totals saved. Low finding F-007 closed by PR #15; F-008 noted. Smoke PASS.
+- T-007 (town stats HUD and budget view) accepted. Top bar labels Population and Happiness; budget view (key B) shows income, expenses and net; totals saved. Low finding F-007 closed by PR #15; F-008 noted. Smoke PASS.
 - Retro: smoke test checked budget totals, net, toggle and save/load; friction: SYSTEMS.md section 10 lacks the budget view key, left for a docs pass (F-008); proposal: none.
 - T-008 (tech tree v1) accepted. 5 techs, research costs money and time, one at a time, stops on pause, tech panel with T, research state saved. Phase 3 exit check met. Low findings F-009, F-010 noted. Smoke PASS.
 - Retro: smoke test covered the cost gate, prerequisite gate, pause, completion and save/load of research; friction: the T key and Research button were checked by code reading only (F-010), same gap as F-007; proposal: cover UI key handlers in the smoke test.
 - T-009 (record tech tree v1 as a sketch and plan v2) accepted. D-012: tech tree v1 is a rough sketch only; final tree must be fuller and connect to present features (inn, passerbys, income, budget). T-010 tech tree v2 is ready. Docs only; no code change.
-- T-010 (tech tree v2: present-feature techs) accepted. 4 techs with gameplay effects (hospitality, road_improvements, frugal_construction, bookkeeping); 9 techs total; base values unchanged; 25% research discount; smoke PASS. Low finding F-010 noted (UI key handlers still code-read only).
+- T-010 (tech tree v2: present-feature techs) accepted. 4 techs with gameplay effects (hospitality, road_improvements, frugal_construction, bookkeeping); 9 techs total; base values unchanged; 25% research discount; smoke PASS. Low finding F-010 closed by PR #15.
 - Retro: docs-only session kept the change small; friction: T-008 techs pointed only at later phases and ignored present features; proposal: none (T-010 covers the fix).
