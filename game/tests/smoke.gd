@@ -162,6 +162,33 @@ func _init():
 		grid.remove_building(rhouse)
 		instance.population = 0
 
+	# Behavior: tech effects (heavy_plow, three_field, stone_buildings, water_mill, scales_ledgers).
+	if instance.has_method("get_farm_amount") and instance.has_method("get_residents_per_house"):
+		instance.researched = []
+		if instance.get_farm_amount() != 5:
+			failures.append("base farm amount wrong")
+		instance.researched.append("heavy_plow")
+		if instance.get_farm_amount() != 7:
+			failures.append("heavy_plow effect wrong")
+		instance.researched.append("three_field")
+		if instance.get_farm_amount() != 10:
+			failures.append("three_field effect wrong")
+		instance.researched.append("water_mill")
+		if instance.get_farm_amount() != 12:
+			failures.append("water_mill effect wrong")
+		if instance.get_residents_per_house() != 4:
+			failures.append("base residents per house wrong")
+		instance.researched.append("stone_buildings")
+		if instance.get_residents_per_house() != 6:
+			failures.append("stone_buildings effect wrong")
+		if instance.get_market_income() != 5:
+			failures.append("base market income wrong")
+		instance.researched.append("scales_ledgers")
+		if instance.get_market_income() != 7:
+			failures.append("scales_ledgers effect wrong")
+		# restore
+		instance.researched = []
+
 	# Behavior: resource alerts show in the alert bar.
 	var ui_node = instance.get_node_or_null("UI")
 	if ui_node != null and ui_node.has_method("get_alert_text"):
