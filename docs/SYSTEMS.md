@@ -283,3 +283,11 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Caravans supply the market: every 30 seconds of game time, 5 ale and 5 food are added.
 - Buy and sell methods move stock between market and inn and adjust money.
 - Prices are fixed in v1; supply and demand adjustment is deferred.
+
+## Housing and residents (v1)
+
+- Housing building (cost 80). Each house holds 4 residents.
+- Resident count = housing count * 4 (aggregate).
+- Residents are employed at existing businesses (inn, tavern, market); each business holds 4 residents. Unemployed residents lower happiness.
+- Consumption: every 60 seconds of game time, residents consume 1 ale and 1 food per 4 residents from inn stock. Rent of 1 money per employed resident is collected. Happiness rises on sufficient stock, falls on shortage.
+- Residents are aggregate in v1; per-resident tracking deferred.

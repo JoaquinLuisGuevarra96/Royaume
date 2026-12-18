@@ -34,7 +34,7 @@ func _ready() -> void:
 	lbl_speed = _make_label("Speed: 1x")
 	lbl_zone = _make_label("Zone: none")
 	lbl_stock = _make_label("Stock: 0/0")
-	lbl_build = _make_label("Build: none (I inn, V tavern, M market)")
+	lbl_build = _make_label("Build: none (I inn, V tavern, M market, H housing)")
 	for l in [lbl_money, lbl_pop, lbl_happy, lbl_date, lbl_speed, lbl_zone, lbl_stock, lbl_build]:
 		top_bar.add_child(l)
 

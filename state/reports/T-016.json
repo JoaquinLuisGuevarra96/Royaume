@@ -1,0 +1,77 @@
+{
+  "task_id": "T-016",
+  "contract_version": 1,
+  "contract_digest": "sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b",
+  "builder": {
+    "agent": "builder-session",
+    "fresh_context": false
+  },
+  "artifacts_changed": [
+    {
+      "path": "game/scripts/grid_map.gd",
+      "digest": "sha256:7ac5f77ef8d1ccd1ddfbe6cbc957062d948389abd4062351ffff941c534a22f0",
+      "lines": "+3/-0"
+    },
+    {
+      "path": "game/scripts/main.gd",
+      "digest": "sha256:c0d365716f893ccc7707a90971d0f518046477d949694d990dc49d26f42e013e",
+      "lines": "+60/-0"
+    },
+    {
+      "path": "game/scripts/ui_shell.gd",
+      "digest": "sha256:5ebb717860bc72137e89c1ee3135cadf9a878a083572c13898dc8166f62d2693",
+      "lines": "+1/-1"
+    },
+    {
+      "path": "game/tests/smoke.gd",
+      "digest": "sha256:4bd27c5c3fc287938324fee421053a00f586cfc425127a7b61c769c35371fc20",
+      "lines": "+30/-0"
+    },
+    {
+      "path": "docs/SYSTEMS.md",
+      "digest": "sha256:06038233a91e46c0c8b848c3123edb1681aa52ee455df72e75a8ad3014bce466",
+      "lines": "+8/-0"
+    }
+  ],
+  "criteria_results": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "grep -q \"func is_housing_at\" game/scripts/grid_map.gd && grep -q \"HOUSING_COST\" game/scripts/main.gd: exit 0"
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "grep -q \"resident_count\" game/scripts/main.gd && grep -q \"unemployed\" game/scripts/main.gd: exit 0"
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "grep -q \"consumption\" game/scripts/main.gd: exit 0"
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "godot --headless --path game --script res://tests/smoke.gd: SMOKE PASS, exit 0"
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "grep -q \"housing\" docs/SYSTEMS.md: exit 0"
+    },
+    {
+      "id": "AC-6",
+      "status": "pass",
+      "evidence": "grep -q \"housing\" game/scripts/ui_shell.gd: exit 0"
+    }
+  ],
+  "deviations": [
+    "Residents are aggregate; per-resident tracking deferred"
+  ],
+  "gaps": [],
+  "risks": [
+    "Consumption demand uses resident_count/4; may need tuning"
+  ],
+  "stop_condition_hit": null,
+  "confidence": "high"
+}

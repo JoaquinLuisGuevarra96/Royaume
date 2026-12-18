@@ -16,6 +16,10 @@ const TAVERN_COST := 100
 const TAVERN_INCOME := 20
 const TAVERN_STOCK_BONUS := 10
 const MARKET_COST := 150
+const HOUSING_COST := 80
+const RESIDENTS_PER_HOUSE := 4
+const CONSUMPTION_INTERVAL := 60.0
+const RENT_PER_RESIDENT := 1
 const MARKET_INCOME := 5
 const MARKET_BUY_PRICE_ALE := 4
 const MARKET_BUY_PRICE_FOOD := 3
@@ -30,6 +34,7 @@ var inn_food_stock: int = 0
 var market_ale_stock: int = 0
 var market_food_stock: int = 0
 var caravan_timer: float = 0.0
+var consumption_timer: float = 0.0
 const CARAVAN_INTERVAL := 30.0
 const CARAVAN_AMOUNT := 5
 
@@ -102,6 +107,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					build_mode = "tavern"
 				KEY_M:
 					build_mode = "market"
+				KEY_H:
+					build_mode = "housing"
 				KEY_R:
 					build_mode = "zone_residential"
 				KEY_C:
@@ -119,7 +126,7 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	var g = _get_grid()
 	if g == null or not g.has_method("place_building"):
 		return false
-	var cost := get_inn_cost() if btype == "inn" else (TAVERN_COST if btype == "tavern" else (MARKET_COST if btype == "market" else 0))
+	var cost := get_inn_cost() if btype == "inn" else (TAVERN_COST if btype == "tavern" else (MARKET_COST if btype == "market" else (HOUSING_COST if btype == "housing" else 0)))
 	if money < cost:
 		return false
 	if not g.place_building(cell, btype):
@@ -151,6 +158,58 @@ func get_tavern_income() -> int:
 
 func get_market_income() -> int:
 	return MARKET_INCOME
+
+func get_housing_count() -> int:
+	var g = _get_grid()
+	if g == null or not g.has_method("get_buildings"):
+		return 0
+	var buildings: Dictionary = g.get_buildings()
+	var n: int = 0
+	for cell in buildings:
+		if str(buildings[cell]) == "housing":
+			n += 1
+	return n
+
+func get_business_count() -> int:
+	var g = _get_grid()
+	if g == null or not g.has_method("get_buildings"):
+		return 0
+	var buildings: Dictionary = g.get_buildings()
+	var n: int = 0
+	for cell in buildings:
+		var b: String = str(buildings[cell])
+		if b == "inn" or b == "tavern" or b == "market":
+			n += 1
+	return n
+
+func get_resident_count() -> int:
+	return get_housing_count() * RESIDENTS_PER_HOUSE
+
+func get_employed_count() -> int:
+	var jobs: int = get_business_count() * RESIDENTS_PER_HOUSE
+	return min(get_resident_count(), jobs)
+
+func get_unemployed_count() -> int:
+	return get_resident_count() - get_employed_count()
+
+func _run_consumption() -> void:
+	var residents: int = get_resident_count()
+	if residents <= 0:
+		return
+	var demand: int = max(1, residents / 4)
+	var had_stock: bool = inn_ale_stock >= demand and inn_food_stock >= demand
+	if had_stock:
+		inn_ale_stock -= demand
+		inn_food_stock -= demand
+		happiness = min(happiness + 0.5, 100.0)
+	else:
+		happiness = max(happiness - 1.0, 0.0)
+	var employed: int = get_employed_count()
+	money += employed * RENT_PER_RESIDENT
+	total_income += employed * RENT_PER_RESIDENT
+	var unemployed: int = get_unemployed_count()
+	if unemployed > 0:
+		happiness = max(happiness - 0.5, 0.0)
 
 func on_market_visited() -> void:
 	money += MARKET_INCOME
@@ -284,6 +343,10 @@ func _process(delta: float) -> void:
 			caravan_timer -= CARAVAN_INTERVAL
 			market_ale_stock += CARAVAN_AMOUNT
 			market_food_stock += CARAVAN_AMOUNT
+		consumption_timer += delta * ts.speed
+		if consumption_timer >= CONSUMPTION_INTERVAL:
+			consumption_timer -= CONSUMPTION_INTERVAL
+			_run_consumption()
 	# Research advances only with running game time; paused or no TimeSystem = no progress.
 	if current_research == "" or ts == null or ts.paused:
 		return

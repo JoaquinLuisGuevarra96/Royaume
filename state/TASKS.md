@@ -15,3 +15,4 @@
 | T-013 | Taverns: building, resources, tech tree | controlled | accepted | development | T-012 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 5 and 9, docs/SYSTEMS.md sections 3, 4, 6, 7) | contracts/T-013.json | - | medium | 0 |
 | T-014 | Needs and wants for inn and tavern consumers | controlled | accepted | development | T-013 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 6, docs/SYSTEMS.md sections 5, 6, 7) | contracts/T-014.json | - | medium | 0 |
 | T-015 | Market: building, prices, caravan supply | controlled | accepted | development | T-014 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 5 and 8, docs/SYSTEMS.md sections 4, 6, 7) | contracts/T-015.json | - | medium | 0 |
+| T-016 | Housing and residents | controlled | accepted | development | T-015 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 6, docs/SYSTEMS.md sections 5, 6, 7) | contracts/T-016.json | - | medium | 0 |

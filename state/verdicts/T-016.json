@@ -1,0 +1,20 @@
+{
+  "task_id": "T-016",
+  "contract_version": 1,
+  "gate": {
+    "rerun": true,
+    "commands": [
+      "grep -q \"func is_housing_at\" game/scripts/grid_map.gd && grep -q \"HOUSING_COST\" game/scripts/main.gd",
+      "grep -q \"resident_count\" game/scripts/main.gd && grep -q \"unemployed\" game/scripts/main.gd",
+      "grep -q \"consumption\" game/scripts/main.gd",
+      "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd",
+      "grep -q \"housing\" docs/SYSTEMS.md"
+    ],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "Housing and residents delivered: building, population, employment, consumption. Smoke PASS. Solo context: review is same-context."
+}

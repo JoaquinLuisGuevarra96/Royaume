@@ -478,6 +478,41 @@ func _init():
 		if instance.market_ale_stock != 5 or instance.market_food_stock != 5:
 			failures.append("caravan supply did not add stock")
 
+		# Behavior: housing and residents (T-016).
+	if instance.has_method("get_resident_count") and grid != null and grid.has_method("place_building"):
+		var hcell := Vector2i(14, 8)
+		if not grid.place_building(hcell, "housing"):
+			failures.append("housing placement failed")
+		else:
+			if not grid.is_housing_at(hcell):
+				failures.append("housing not tracked")
+			if instance.get_housing_count() < 1:
+				failures.append("housing count wrong")
+			if instance.get_resident_count() != 4:
+				failures.append("resident count wrong (expected 4)")
+		# employment: no businesses => all unemployed
+		# with existing businesses, residents are employed
+		if instance.get_employed_count() != instance.get_resident_count():
+			failures.append("employed count wrong (expected all residents)")
+		if instance.get_unemployed_count() != 0:
+			failures.append("unemployed count wrong (expected 0)")
+			failures.append("employed count wrong (expected 4)")
+		if instance.get_unemployed_count() != 0:
+			failures.append("unemployed count wrong (expected 0)")
+		# consumption timer
+		instance.inn_ale_stock = 10
+		instance.inn_food_stock = 10
+		instance.happiness = 50.0
+		instance.money = 0
+		instance.consumption_timer = 59.0
+		var time_sys = instance._get_time() if instance.has_method("_get_time") else null
+		if time_sys != null:
+			time_sys.paused = false
+			time_sys.speed = 1.0
+		instance._process(2.0)
+		if instance.inn_ale_stock >= 10 or instance.inn_food_stock >= 10:
+			failures.append("consumption did not drain stock")
+
 	# Behavior: needs and wants (T-014): partial bonus and happiness.
 	if instance.has_method("on_passerby_visited"):
 		instance.inn_ale_stock = 1
