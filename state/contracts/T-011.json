@@ -1,0 +1,82 @@
+{
+  "id": "T-011",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Add zoning: paint tiles as residential, commercial or farming; store and save zones; show them on the map.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 3 and docs/SYSTEMS.md section 6)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "docs/ROADMAP.md#phase-3",
+    "docs/SYSTEMS.md#1-map-and-world",
+    "docs/SYSTEMS.md#6-buildings",
+    "game/scripts/grid_map.gd",
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies",
+    "preserve existing smoke test checks",
+    "preserve passerbys, inn, income, pause, budget, tech and save/load behavior",
+    "zones are data and display only in v1; no gameplay effects yet"
+  ],
+  "artifact_paths": [
+    "game/scripts/grid_map.gd",
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "grid_map.gd stores zones (Vector2i -> zone name) with set_zone, get_zone and get_zones methods; main.gd supports painting residential, commercial and farming zones.",
+      "verify": "grep -qw \"func set_zone\" game/scripts/grid_map.gd && grep -qw \"func get_zone\" game/scripts/grid_map.gd && grep -qw \"func get_zones\" game/scripts/grid_map.gd"
+    },
+    {
+      "id": "AC-2",
+      "statement": "Zones persist across save and load.",
+      "verify": "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "The headless smoke test passes with all existing checks plus zone checks: paint each zone type, read it back, and persist it across save/load.",
+      "verify": "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "ui_shell.gd shows the current zone tool.",
+      "verify": "grep -q \"zone\" game/scripts/ui_shell.gd"
+    }
+  ],
+  "out_of_scope": [
+    "zone effects on income, buildings or passerbys",
+    "placement rules based on zones",
+    "residents and housing",
+    "farms and farming gameplay",
+    "environmental events and The Great Sickness",
+    "art"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a new Godot plugin",
+    "needs a scene or autoload change beyond editing scripts"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-18T10:20:00Z",
+      "digest": "sha256:126a4405878a1e248e922f35fc786439485663fcbac8cd84fc8180fcd51870de"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-18T10:20:00Z",
+      "digest": "sha256:126a4405878a1e248e922f35fc786439485663fcbac8cd84fc8180fcd51870de"
+    }
+  ]
+}

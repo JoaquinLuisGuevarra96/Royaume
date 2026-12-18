@@ -1,14 +1,14 @@
 # Plan
 
 ## Goal
-Tech tree v2: add techs that affect features that exist now (inn, passerbys, income, budget) with real gameplay effects, on top of the v1 skeleton (D-012). T-010 controlled development, MINOR bump.
+Zoning: paint tiles as residential, commercial or farming; store and save zones; show them on the map (T-011). Data and display only in v1; no gameplay effects yet.
 
 ## Milestones
-- T-010: Tech tree v2: present-feature techs — contract T-010 v1 co-signed (digest sha256:318c21ab4412869156deee7f90501d07a26f3b81583866d30dc052f486e32421).
+- T-011: Zoning: residential, commercial, farming — contract T-011 v1 co-signed (digest sha256:126a4405878a1e248e922f35fc786439485663fcbac8cd84fc8180fcd51870de).
 
 ## Scope
-In: 4 new present-feature techs (hospitality, road_improvements, frugal_construction, bookkeeping) with gameplay effects; helper methods get_income_per_visit(), get_inn_cost(), get_spawn_interval(); research-cost discount when bookkeeping researched; apply effects in main.gd, passerbys spawner; ui_shell shows 9 techs; smoke test counts + effect checks; docs SYSTEMS.md §7 and ROADMAP.
-Out: zoning; later-phase tech effects (farms, stone buildings, mill, counting house); unlocking new buildings; taxes or wages; environmental events; art; replacing the v1 5-tech skeleton.
+In: zone storage in grid_map; set_zone/get_zone/get_zones; painting modes in main.gd; save/load of zones; zone display in ui and on grid; smoke test zone checks.
+Out: zone effects on income/buildings/passerbys; placement rules by zone; residents/housing; farms/farming gameplay; events; art.
 
 ## Budgets
 - iterations: 20
@@ -16,31 +16,26 @@ Out: zoning; later-phase tech effects (farms, stone buildings, mill, counting ho
 - wall clock: 4 h
 
 ## Open questions
-- Tech tree v2 design settled: 4 present-feature techs with numeric effects (D-012).
-- Final list of buildings for v1 (unchanged).
-- Trigger for The Great Sickness event (TBD, future).
+- None blocking.
 
-## Agenda (step [0], accepted 2026-12-18T10:01:01Z)
-- Ready tasks: T-010 tech tree v2 (controlled, development, depends T-008, T-009).
+## Agenda (step [0], accepted 2026-12-18T10:20:00Z)
+- Ready tasks: T-011 zoning (controlled, development, depends T-010).
 - Blocked tasks: none.
-- Deferred tasks: The Great Sickness event (D-009); zoning (later Phase 3 session); later-phase tech effects (Phase 9).
+- Deferred tasks: resources in inns (next session); taverns + resources/tech (next); needs/wants for inn and tavern consumers (next); environmental events (future).
 - Open decisions: final v1 building list; event trigger TBD.
-- Accepted option: tech tree v2 aimed at present features (inn, passerbys, income, budget).
-- This session will NOT do: zoning, later-phase tech effects, new buildings, event code, art.
-- Predicted semver bump: MINOR (feat). Branch: feat/tech-tree-v2-present-features. Hold: none.
+- Accepted option: zoning first, then resources in inns, then taverns, then needs/wants.
+- This session will NOT do: zone effects, placement rules, residents, farms, events, art.
+- Predicted semver bump: MINOR (feat). Branch: feat/zoning. Hold: none.
 - Review mode: same-context (review: "same-context", fresh_context: false).
 
 ## Commit outline
-1. feat(main): add present-feature techs with gameplay effects
-2. feat(main): apply tech effects to inn cost, income and research cost
-3. feat(spawner): apply road_improvements to spawn interval
-4. test(smoke): update tech count and add effect checks
-5. docs(systems): note tech tree v2 present-feature techs
-6. docs(state): close T-010 session
+1. feat(grid): add zone storage and painting
+2. feat(main): add zone painting modes and save/load
+3. feat(ui): show current zone tool and zone colors
+4. test(smoke): add zone checks
+5. docs(state): close T-011 session
 
 ## Carry-forward (written at session close)
-- T-010 accepted: 4 present-feature techs with gameplay effects (hospitality, road_improvements, frugal_construction, bookkeeping); 9 techs total; base values unchanged; 25% research discount; smoke PASS.
-- Low finding F-010 (UI key handlers checked by code reading only) still open; proposal to cover them in smoke test remains.
-- Phase 3 remaining: zoning (residential, commercial, farming) for a later session.
-- Open decisions: final v1 building list; start trigger for The Great Sickness event (TBD).
-- Next smallest coherent step: zoning session or Phase 4 resources.
+- T-011 accepted: zoning paints residential/commercial/farming tiles; stored and saved; display only. Smoke PASS.
+- Phase 3 complete (town stats, budget, tech tree v1 sketch, tech tree v2, zoning).
+- Next: resources in inns (Phase 4 slice), then taverns, then needs/wants.

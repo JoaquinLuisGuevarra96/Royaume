@@ -48,3 +48,9 @@
 | 44 | 2026-12-18T10:04:50Z | T-010 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. Low finding F-010 noted. |
 | 45 | 2026-12-18T10:04:50Z | T-010 | [8] | FINALIZE | Task accepted. Tech tree v2: 4 present-feature techs with effects; smoke PASS. |
 | 46 | 2026-12-18T10:04:50Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
+| 47 | 2026-12-18T10:20:00Z | - | [0] | AGENDA_ACCEPTED | Zoning: residential, commercial, farming (T-011). Following sessions: resources in inns, then taverns + resources/tech, then needs/wants for inn and tavern consumers. Other brainstormed items deferred. |
+| 48 | 2026-12-18T10:30:00Z | T-011 | [2] | CO_SIGNED | Director co-signed T-011 v1 (digest sha256:126a4405878a1e248e922f35fc786439485663fcbac8cd84fc8180fcd51870de). Status set to active. |
+| 49 | 2026-12-18T10:35:00Z | T-011 | [4] | TEST_PASS | All four ACs pass; smoke SMOKE PASS exit 0. |
+| 50 | 2026-12-18T10:35:00Z | T-011 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 51 | 2026-12-18T10:35:00Z | T-011 | [8] | FINALIZE | Task accepted. Zoning: residential, commercial, farming. Smoke PASS. |
+| 52 | 2026-12-18T10:35:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
