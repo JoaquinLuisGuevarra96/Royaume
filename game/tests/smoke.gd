@@ -1054,6 +1054,91 @@ func _init():
 		instance.market_day_active = false
 		instance.last_market_day = 0
 
+	# Behavior: developer tools (T-020) - debug mode, dashboard, god mode.
+	if instance.has_method("toggle_debug") and instance.has_method("is_debug_mode"):
+		instance.debug_mode = false
+		if instance.is_debug_mode():
+			failures.append("debug_mode default not false")
+		instance.toggle_debug()
+		if not instance.is_debug_mode():
+			failures.append("toggle_debug did not flip debug_mode")
+		instance.toggle_debug()
+		if instance.is_debug_mode():
+			failures.append("toggle_debug did not flip back")
+		# grant_money
+		if instance.has_method("grant_money"):
+			instance.money = 0
+			instance.grant_money(100)
+			if instance.money != 100:
+				failures.append("grant_money did not add money")
+		# god mode free placement
+		if instance.has_method("toggle_god") and instance.has_method("is_god_mode") and grid != null and grid.has_method("place_building"):
+			instance.god_mode = false
+			instance.money = 0
+			instance.toggle_god()
+			if not instance.is_god_mode():
+				failures.append("toggle_god did not flip god_mode")
+			var gcell := Vector2i(23, 15)
+			var money_before: int = instance.money
+			if not instance.try_place_building(gcell, "inn"):
+				failures.append("god mode placement failed without money")
+			elif instance.money != money_before:
+				failures.append("god mode deducted money on placement")
+			instance.god_mode = false
+			grid.remove_building(gcell)
+	# UI developer tools checks.
+	if ui != null:
+		if ui.has_method("toggle_debug"):
+			var do_before: bool = false
+			if instance != null and instance.has_method("is_debug_mode"):
+				do_before = instance.is_debug_mode()
+			ui.toggle_debug()
+			if instance != null and instance.has_method("is_debug_mode"):
+				if instance.is_debug_mode() == do_before:
+					failures.append("UI toggle_debug did not flip debug_mode")
+			ui.toggle_debug()
+		if ui.get("debug_overlay") == null:
+			failures.append("debug_overlay missing")
+		if ui.get("dashboard_panel") == null:
+			failures.append("dashboard_panel missing")
+		if not ui.has_method("toggle_dashboard"):
+			failures.append("toggle_dashboard missing")
+		else:
+			var dp = ui.get("dashboard_panel")
+			ui.toggle_dashboard()
+			ui._process(0.0)
+			if dp == null or not dp.visible:
+				failures.append("dashboard panel did not open")
+			ui.toggle_dashboard()
+			if dp != null and dp.visible:
+				failures.append("dashboard panel did not close")
+		# key handlers
+		if ui.has_method("_unhandled_input"):
+			var key_f1 := InputEventKey.new()
+			key_f1.keycode = KEY_F1
+			key_f1.pressed = true
+			key_f1.echo = false
+			ui._unhandled_input(key_f1)
+			ui._process(0.0)
+			var do_after: bool = false
+			if instance != null and instance.has_method("is_debug_mode"):
+				do_after = instance.is_debug_mode()
+			if not do_after:
+				failures.append("KEY_F1 did not enable debug mode")
+			# reset
+			ui.toggle_debug()
+		var key_f2 := InputEventKey.new()
+		key_f2.keycode = KEY_F2
+		key_f2.pressed = true
+		key_f2.echo = false
+		ui._unhandled_input(key_f2)
+		ui._process(0.0)
+		var dp2 = ui.get("dashboard_panel")
+		if dp2 == null or not dp2.visible:
+			failures.append("KEY_F2 did not open dashboard")
+		# reset
+		ui.toggle_dashboard()
+
 	if failures.size() > 0:
 		_fail(", ".join(failures))
 		return
