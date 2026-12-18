@@ -37,4 +37,5 @@ Out: per-resident tracking; demographics/alignment/values; jobs beyond count; fa
 6. docs(state): close T-016 session
 
 ## Carry-forward (written at session close)
-- (to be filled at close)
+- T-016 accepted: housing (cost 80), 4 residents per house, employment, consumption, rent. Smoke PASS.
+- Next: farm (supply) and per-building stock.

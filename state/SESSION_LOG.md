@@ -79,3 +79,8 @@
 | 75 | 2026-12-18T12:20:00Z | T-015 | [8] | FINALIZE | Task accepted. Market: building, prices, caravan supply. Smoke PASS. |
 | 76 | 2026-12-18T12:20:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
 | 77 | 2026-12-18T12:30:00Z | - | [0] | AGENDA_ACCEPTED | Housing and residents (T-016). Farm follows. |
+| 78 | 2026-12-18T12:45:00Z | T-016 | [2] | CO_SIGNED | Director co-signed T-016 v1 (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b). Status set to active. |
+| 79 | 2026-12-18T12:50:00Z | T-016 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0. |
+| 80 | 2026-12-18T12:50:00Z | T-016 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 81 | 2026-12-18T12:50:00Z | T-016 | [8] | FINALIZE | Task accepted. Housing and residents. Smoke PASS. |
+| 82 | 2026-12-18T12:50:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
