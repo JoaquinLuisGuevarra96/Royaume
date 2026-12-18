@@ -10,12 +10,18 @@ var tex_farm: Texture2D
 var tex_road: Texture2D
 
 func _ready() -> void:
-	tex_inn = load("res://assets/sprites/inn.png")
-	tex_tavern = load("res://assets/sprites/tavern.png")
-	tex_market = load("res://assets/sprites/market.png")
-	tex_housing = load("res://assets/sprites/housing.png")
-	tex_farm = load("res://assets/sprites/farm.png")
-	tex_road = load("res://assets/sprites/road.png")
+	if ResourceLoader.exists("res://assets/sprites/inn.png"):
+		tex_inn = load("res://assets/sprites/inn.png")
+	if ResourceLoader.exists("res://assets/sprites/tavern.png"):
+		tex_tavern = load("res://assets/sprites/tavern.png")
+	if ResourceLoader.exists("res://assets/sprites/market.png"):
+		tex_market = load("res://assets/sprites/market.png")
+	if ResourceLoader.exists("res://assets/sprites/housing.png"):
+		tex_housing = load("res://assets/sprites/housing.png")
+	if ResourceLoader.exists("res://assets/sprites/farm.png"):
+		tex_farm = load("res://assets/sprites/farm.png")
+	if ResourceLoader.exists("res://assets/sprites/road.png"):
+		tex_road = load("res://assets/sprites/road.png")
 const GRID_W := 24
 const GRID_H := 16
 

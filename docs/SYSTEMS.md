@@ -179,7 +179,7 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Tutorial hint: short hints at the bottom guide the first run.
 - Build menu: left panel lists buildings with keys and costs.
 - Sound: toggle with K; simple SFX on building placement.
-- Art: buildings and roads use placeholder sprites from assets/sprites/.
+- Art: buildings and roads fall back to colored rectangles when sprite files are absent (assets/sprites/).
 - Minimap (maybe later).
 
 ## 12. Developer Tools
