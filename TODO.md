@@ -15,11 +15,9 @@
 - Phase 9 session: resident growth (feat/resident-growth). MINOR. Passerbys become residents via inn visit + fee + housing capacity; residents tracked as count; save/load; smoke. No children, no per-resident tracking, no town hall.
 - Phase 8 session: external economy (feat/external-economy). MINOR. Trade routes, import/export at outside prices, caravan visits, market days with surge and stall fees. Smoke checks.
 - Phase 12 session: developer tools (feat/developer-tools). MINOR. Debug mode (F1), dashboard (F2), god mode (F3/F4). Smoke checks.
+- Phase 6 session: omni-directional NPC movement (T-021, T-022, T-023). MINOR/PATCH. 8-direction movement capability; edge spawning added then reverted to main-road spawning; smoke checks.
 
 ## Next agenda
-- External economy: trade routes, import/export, market days. (Roadmap Phase 8.)
-- Developer tools: debug mode, dashboard, god mode. (Roadmap Phase 12; SYSTEMS.md §12.)
-- Housekeeping: sync ROADMAP.md, TODO.md, and state files with shipped features.
 - Courthouse: building with disputes, crime, laws. (Roadmap Phase 7/10.)
 
 ## Future agenda
@@ -29,7 +27,6 @@
 - Per-resident tracking and demographics. (Roadmap Phase 6 depth.)
 
 ## Open decisions
-- Design of tech tree v2: which present-feature techs (inn, passerbys, income, budget) and what effects.
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Start trigger for The Great Sickness environmental event (TBD; future distant version, D-009).
 
@@ -39,7 +36,7 @@
 
 ## Proposals
 - 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session) — delivered: T-021 (8-direction capability); spawning stays on the main road (T-023).
-- Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — planned: ROADMAP Phase 12, SYSTEMS.md §12.
+- Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — delivered: T-020 (debug mode, dashboard, god mode).
 - Done (PR #15): Cover UI key handlers in the smoke test. The smoke test now sends real key events for B and T and presses a Research button. Closes F-007 and F-010.
 - Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows.
 - Onboarding / tutorial: deferred to a later, playable version. (future plan) Why: first-run hints help only once the core loop is playable; revisit after worker assignment, alerts, and resident growth land.
@@ -78,3 +75,4 @@
 - T-021 (omni-directional NPC movement v1) accepted: 8-direction movement for passerbys (N, NE, E, SE, S, SW, W, NW), bounds despawn, smoke PASS. Residents remain aggregate counts.
 - T-022 (8-direction spawning) accepted: spawner picks a random 8 direction and spawns at the matching map edge; default spawn_one() stays East; smoke PASS.
 - T-023 (spawn on main road) accepted: edge spawning reverted; passerbys spawn at the main-road left entry, moving East; 8-direction capability kept; smoke PASS.
+- T-024 (housekeeping docs sync) accepted: ROADMAP Next Step, TODO agenda/proposals, state files updated; T-020 row restored; tech panel count fixed.

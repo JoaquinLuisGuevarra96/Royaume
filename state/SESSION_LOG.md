@@ -114,3 +114,5 @@
 | 110 | 2026-12-18T20:35:00Z | T-023 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0. |
 | 111 | 2026-12-18T20:35:00Z | T-023 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 112 | 2026-12-18T20:35:00Z | T-023 | [8] | FINALIZE | Task accepted. Passerbys spawn on the main road; 8-direction capability kept; smoke PASS. Retro: worked - small revert kept visit detection intact; friction - none major; proposal - none. |
+| 113 | 2026-12-18T20:45:00Z | - | [0] | AGENDA_ACCEPTED | Housekeeping: sync ROADMAP.md, TODO.md, and state files with shipped features. T-024. Docs only. Branch docs/sync-shipped-features. |
+| 114 | 2026-12-18T20:50:00Z | T-024 | [8] | FINALIZE | Task accepted. Docs sync: ROADMAP Next Step, TODO agenda/proposals, state PLAN Goal, restored missing T-020 row in TASKS.md, fixed tech panel count (10) in SYSTEMS.md. Retro: worked - stale entries found by cross-checking TASKS.md; friction - T-020 row was lost in an earlier replace; proposal - none. |

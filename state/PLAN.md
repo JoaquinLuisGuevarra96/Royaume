@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Developer tools v1: debug mode (overlay + toggle), dashboard (live numbers), god mode (free placement + grant money). Save/load unaffected; smoke checks. (T-020, MINOR). Deferred: full canvas-drawn overlays, per-entity path rendering, performance profiling, packaging (Phase 12).
+Current: housekeeping docs sync (T-024). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023). Next: courthouse (Phase 7/10). Deferred: full tech tree (Phase 9), art pass and 2.5D (Phase 12).
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -102,3 +102,14 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 - This session will NOT do: resident entities, pathfinding, new buildings, art pass, economy effects.
 - Predicted semver bump: PATCH (fix). Branch: fix/main-road-spawning. Hold: none.
 - Review mode: same-context.
+
+## Agenda (step [0], accepted 2026-12-18)
+- Ready tasks: T-024 housekeeping docs sync (direct, requirements, depends T-023).
+- Accepted option: sync ROADMAP.md, TODO.md, and state files with shipped features.
+- This session will NOT do: code changes, new features, contract.
+- Predicted semver bump: docs only (no runtime change). Branch: docs/sync-shipped-features. Hold: none.
+- Review mode: same-context.
+
+## Carry-forward (written at session close)
+- T-024 accepted: docs/state synced with shipped features. Restored missing T-020 row in TASKS.md. Fixed tech panel count in SYSTEMS.md.
+- Next: courthouse (Phase 7/10).
