@@ -1,14 +1,14 @@
 # Plan
 
 ## Goal
-Record Director feedback: tech tree v1 (T-008) is a rough sketch only, not the final design (D-012). Label it as a sketch in the docs and plan tech tree v2 (T-010), which ties techs to present features (inn, passerbys, income, budget). (AGENDA_ACCEPTED by Director feedback in chat.)
+Tech tree v2: add techs that affect features that exist now (inn, passerbys, income, budget) with real gameplay effects, on top of the v1 skeleton (D-012). T-010 controlled development, MINOR bump.
 
 ## Milestones
-- T-009: Record tech tree v1 as a sketch and plan tech tree v2 — accepted
+- T-010: Tech tree v2: present-feature techs — contract T-010 v1 co-signed (digest sha256:318c21ab4412869156deee7f90501d07a26f3b81583866d30dc052f486e32421).
 
 ## Scope
-In: DECISIONS.md D-012; SYSTEMS.md section 7 note that tech tree v1 is a sketch and must connect to present features; ROADMAP.md Phase 3, Phase 9 and Next Step; TASKS.md T-009 and T-010; TODO.md.
-Out: code changes, tech effects, new techs, zoning, event code.
+In: 4 new present-feature techs (hospitality, road_improvements, frugal_construction, bookkeeping) with gameplay effects; helper methods get_income_per_visit(), get_inn_cost(), get_spawn_interval(); research-cost discount when bookkeeping researched; apply effects in main.gd, passerbys spawner; ui_shell shows 9 techs; smoke test counts + effect checks; docs SYSTEMS.md §7 and ROADMAP.
+Out: zoning; later-phase tech effects (farms, stone buildings, mill, counting house); unlocking new buildings; taxes or wages; environmental events; art; replacing the v1 5-tech skeleton.
 
 ## Budgets
 - iterations: 20
@@ -16,29 +16,31 @@ Out: code changes, tech effects, new techs, zoning, event code.
 - wall clock: 4 h
 
 ## Open questions
-- Tech tree v2 design: which present-feature techs and what effects (does not block T-009).
-- Final list of buildings for v1.
-- Trigger for The Great Sickness event (TBD).
+- Tech tree v2 design settled: 4 present-feature techs with numeric effects (D-012).
+- Final list of buildings for v1 (unchanged).
+- Trigger for The Great Sickness event (TBD, future).
 
-## Agenda (step [0], accepted 2026-12-18T09:43:13Z)
-- Ready tasks: T-009 record tech tree v1 as a sketch and plan tech tree v2 (direct, requirements, low risk). T-010 tech tree v2 (controlled, development) planned after T-009.
+## Agenda (step [0], accepted 2026-12-18T10:01:01Z)
+- Ready tasks: T-010 tech tree v2 (controlled, development, depends T-008, T-009).
 - Blocked tasks: none.
-- Deferred tasks: The Great Sickness event (D-009); zoning (later Phase 3 session).
-- Open decisions: tech tree v2 design; final v1 building list; event trigger TBD.
-- Accepted option: record Director feedback on tech tree v1 as a sketch and plan v2.
-- This session will NOT do: code changes, tech effects, new buildings, zoning, event code.
-- Predicted semver bump: PATCH (docs commit). Branch: docs/tech-tree-sketch-note. Hold: none.
-- Review mode: direct route (docs only, no behaviour change).
+- Deferred tasks: The Great Sickness event (D-009); zoning (later Phase 3 session); later-phase tech effects (Phase 9).
+- Open decisions: final v1 building list; event trigger TBD.
+- Accepted option: tech tree v2 aimed at present features (inn, passerbys, income, budget).
+- This session will NOT do: zoning, later-phase tech effects, new buildings, event code, art.
+- Predicted semver bump: MINOR (feat). Branch: feat/tech-tree-v2-present-features. Hold: none.
+- Review mode: same-context (review: "same-context", fresh_context: false).
 
 ## Commit outline
-1. docs(state): record tech tree v1 as a sketch and plan v2
-2. docs(state): close tech tree sketch note session
+1. feat(main): add present-feature techs with gameplay effects
+2. feat(main): apply tech effects to inn cost, income and research cost
+3. feat(spawner): apply road_improvements to spawn interval
+4. test(smoke): update tech count and add effect checks
+5. docs(systems): note tech tree v2 present-feature techs
+6. docs(state): close T-010 session
 
 ## Carry-forward (written at session close)
-- D-012: tech tree v1 (T-008) is a rough sketch only, not the final design. It has 5 techs with later-phase unlock notes and no gameplay effects.
-- The final tech tree must be fuller and must connect to present features (inn, passerbys, income, budget). SYSTEMS.md section 7 and ROADMAP.md Phase 3, Phase 9 and Next Step are updated.
-- T-010 (tech tree v2: present-feature techs) is ready (controlled, development). Contract not authored yet; co-sign needed.
+- T-010 accepted: 4 present-feature techs with gameplay effects (hospitality, road_improvements, frugal_construction, bookkeeping); 9 techs total; base values unchanged; 25% research discount; smoke PASS.
+- Low finding F-010 (UI key handlers checked by code reading only) still open; proposal to cover them in smoke test remains.
 - Phase 3 remaining: zoning (residential, commercial, farming) for a later session.
-- Open decisions: tech tree v2 design; final v1 building list; start trigger for The Great Sickness event (TBD).
-- Open proposal: cover UI key handlers in the smoke test (F-007, F-010).
-- Next smallest coherent step: open a new session for T-010 (tech tree v2) or zoning.
+- Open decisions: final v1 building list; start trigger for The Great Sickness event (TBD).
+- Next smallest coherent step: zoning session or Phase 4 resources.

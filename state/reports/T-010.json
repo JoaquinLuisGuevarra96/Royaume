@@ -1,0 +1,69 @@
+{
+  "task_id": "T-010",
+  "contract_version": 1,
+  "contract_digest": "sha256:318c21ab4412869156deee7f90501d07a26f3b81583866d30dc052f486e32421",
+  "builder": {
+    "agent": "builder-session",
+    "fresh_context": false
+  },
+  "artifacts_changed": [
+    {
+      "path": "game/scripts/main.gd",
+      "digest": "sha256:52a72e2ea407524779cf913cb395bd50d290b64074afb4b33d42006be32ff3f6",
+      "lines": "+45/-3"
+    },
+    {
+      "path": "game/scripts/passerby_spawner.gd",
+      "digest": "sha256:358b06f9ee3085b7abc33a6befcde57a1ea08331e3c34e23403da9f921589464",
+      "lines": "+12/-2"
+    },
+    {
+      "path": "game/tests/smoke.gd",
+      "digest": "sha256:792d653f6762f4e2267d393f56d6597bf618750427a710e113b92b5405f0ebc5",
+      "lines": "+30/-2"
+    },
+    {
+      "path": "docs/SYSTEMS.md",
+      "digest": "sha256:8d761468d90413cd1aba69ad0138cfec7efd6ce902ed3598db58bf5d9382e675",
+      "lines": "+6/-5"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "digest": "sha256:aeee763a6a3eb56214e5ac79d51065b02f1d34e9e1de0f402be33cea437a9024",
+      "lines": "+2/-2"
+    }
+  ],
+  "criteria_results": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "grep -qw \"func get_income_per_visit\" game/scripts/main.gd && grep -qw \"func get_inn_cost\" game/scripts/main.gd && grep -qw \"func get_spawn_interval\" game/scripts/main.gd && [ \"$(grep -c '\"group\":' game/scripts/main.gd)\" -eq 9 ]: exit 0"
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "grep -qw \"func toggle_tech\" game/scripts/ui_shell.gd && grep -qw \"KEY_T\" game/scripts/ui_shell.gd: exit 0"
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "godot --headless --path game --script res://tests/smoke.gd: SMOKE PASS, exit 0"
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "grep -q \"tech tree v2\" docs/SYSTEMS.md && grep -q \"tech tree v2\" docs/ROADMAP.md: exit 0"
+    }
+  ],
+  "deviations": [
+    "Research cost discount (bookkeeping) applies to all techs researched after bookkeeping, including v1 techs; v1 techs still have no other gameplay effect"
+  ],
+  "gaps": [
+    "The T key handler and the Research button press are still not exercised by the smoke test; they are checked by code reading only (F-010)"
+  ],
+  "risks": [
+    "Effects are keyed to tech ids in code; a future refactor in Phase 9 should replace this with a data-driven effect system"
+  ],
+  "stop_condition_hit": null,
+  "confidence": "high"
+}
