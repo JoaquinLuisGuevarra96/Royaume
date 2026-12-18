@@ -22,6 +22,9 @@ const TAVERN_STOCK_BONUS := 10
 const MARKET_COST := 150
 const HOUSING_COST := 80
 const FARM_COST := 70
+const COUNTING_HOUSE_COST := 120
+const COUNTING_HOUSE_INCOME := 8
+const TAX_INTERVAL := 60.0
 const FARM_INTERVAL := 60.0
 const FARM_AMOUNT := 5
 const RESIDENTS_PER_HOUSE := 4
@@ -45,6 +48,7 @@ var market_food_stock: int = 0
 var farm_stocks: Dictionary = {}  # Vector2i (farm cell) -> int
 var worker_assignments: Dictionary = {}  # Vector2i -> int (assigned workers per business building)
 var farm_timer: float = 0.0
+var tax_timer: float = 0.0
 var caravan_timer: float = 0.0
 var consumption_timer: float = 0.0
 const CARAVAN_INTERVAL := 30.0
@@ -128,6 +132,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					build_mode = "housing"
 				KEY_G:
 					build_mode = "farm"
+				KEY_L:
+					build_mode = "counting_house"
 				KEY_R:
 					build_mode = "zone_residential"
 				KEY_C:
@@ -151,6 +157,8 @@ func get_building_cost(btype: String) -> int:
 			return TAVERN_COST
 		"market":
 			return MARKET_COST
+		"counting_house":
+			return COUNTING_HOUSE_COST
 		"housing":
 			return HOUSING_COST
 		"farm":
@@ -296,7 +304,7 @@ func get_business_count() -> int:
 	var n: int = 0
 	for cell in buildings:
 		var b: String = str(buildings[cell])
-		if b == "inn" or b == "tavern" or b == "market" or b == "farm":
+		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house":
 			n += 1
 	return n
 
@@ -314,7 +322,7 @@ func _business_cells_sorted() -> Array:
 	var cells: Array = []
 	for cell in buildings:
 		var b: String = str(buildings[cell])
-		if b == "inn" or b == "tavern" or b == "market" or b == "farm":
+		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house":
 			cells.append(cell)
 	cells.sort()
 	return cells
@@ -576,6 +584,19 @@ func _process(delta: float) -> void:
 					to_remove.append(c)
 			for c in to_remove:
 				farm_stocks.erase(c)
+		# Tax collection from counting houses (independent timer).
+		var _ch_count: int = 0
+		var g3 = _get_grid()
+		if g3 != null and g3.has_method("get_buildings"):
+			for cell in g3.get_buildings():
+				if str(g3.get_buildings()[cell]) == "counting_house":
+					_ch_count += 1
+		if _ch_count > 0:
+			tax_timer += delta * ts.speed
+			if tax_timer >= TAX_INTERVAL:
+				tax_timer -= TAX_INTERVAL
+				money += COUNTING_HOUSE_INCOME * _ch_count
+				total_income += COUNTING_HOUSE_INCOME * _ch_count
 	# Autosave timer (runs with game time).
 	if ts != null and not ts.paused:
 		autosave_timer += delta * ts.speed
@@ -642,6 +663,7 @@ func save_game(slot: int = -1) -> bool:
 		"market_food_stock": market_food_stock,
 		"farm_stocks": _farm_stocks_array(),
 		"farm_timer": farm_timer,
+		"tax_timer": tax_timer,
 	}
 	var f := FileAccess.open(_save_path(slot), FileAccess.WRITE)
 	if f == null:
@@ -692,6 +714,7 @@ func load_game(slot: int = -1) -> bool:
 		# Backward compat: aggregate into first farm? Just store as total in a synthetic key is not possible; skip.
 		pass
 	farm_timer = float(parsed.get("farm_timer", farm_timer))
+	tax_timer = float(parsed.get("tax_timer", tax_timer))
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))

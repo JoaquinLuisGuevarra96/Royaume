@@ -81,6 +81,8 @@ func _draw() -> void:
 					bc = Color(0.7, 0.4, 0.2)
 				"farm":
 					bc = Color(0.3, 0.6, 0.2)
+				"counting_house":
+					bc = Color(0.6, 0.5, 0.2)
 			draw_rect(r, bc)
 
 func place_tile(cell: Vector2i, color: Color = Color(0.6, 0.4, 0.2)) -> bool:

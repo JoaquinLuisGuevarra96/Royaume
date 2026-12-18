@@ -112,7 +112,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 - Market: stalls for selling goods. Shows prices. Generates stall fees.
 - Farm: grows grain, raises livestock. Needs workers and land.
 - Tavern: sells ale and food. Higher appeal than inn. Needs ale supply.
-- Counting House: tracks money, taxes, loans. Unlocks finance tech.
+- Counting House: collects a small tax (8 money every 60s). Cost 120, key L. Unlocks finance tech.
 - Courthouse: handles disputes, crime, laws. Unlocks politics later.
 - Town Hall: handles residency applications, council, records.
 
