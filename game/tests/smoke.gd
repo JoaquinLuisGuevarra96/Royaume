@@ -49,6 +49,10 @@ func _init():
 		failures.append("save_game() method missing")
 	if not instance.has_method("load_game"):
 		failures.append("load_game() method missing")
+	if not instance.has_method("toggle_audio"):
+		failures.append("toggle_audio() method missing")
+	if ui != null and ui.get_node_or_null("BuildMenu") == null:
+		failures.append("build menu (BuildMenu) missing")
 
 	if failures.size() > 0:
 		_fail(", ".join(failures))
