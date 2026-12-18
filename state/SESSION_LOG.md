@@ -41,3 +41,6 @@
 | 37 | 2026-12-18T09:14:27Z | T-008 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. Low findings F-009, F-010 noted. |
 | 38 | 2026-12-18T09:14:27Z | T-008 | [8] | FINALIZE | Task accepted. Tech tree v1: 5 techs, timed research, tech panel with T, saved research state. |
 | 39 | 2026-12-18T09:18:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Phase 3 tech tree v1 delivered; F-008 fixed; event design note added; carry-forward written. |
+| 40 | 2026-12-18T09:43:13Z | - | [0] | AGENDA_ACCEPTED | Director feedback: tech tree v1 is a rough sketch; it must connect to present features (inn). Docs note and plan for tech tree v2 (T-009, T-010; D-012). |
+| 41 | 2026-12-18T09:45:00Z | T-009 | [8] | FINALIZE | Task accepted. D-012; docs mark tech tree v1 as a sketch; T-010 tech tree v2 ready. |
+| 42 | 2026-12-18T09:45:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). |

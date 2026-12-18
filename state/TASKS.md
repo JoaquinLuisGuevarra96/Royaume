@@ -8,3 +8,5 @@
 | T-006 | Put NPC movement and developer tools in the future plan | direct | accepted | requirements | T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md) | - | - | low | 1 |
 | T-007 | Town stats HUD and budget view | controlled | accepted | development | T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 3 and docs/SYSTEMS.md section 10) | contracts/T-007.json | - | medium | 1 |
 | T-008 | Tech tree v1 | controlled | accepted | development | T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 3 and docs/SYSTEMS.md section 7) | contracts/T-008.json | - | medium | 0 |
+| T-009 | Record tech tree v1 as a sketch and plan tech tree v2 | direct | accepted | requirements | T-008 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 9 and docs/SYSTEMS.md section 7) | - | - | low | 0 |
+| T-010 | Tech tree v2: present-feature techs | controlled | ready | development | T-008, T-009 | none (REQUIREMENTS.md has no FR IDs; see docs/SYSTEMS.md section 7 and state/DECISIONS.md D-012) | - | - | medium | 0 |

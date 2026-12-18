@@ -2,8 +2,10 @@
 
 ## Agenda
 - Phase 3 session: tech tree v1 (5 techs) — T-008, accepted. Event design note (D-009); F-008 docs fix (D-010).
+- Docs session: record tech tree v1 as a rough sketch and plan tech tree v2 (T-009, accepted; D-012).
 
 ## Open decisions
+- Design of tech tree v2: which present-feature techs (inn, passerbys, income, budget) and what effects.
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Start trigger for The Great Sickness environmental event (TBD; future distant version, D-009).
 
@@ -31,3 +33,5 @@
 - Retro: smoke test checked budget totals, net, toggle and save/load; friction: SYSTEMS.md section 10 lacks the budget view key, left for a docs pass (F-008); proposal: none.
 - T-008 (tech tree v1) accepted. 5 techs, research costs money and time, one at a time, stops on pause, tech panel with T, research state saved. Phase 3 exit check met. Low findings F-009, F-010 noted. Smoke PASS.
 - Retro: smoke test covered the cost gate, prerequisite gate, pause, completion and save/load of research; friction: the T key and Research button were checked by code reading only (F-010), same gap as F-007; proposal: cover UI key handlers in the smoke test.
+- T-009 (record tech tree v1 as a sketch and plan v2) accepted. D-012: tech tree v1 is a rough sketch only; final tree must be fuller and connect to present features (inn, passerbys, income, budget). T-010 tech tree v2 is ready. Docs only; no code change.
+- Retro: docs-only session kept the change small; friction: T-008 techs pointed only at later phases and ignored present features; proposal: none (T-010 covers the fix).
