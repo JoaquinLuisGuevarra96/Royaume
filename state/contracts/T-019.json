@@ -1,0 +1,111 @@
+{
+  "id": "T-019",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "External economy v1: outside (caravan) prices, import and export of ale and food, caravan visits on a schedule, market days with passerby surge and stall fees, plus save/load and smoke checks. Phase 8 (Roadmap).",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 8 and docs/SYSTEMS.md section 4)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "docs/ROADMAP.md#phase-8",
+    "docs/SYSTEMS.md#4-economy",
+    "game/scripts/main.gd",
+    "game/scripts/passerby_spawner.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies",
+    "preserve existing smoke test checks",
+    "preserve all existing gameplay, save/load, and tech behavior",
+    "import and export require a present caravan",
+    "market day is derived from the in-game day number",
+    "no new scenes or autoloads"
+  ],
+  "artifact_paths": [
+    "game/scripts/main.gd",
+    "game/scripts/passerby_spawner.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd",
+    "docs/SYSTEMS.md",
+    "docs/ROADMAP.md"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "main.gd defines outside buy and sell price constants for ale and food.",
+      "verify": "grep -q \"OUTSIDE_BUY_PRICE_ALE\" game/scripts/main.gd && grep -q \"OUTSIDE_SELL_PRICE_FOOD\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-2",
+      "statement": "main.gd has import and export methods for ale and food.",
+      "verify": "grep -q \"func import_ale\" game/scripts/main.gd && grep -q \"func export_ale\" game/scripts/main.gd && grep -q \"func import_food\" game/scripts/main.gd && grep -q \"func export_food\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "main.gd tracks caravan presence and market day state.",
+      "verify": "grep -q \"caravan_present\" game/scripts/main.gd && grep -q \"market_day_active\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "main.gd has an on_caravan_arrived method.",
+      "verify": "grep -q \"func on_caravan_arrived\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-5",
+      "statement": "main.gd persists external economy state in save_game and load_game.",
+      "verify": "grep -q \"caravan_present\" game/scripts/main.gd && grep -q \"market_day_active\" game/scripts/main.gd && grep -q \"caravan_visit_timer\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-6",
+      "statement": "main.gd accounts for market days in get_spawn_interval.",
+      "verify": "grep -q \"market_day_active\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-7",
+      "statement": "ui_shell.gd shows trade status.",
+      "verify": "grep -q \"lbl_trade\" game/scripts/ui_shell.gd"
+    },
+    {
+      "id": "AC-8",
+      "statement": "The headless smoke test passes.",
+      "verify": "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-9",
+      "statement": "docs/SYSTEMS.md describes the external economy.",
+      "verify": "grep -qi \"import/export\\|caravan visit\\|market day\" docs/SYSTEMS.md"
+    }
+  ],
+  "out_of_scope": [
+    "politics and laws (Phase 10)",
+    "new buildings",
+    "art pass and 2.5D (Phase 12)",
+    "per-resident tracking",
+    "price supply and demand adjustment (deferred)",
+    "trade route tech unlocks (Phase 9)"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a new Godot plugin",
+    "needs a new scene or autoload",
+    "breaks existing smoke test checks"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-18T16:30:00Z",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-18T16:35:00Z",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

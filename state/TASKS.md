@@ -18,3 +18,4 @@
 | T-016 | Housing and residents | controlled | accepted | development | T-015 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 6, docs/SYSTEMS.md sections 5, 6, 7) | contracts/T-016.json | - | medium | 0 |
 | T-017 | Farm building (supply) | controlled | accepted | development | T-016 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 5, docs/SYSTEMS.md sections 3, 6) | contracts/T-017.json | - | medium | 0 |
 | T-018 | Playability slice 1: UI polish, tutorial hints, art placeholders, audio hooks | controlled | accepted | development | T-017 | none (REQUIREMENTS.md has no FR IDs; see TODO.md proposal 'Make the game playable') | contracts/T-018.json | - | medium | 0 |
+| T-019 | External economy v1: trade routes, import/export, market days | controlled | active | development | T-018 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 8 and docs/SYSTEMS.md section 4) | contracts/T-019.json | - | medium | 0 |

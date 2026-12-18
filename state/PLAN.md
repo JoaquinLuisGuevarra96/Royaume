@@ -1,14 +1,14 @@
 # Plan
 
 ## Goal
-Playability slice 1: UI polish, first-run tutorial hints, minimal art placeholders for buildings and terrain, and audio hooks (manager, mute, simple SFX). Deferred: full art pass, music, advanced tutorial, performance, packaging. (T-018, MINOR).
+External economy v1: trade routes, import and export of ale and food at outside (caravan) prices, caravan visits on a schedule, market days with passerby surge and stall fees. Save/load and smoke checks. (T-019, MINOR). Deferred: politics and laws (Phase 10), new buildings, art pass and 2.5D (Phase 12), price supply and demand adjustment, trade route tech unlocks (Phase 9).
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
 
 ## Scope
-In: UI polish (readable labels, panels, build menu, help hints); first-run tutorial hints (keys, goals); minimal art placeholders for buildings and terrain (colored sprites/icons); audio hooks (manager, mute toggle, simple synthesized SFX); smoke checks where possible; docs.
-Out: full art pass; music; advanced tutorial; performance pass; packaging/installer; developer tools (debug/god mode); new gameplay systems; new buildings.
+In: outside (caravan) buy and sell prices for ale and food; import_ale/import_food and export_ale/export_food methods gated on caravan presence; caravan arrival timer and caravan_present state; market day derived from in-game day with passerby surge and stall fee; save/load of new state; smoke checks; minimal trade status in UI; docs (SYSTEMS.md section 4, ROADMAP Phase 8).
+Out: politics and laws (Phase 10); new buildings; art pass and 2.5D (Phase 12); per-resident tracking; price supply and demand adjustment; trade route tech unlocks (Phase 9); developer tools.
 
 ## Budgets
 - iterations: 20
@@ -48,3 +48,23 @@ Out: full art pass; music; advanced tutorial; performance pass; packaging/instal
 ## Carry-forward (written at session close)
 - T-018 accepted: playability slice 1 (UI polish, tutorial hints, art placeholders, audio hooks). Smoke PASS.
 - Next: full art pass, music, advanced tutorial, performance, packaging.
+
+## Agenda (step [0], accepted 2026-12-18)
+- Ready tasks: T-019 external economy v1 (controlled, development, depends T-018).
+- Blocked tasks: none.
+- Deferred tasks: politics (Phase 10); art pass and 2.5D (Phase 12); developer tools.
+- Open decisions: outside price values; market day cadence (every 7 in-game days).
+- Accepted option: external economy v1 (trade routes, import/export, market days).
+- This session will NOT do: politics, new buildings, art, 2.5D, per-resident tracking, price adjustment, tech unlocks.
+- Predicted semver bump: MINOR (feat). Branch: feat/external-economy. Hold: none.
+- Review mode: same-context.
+
+## Commit outline
+1. feat(main): add outside prices and import/export methods
+2. feat(main): add caravan visits and market days
+3. feat(main): market day surge in spawn interval
+4. feat(ui): trade status label
+5. test(smoke): add external economy checks
+6. feat(main): persist external economy state in save/load
+7. docs(systems): describe external economy
+8. docs(state): close T-019 session
