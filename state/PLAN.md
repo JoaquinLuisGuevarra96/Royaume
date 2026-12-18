@@ -39,3 +39,8 @@ Out: per-resident tracking; demographics/alignment/values; jobs beyond count; fa
 ## Carry-forward (written at session close)
 - T-016 accepted: housing (cost 80), 4 residents per house, employment, consumption, rent. Smoke PASS.
 - Next: farm (supply) and per-building stock.
+
+## Carry-forward (written at session close)
+- T-017 accepted: farm building (cost 70), aggregate farm_stock produced every 60s (5 per farm), key G, save/load, UI label, smoke PASS.
+- Roles directory filled (8 role hat files).
+- Next: per-building stock refactor or next slice (events/production chains).
