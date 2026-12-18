@@ -287,7 +287,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 ## Farm (v1)
 
 - Farm building (cost 70). Key G places a farm.
-- Farm stock is an aggregate counter (`farm_stock`) of grain/food produced by all farms.
+- Farm stock is tracked per farm building (`farm_stocks`: cell -> count); total via get_farm_stock_total().
 - Production: every 60 seconds of game time, each farm adds 5 to farm_stock.
 - Farm stock counts as food in consumption: residents draw food from inn stock first, then farm stock. Farms thus affect happiness and reduce market dependence.
 - Farm stock is aggregate in v1; per-building stock is deferred.

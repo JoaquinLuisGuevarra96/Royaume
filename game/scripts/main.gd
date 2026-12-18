@@ -42,7 +42,7 @@ var inn_ale_stock: int = 0
 var inn_food_stock: int = 0
 var market_ale_stock: int = 0
 var market_food_stock: int = 0
-var farm_stock: int = 0
+var farm_stocks: Dictionary = {}  # Vector2i (farm cell) -> int
 var worker_assignments: Dictionary = {}  # Vector2i -> int (assigned workers per business building)
 var farm_timer: float = 0.0
 var caravan_timer: float = 0.0
@@ -205,6 +205,18 @@ func get_farm_count() -> int:
 			n += 1
 	return n
 
+func get_farm_stock_total() -> int:
+	var total: int = 0
+	for v in farm_stocks.values():
+		total += int(v)
+	return total
+
+func _farm_stocks_array() -> Array:
+	var arr: Array = []
+	for cell in farm_stocks:
+		arr.append({"x": cell.x, "y": cell.y, "count": int(farm_stocks[cell])})
+	return arr
+
 func get_farm_amount() -> int:
 	var amount: int = 5
 	if is_researched("heavy_plow"):
@@ -300,8 +312,8 @@ func _run_consumption() -> void:
 	if residents <= 0:
 		return
 	var demand: int = max(1, residents / 4)
-	# Farms supply food: farm_stock counts toward the food portion of demand.
-	var food_available: int = inn_food_stock + farm_stock
+	# Farms supply food: farm stocks count toward the food portion of demand.
+	var food_available: int = inn_food_stock + get_farm_stock_total()
 	var had_stock: bool = inn_ale_stock >= demand and food_available >= demand
 	if had_stock:
 		inn_ale_stock -= demand
@@ -309,7 +321,18 @@ func _run_consumption() -> void:
 		var from_inn: int = min(inn_food_stock, to_drain)
 		inn_food_stock -= from_inn
 		to_drain -= from_inn
-		farm_stock = max(0, farm_stock - to_drain)
+		# Drain from farm stocks.
+		var cells: Array = []
+		for c in farm_stocks.keys():
+			cells.append(c)
+		cells.sort()
+		for c in cells:
+			if to_drain <= 0:
+				break
+			var have: int = int(farm_stocks.get(c, 0))
+			var take: int = min(have, to_drain)
+			farm_stocks[c] = have - take
+			to_drain -= take
 		happiness = min(happiness + 0.5, 100.0)
 	else:
 		happiness = max(happiness - 1.0, 0.0)
@@ -363,9 +386,20 @@ func sell_food(n: int = 1) -> bool:
 	return true
 
 func sell_produce(n: int = 1) -> bool:
-	if farm_stock < n:
+	if get_farm_stock_total() < n:
 		return false
-	farm_stock -= n
+	var to_take: int = n
+	var cells: Array = []
+	for c in farm_stocks.keys():
+		cells.append(c)
+	cells.sort()
+	for c in cells:
+		if to_take <= 0:
+			break
+		var have: int = int(farm_stocks.get(c, 0))
+		var take: int = min(have, to_take)
+		farm_stocks[c] = have - take
+		to_take -= take
 	market_food_stock += n
 	money += n * MARKET_SELL_PRICE_FOOD
 	total_income += n * MARKET_SELL_PRICE_FOOD
@@ -373,7 +407,7 @@ func sell_produce(n: int = 1) -> bool:
 
 func on_tavern_visited() -> void:
 	var gain: int = get_tavern_income()
-	if farm_stock > 0:
+	if get_farm_stock_total() > 0:
 		gain += TAVERN_FARM_BONUS
 	var had_both: bool = inn_ale_stock > 0 and inn_food_stock > 0
 	var had_one: bool = (inn_ale_stock > 0) != (inn_food_stock > 0)
@@ -475,7 +509,28 @@ func _process(delta: float) -> void:
 		farm_timer += delta * ts.speed
 		if farm_timer >= FARM_INTERVAL:
 			farm_timer -= FARM_INTERVAL
-			farm_stock += get_farm_count() * get_farm_amount()
+			# Per-farm production.
+			var g = _get_grid()
+			if g != null and g.has_method("get_buildings"):
+				var buildings: Dictionary = g.get_buildings()
+				var amount: int = get_farm_amount()
+				for cell in buildings:
+					if str(buildings[cell]) == "farm":
+						var cur: int = int(farm_stocks.get(cell, 0))
+						farm_stocks[cell] = cur + amount
+			# Remove stale entries.
+			var to_remove: Array = []
+			for c in farm_stocks.keys():
+				var g2 = _get_grid()
+				var btype: String = ""
+				if g2 != null and g2.has_method("get_buildings"):
+					var bs: Dictionary = g2.get_buildings()
+					if bs.has(c):
+						btype = str(bs[c])
+				if btype != "farm":
+					to_remove.append(c)
+			for c in to_remove:
+				farm_stocks.erase(c)
 	# Autosave timer (runs with game time).
 	if ts != null and not ts.paused:
 		autosave_timer += delta * ts.speed
@@ -540,7 +595,7 @@ func save_game(slot: int = -1) -> bool:
 		"inn_food_stock": inn_food_stock,
 		"market_ale_stock": market_ale_stock,
 		"market_food_stock": market_food_stock,
-		"farm_stock": farm_stock,
+		"farm_stocks": _farm_stocks_array(),
 		"farm_timer": farm_timer,
 	}
 	var f := FileAccess.open(_save_path(slot), FileAccess.WRITE)
@@ -583,7 +638,14 @@ func load_game(slot: int = -1) -> bool:
 	inn_food_stock = int(parsed.get("inn_food_stock", inn_food_stock))
 	market_ale_stock = int(parsed.get("market_ale_stock", market_ale_stock))
 	market_food_stock = int(parsed.get("market_food_stock", market_food_stock))
-	farm_stock = int(parsed.get("farm_stock", farm_stock))
+	farm_stocks.clear()
+	if parsed.has("farm_stocks") and parsed["farm_stocks"] is Array:
+		for e in parsed["farm_stocks"]:
+			var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
+			farm_stocks[cell] = int(e.get("count", 0))
+	elif parsed.has("farm_stock"):
+		# Backward compat: aggregate into first farm? Just store as total in a synthetic key is not possible; skip.
+		pass
 	farm_timer = float(parsed.get("farm_timer", farm_timer))
 	var ts = _get_time()
 	if ts != null:

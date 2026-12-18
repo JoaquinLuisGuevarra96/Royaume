@@ -678,26 +678,27 @@ func _init():
 			if instance.try_place_building(fcell3, "farm"):
 				failures.append("farm placed without money")
 		# production timer
-		instance.farm_stock = 0
+		instance.farm_stocks.clear()
 		instance.farm_timer = 59.0
 		var time_sys = instance._get_time() if instance.has_method("_get_time") else null
 		if time_sys != null:
 			time_sys.paused = false
 			time_sys.speed = 1.0
 		instance._process(2.0)
-		if instance.farm_stock < 5:
+		if instance.get_farm_stock_total() < 5:
 			failures.append("farm did not produce stock (expected >=5)")
-		# save/load farm_stock
-		instance.farm_stock = 7
+		# save/load farm_stocks
+		instance.farm_stocks.clear()
+		instance.farm_stocks[Vector2i(15, 8)] = 7
 		if instance.save_game():
-			instance.farm_stock = 0
+			instance.farm_stocks.clear()
 			if not instance.load_game():
 				failures.append("load_game failed for farm stock check")
-			elif instance.farm_stock != 7:
+			elif instance.get_farm_stock_total() != 7:
 				failures.append("farm_stock did not persist across save/load")
 		else:
 			failures.append("save_game failed for farm stock check")
-		instance.farm_stock = 0
+		instance.farm_stocks.clear()
 
 	# Behavior: needs and wants (T-014): partial bonus and happiness.
 	if instance.has_method("on_passerby_visited"):
@@ -739,11 +740,12 @@ func _init():
 
 	# Behavior: production chains (farm -> market, farm -> tavern bonus).
 	if instance.has_method("sell_produce"):
-		instance.farm_stock = 5
+		instance.farm_stocks.clear()
+		instance.farm_stocks[Vector2i(99, 99)] = 5
 		instance.market_food_stock = 0
 		instance.money = 0
 		if instance.sell_produce(2):
-			if instance.farm_stock != 3:
+			if instance.get_farm_stock_total() != 3:
 				failures.append("sell_produce did not reduce farm_stock")
 			if instance.market_food_stock != 2:
 				failures.append("sell_produce did not increase market stock")
@@ -751,12 +753,13 @@ func _init():
 				failures.append("sell_produce did not grant money")
 		else:
 			failures.append("sell_produce failed")
-		instance.farm_stock = 0
+		instance.farm_stocks.clear()
 		instance.market_food_stock = 0
 	if instance.has_method("on_tavern_visited") and passerbys != null and passerbys.has_method("spawn_one") and grid != null:
 		var tcell := Vector2i(22, 8)
 		grid.place_building(tcell, "tavern")
-		instance.farm_stock = 5
+		instance.farm_stocks.clear()
+		instance.farm_stocks[Vector2i(99, 99)] = 5
 		instance.inn_ale_stock = 0
 		instance.inn_food_stock = 0
 		var tm_before: int = instance.money
@@ -770,7 +773,7 @@ func _init():
 			if instance.money != tm_before + expected_tavern:
 				failures.append("tavern farm bonus wrong")
 		grid.remove_building(tcell)
-		instance.farm_stock = 0
+		instance.farm_stocks.clear()
 
 	# Behavior: save slots and autosave.
 	if instance.has_method("save_game") and instance.has_method("load_game"):
