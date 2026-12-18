@@ -88,3 +88,5 @@
 | 84 | 2026-12-18T13:30:00Z | T-017 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 85 | 2026-12-18T13:30:00Z | T-017 | [8] | FINALIZE | Task accepted. Farm building (supply). Smoke PASS. |
 | 86 | 2026-12-18T13:30:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Ready (hold H2: roles/ protected path). Carry-forward written. |
+| 87 | 2026-12-18T14:00:00Z | - | [0] | AGENDA_ACCEPTED | Option A: playability slice 1 (UI polish, tutorial hints, art placeholders, audio hooks). T-018 new task. Deferred full art, music, advanced tutorial, performance, packaging. |
+| 88 | 2026-12-18T14:10:00Z | T-018 | [2] | CO_SIGNED | Director co-signed T-018 v1 (digest sha256:0000000000000000000000000000000000000000000000000000000000000000). Status set to active. |
