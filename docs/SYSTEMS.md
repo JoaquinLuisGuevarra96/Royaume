@@ -151,11 +151,11 @@ Medieval advances, grouped:
 
 Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 
-### Current status (v1 sketch + v2 present-feature techs)
-- The tech table added in T-008 is a rough sketch only. It is not the final design (D-012).
-- The v1 sketch has 5 techs with unlock notes for later phases and no gameplay effects.
-- tech tree v2 (T-010) adds 4 present-feature techs with real gameplay effects: Hospitality (inn income +5 per visit), Road Improvements (passerbys spawn every 3s), Frugal Construction (inn costs 35 money), Bookkeeping (research costs 25% less). Base values stay the same when no tech is researched.
-- The final tech tree (Phase 9) will be fuller and more comprehensive, and will add techs for later phases on top of these.
+### Current status (full tech tree, Phase 9 / T-026)
+- The v1 sketch (T-008) and v2 present-feature techs (T-010) are replaced by a full tech tree of 20 techs. It closes D-012.
+- The full tech tree has 20 techs across 5 groups: Agriculture (heavy_plow, three_field, horse_collar, crop_rotation), Construction (stone_buildings, road_improvements, frugal_construction, stone_walls), Industry (water_mill, windmill, forge_improvements, brewing), Trade (scales_ledgers, hospitality, bookkeeping, tavern_keeping, banking), and Social (guilds, courts, schools).
+- Effects on present features and goods: farm output (+2 heavy_plow, +3 three_field, +2 water_mill, +4 crop_rotation, +3 windmill), farm interval 45s (horse_collar), residents per house 6 (stone_buildings), passerby spawn 3s (road_improvements), inn cost 35 (frugal_construction), housing cost 60 (stone_walls), farm cost 55 (forge_improvements), inn restock 7 each (brewing), market income +2 (scales_ledgers), inn income +5 (hospitality), research cost -25% (bookkeeping), tavern income +5 (tavern_keeping), export prices +1 per unit (banking), tavern income +3 (guilds), court fine +2 and crime reduction +2 (courts), research speed +25% (schools).
+- Base values stay the same when no tech is researched.
 
 ## 8. Politics (Optional, Later Phase)
 

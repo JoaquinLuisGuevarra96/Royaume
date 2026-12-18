@@ -347,8 +347,8 @@ func _init():
 	# Behavior: tech tree v1 (T-008).
 	if instance.has_method("get_techs") and instance.has_method("start_research") and ts != null:
 		var techs: Dictionary = instance.get_techs()
-		if techs.size() != 10:
-			failures.append("tech table does not have 5 techs")
+		if techs.size() != 20:
+			failures.append("tech table does not have 20 techs")
 		instance.money = 1000
 		ts.set_speed(1.0)
 		ts.set_paused(false)
@@ -434,6 +434,59 @@ func _init():
 		elif instance.money != 1000 - 60:
 			failures.append("bookkeeping did not discount research cost (expected 60)")
 		instance.current_research = ""
+		instance.researched = []
+		# Behavior: full tech tree effects (T-026).
+		instance.researched = []
+		if absf(instance.get_farm_interval() - 60.0) > 0.001:
+			failures.append("base farm interval wrong")
+		if instance.get_housing_cost() != 80 or instance.get_farm_cost() != 70 or instance.get_restock_amount() != 5:
+			failures.append("base building/restock costs wrong")
+		if instance.get_court_fine() != 6 or absf(instance.get_court_crime_reduction() - 5.0) > 0.001:
+			failures.append("base court values wrong")
+		if absf(instance.get_research_speed_multiplier() - 1.0) > 0.001:
+			failures.append("base research speed wrong")
+		if instance.get_outside_sell_price_ale() != 6 or instance.get_outside_sell_price_food() != 5:
+			failures.append("base export prices wrong")
+		instance.researched = ["horse_collar"]
+		if absf(instance.get_farm_interval() - 45.0) > 0.001:
+			failures.append("horse_collar effect wrong")
+		instance.researched = ["crop_rotation"]
+		if (instance.get_farm_amount() - 5) != 4:
+			failures.append("crop_rotation effect wrong")
+		instance.researched = ["windmill"]
+		if (instance.get_farm_amount() - 5) != 3:
+			failures.append("windmill effect wrong")
+		instance.researched = ["stone_walls"]
+		if instance.get_housing_cost() != 60:
+			failures.append("stone_walls effect wrong")
+		instance.researched = ["forge_improvements"]
+		if instance.get_farm_cost() != 55:
+			failures.append("forge_improvements effect wrong")
+		instance.researched = ["brewing"]
+		if instance.get_restock_amount() != 7:
+			failures.append("brewing effect wrong")
+		instance.researched = ["banking"]
+		if instance.get_outside_sell_price_ale() != 7 or instance.get_outside_sell_price_food() != 6:
+			failures.append("banking effect wrong")
+		instance.researched = ["guilds"]
+		if instance.get_tavern_income() != 23:
+			failures.append("guilds effect wrong")
+		instance.researched = ["courts"]
+		if instance.get_court_fine() != 8 or absf(instance.get_court_crime_reduction() - 7.0) > 0.001:
+			failures.append("courts effect wrong")
+		instance.researched = ["schools"]
+		if absf(instance.get_research_speed_multiplier() - 1.25) > 0.001:
+			failures.append("schools effect wrong")
+		instance.current_research = "heavy_plow"
+		instance.research_hours_left = 12.0
+		instance.money = 1000
+		ts.set_paused(false)
+		ts.set_speed(1.0)
+		instance._process(60.0)
+		if absf(instance.research_hours_left - 10.75) > 0.001:
+			failures.append("schools did not speed research (got %f)" % instance.research_hours_left)
+		instance.current_research = ""
+		instance.research_hours_left = 0.0
 		instance.researched = []
 	else:
 		failures.append("tech tree API missing")
@@ -902,8 +955,8 @@ func _init():
 				if not tpanel.visible:
 					failures.append("tech panel did not open")
 				var lbl_techs = ui.get("lbl_techs")
-				if lbl_techs == null or lbl_techs.size() != 10:
-					failures.append("tech panel does not list 5 techs")
+				if lbl_techs == null or lbl_techs.size() != 20:
+					failures.append("tech panel does not list 20 techs")
 				elif str(lbl_techs["heavy_plow"].text).find("Heavy Plow") == -1:
 					failures.append("tech label missing Heavy Plow")
 				ui.toggle_tech()
