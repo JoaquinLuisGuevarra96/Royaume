@@ -53,7 +53,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if g != null and g.has_method("world_to_cell"):
 			var cell: Vector2i = g.world_to_cell(get_global_mouse_position())
-			if build_mode != "" and g.has_method("place_building"):
+			if build_mode.begins_with("zone_"):
+				var zone_name: String = build_mode.substr(5)
+				if zone_name == "clear":
+					g.set_zone(cell, "")
+				else:
+					g.set_zone(cell, zone_name)
+			elif build_mode != "" and g.has_method("place_building"):
 				try_place_building(cell, build_mode)
 				build_mode = ""
 			else:
@@ -71,6 +77,14 @@ func _unhandled_input(event: InputEvent) -> void:
 					ts.set_speed(4.0)
 				KEY_I:
 					build_mode = "inn"
+				KEY_R:
+					build_mode = "zone_residential"
+				KEY_C:
+					build_mode = "zone_commercial"
+				KEY_F:
+					build_mode = "zone_farming"
+				KEY_X:
+					build_mode = "zone_clear"
 				KEY_ESCAPE:
 					build_mode = ""
 
@@ -155,6 +169,11 @@ func save_game() -> bool:
 	for cell in placed:
 		var c: Color = placed[cell]
 		placed_arr.append({"x": cell.x, "y": cell.y, "r": c.r, "g": c.g, "b": c.b})
+	var zones_arr: Array = []
+	if g.has_method("get_zones"):
+		var zones: Dictionary = g.get_zones()
+		for cell in zones:
+			zones_arr.append({"x": cell.x, "y": cell.y, "zone": str(zones[cell])})
 	var ts = _get_time()
 	var data := {
 		"placed": placed_arr,
@@ -170,6 +189,7 @@ func save_game() -> bool:
 		"researched": researched,
 		"current_research": current_research,
 		"research_hours_left": research_hours_left,
+		"zones": zones_arr,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -192,6 +212,8 @@ func load_game() -> bool:
 	var g = _get_grid()
 	if g != null and parsed.has("placed") and parsed["placed"] is Array:
 		g.load_placed_from_array(parsed["placed"])
+	if g != null and parsed.has("zones") and parsed["zones"] is Array and g.has_method("load_zones_from_array"):
+		g.load_zones_from_array(parsed["zones"])
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))
