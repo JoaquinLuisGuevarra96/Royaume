@@ -72,3 +72,4 @@
 | 68 | 2026-12-18T11:40:00Z | T-014 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 69 | 2026-12-18T11:40:00Z | T-014 | [8] | FINALIZE | Task accepted. Needs and wants for inn and tavern consumers. Smoke PASS. |
 | 70 | 2026-12-18T11:40:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
+| 71 | 2026-12-18T12:00:00Z | - | [0] | AGENDA_ACCEPTED | Market: building, prices, caravan supply (T-015). Housing/residents and farm follow. |
