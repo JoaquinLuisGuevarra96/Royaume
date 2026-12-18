@@ -9,7 +9,7 @@
 - Phase 5 slice: taverns (building, resources, tech tree) — T-013, accepted. Smoke PASS.
 - Phase 6 slice: needs and wants for inn and tavern consumers — T-014, accepted. Smoke PASS.
 - Phase 5 slice: market (building, prices, caravan supply) — T-015, accepted. Smoke PASS.
-- Phase 6 slice: housing and residents — T-016, in progress.
+- Phase 6 slice: housing and residents — T-016, accepted. Smoke PASS.
 
 ## Open decisions
 - Design of tech tree v2: which present-feature techs (inn, passerbys, income, budget) and what effects.
@@ -48,4 +48,5 @@
 - T-013 (taverns: building, resources, tech tree) accepted. Tavern cost 100, income 20 + stock bonus 10, tavern_keeping tech +5, passerbys visit taverns, key V. Smoke PASS.
 - T-014 (needs and wants for inn and tavern consumers) accepted. Partial bonus +2/+4 when one stock; base only when none; happiness +1/-1. Smoke PASS.
 - T-015 (market: building, prices, caravan supply) accepted. Market cost 150, fee 5 per visit, buy/sell prices, caravan supply 5/30s, key M. Smoke PASS.
+- T-016 (housing and residents) accepted. Housing cost 80, 4 residents per house, employment, consumption, rent. Smoke PASS.
 - Retro: docs-only session kept the change small; friction: T-008 techs pointed only at later phases and ignored present features; proposal: none (T-010 covers the fix).
