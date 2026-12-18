@@ -351,6 +351,49 @@ func _init():
 				if tpanel.visible:
 					failures.append("tech panel did not close")
 
+		# UI key handlers (F-007, F-010): send real key events, not direct calls.
+		if ui.has_method("_unhandled_input"):
+			var key_b_open := InputEventKey.new()
+			key_b_open.keycode = KEY_B
+			key_b_open.pressed = true
+			key_b_open.echo = false
+			ui._unhandled_input(key_b_open)
+			ui._process(0.0)
+			var bp = ui.get("budget_panel")
+			if bp == null or not bp.visible:
+				failures.append("KEY_B did not open budget panel")
+			var key_b_close := InputEventKey.new()
+			key_b_close.keycode = KEY_B
+			key_b_close.pressed = true
+			key_b_close.echo = false
+			ui._unhandled_input(key_b_close)
+			ui._process(0.0)
+			if bp != null and bp.visible:
+				failures.append("KEY_B did not close budget panel")
+			var key_t_open := InputEventKey.new()
+			key_t_open.keycode = KEY_T
+			key_t_open.pressed = true
+			key_t_open.echo = false
+			ui._unhandled_input(key_t_open)
+			ui._process(0.0)
+			var tp = ui.get("tech_panel")
+			if tp == null or not tp.visible:
+				failures.append("KEY_T did not open tech panel")
+
+		# Research button press (F-010): press a real button, not start_research directly.
+		var btns = ui.get("btn_techs")
+		if btns != null and btns.has("heavy_plow"):
+			instance.money = 1000
+			instance.researched = []
+			instance.current_research = ""
+			instance.research_hours_left = 0.0
+			ui._process(0.0)
+			var rbtn = btns["heavy_plow"]
+			rbtn.pressed.emit()
+			ui._process(0.0)
+			if instance.current_research != "heavy_plow":
+				failures.append("Research button did not start research")
+
 	if failures.size() > 0:
 		_fail(", ".join(failures))
 		return
