@@ -122,3 +122,16 @@ func load_placed_from_array(arr: Array) -> void:
 		var c := Color(float(e.get("r", 0.6)), float(e.get("g", 0.4)), float(e.get("b", 0.2)))
 		placed[cell] = c
 	queue_redraw()
+
+func get_buildings_array() -> Array:
+	var arr: Array = []
+	for cell in buildings:
+		arr.append({"x": cell.x, "y": cell.y, "type": str(buildings[cell])})
+	return arr
+
+func load_buildings_from_array(arr: Array) -> void:
+	buildings.clear()
+	for e in arr:
+		var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
+		buildings[cell] = str(e.get("type", "inn"))
+	queue_redraw()

@@ -74,6 +74,23 @@ func _init():
 				if not grid.get_placed().has(cell):
 					failures.append("tile did not persist across save/load")
 
+	# Behavior: building placement persists across save/load.
+	if grid != null and grid.has_method("place_building") and grid.has_method("load_buildings_from_array"):
+		var bcell := Vector2i(6, 6)
+		if grid.place_building(bcell, "inn"):
+			if not instance.save_game():
+				failures.append("save_game failed for building check")
+			else:
+				grid.load_buildings_from_array([])
+				if grid.get_buildings().has(bcell):
+					failures.append("in-memory clear (buildings) failed")
+				if not instance.load_game():
+					failures.append("load_game failed for building check")
+				elif not grid.get_buildings().has(bcell):
+					failures.append("building did not persist across save/load")
+				elif str(grid.get_buildings()[bcell]) != "inn":
+					failures.append("building type did not persist across save/load")
+
 	# Behavior: time advances (direct _process, deterministic).
 	if ts != null:
 		var hour_before: float = ts.hour

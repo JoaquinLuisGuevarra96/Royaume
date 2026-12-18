@@ -409,10 +409,13 @@ func save_game() -> bool:
 		var c: Color = placed[cell]
 		placed_arr.append({"x": cell.x, "y": cell.y, "r": c.r, "g": c.g, "b": c.b})
 	var zones_arr: Array = []
+	var buildings_arr: Array = []
 	if g.has_method("get_zones"):
 		var zones: Dictionary = g.get_zones()
 		for cell in zones:
 			zones_arr.append({"x": cell.x, "y": cell.y, "zone": str(zones[cell])})
+	if g.has_method("get_buildings_array"):
+		buildings_arr = g.get_buildings_array()
 	var ts = _get_time()
 	var data := {
 		"placed": placed_arr,
@@ -429,6 +432,7 @@ func save_game() -> bool:
 		"current_research": current_research,
 		"research_hours_left": research_hours_left,
 		"zones": zones_arr,
+		"buildings": buildings_arr,
 		"inn_ale_stock": inn_ale_stock,
 		"inn_food_stock": inn_food_stock,
 		"market_ale_stock": market_ale_stock,
@@ -459,6 +463,11 @@ func load_game() -> bool:
 		g.load_placed_from_array(parsed["placed"])
 	if g != null and parsed.has("zones") and parsed["zones"] is Array and g.has_method("load_zones_from_array"):
 		g.load_zones_from_array(parsed["zones"])
+	if g != null and g.has_method("load_buildings_from_array"):
+		if parsed.has("buildings") and parsed["buildings"] is Array:
+			g.load_buildings_from_array(parsed["buildings"])
+		else:
+			g.load_buildings_from_array([])
 	inn_ale_stock = int(parsed.get("inn_ale_stock", inn_ale_stock))
 	inn_food_stock = int(parsed.get("inn_food_stock", inn_food_stock))
 	market_ale_stock = int(parsed.get("market_ale_stock", market_ale_stock))
