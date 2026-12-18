@@ -34,7 +34,7 @@ func _ready() -> void:
 	lbl_speed = _make_label("Speed: 1x")
 	lbl_zone = _make_label("Zone: none")
 	lbl_stock = _make_label("Stock: 0/0")
-	lbl_build = _make_label("Build: none (I inn, V tavern, M market, H housing)")
+	lbl_build = _make_label("Build: none (I inn, V tavern, M market, H housing, G farm)")
 	for l in [lbl_money, lbl_pop, lbl_happy, lbl_date, lbl_speed, lbl_zone, lbl_stock, lbl_build]:
 		top_bar.add_child(l)
 
@@ -137,7 +137,7 @@ func _process(_delta: float) -> void:
 	else:
 		lbl_zone.text = "Zone: none"
 	if _main != null:
-		lbl_stock.text = "Stock: %d/%d" % [_main.inn_ale_stock, _main.inn_food_stock]
+		lbl_stock.text = "Stock: %d/%d (farm %d)" % [_main.inn_ale_stock, _main.inn_food_stock, _main.farm_stock]
 		var bm: String = _main.build_mode
 		lbl_build.text = "Build: %s" % (bm if bm != "" else "none")
 	lbl_pop.text = "Population: %d" % _main.population

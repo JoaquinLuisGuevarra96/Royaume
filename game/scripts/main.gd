@@ -17,6 +17,9 @@ const TAVERN_INCOME := 20
 const TAVERN_STOCK_BONUS := 10
 const MARKET_COST := 150
 const HOUSING_COST := 80
+const FARM_COST := 70
+const FARM_INTERVAL := 60.0
+const FARM_AMOUNT := 5
 const RESIDENTS_PER_HOUSE := 4
 const CONSUMPTION_INTERVAL := 60.0
 const RENT_PER_RESIDENT := 1
@@ -33,6 +36,8 @@ var inn_ale_stock: int = 0
 var inn_food_stock: int = 0
 var market_ale_stock: int = 0
 var market_food_stock: int = 0
+var farm_stock: int = 0
+var farm_timer: float = 0.0
 var caravan_timer: float = 0.0
 var consumption_timer: float = 0.0
 const CARAVAN_INTERVAL := 30.0
@@ -109,6 +114,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					build_mode = "market"
 				KEY_H:
 					build_mode = "housing"
+				KEY_G:
+					build_mode = "farm"
 				KEY_R:
 					build_mode = "zone_residential"
 				KEY_C:
@@ -122,11 +129,26 @@ func _unhandled_input(event: InputEvent) -> void:
 				KEY_ESCAPE:
 					build_mode = ""
 
+func get_building_cost(btype: String) -> int:
+	match btype:
+		"inn":
+			return get_inn_cost()
+		"tavern":
+			return TAVERN_COST
+		"market":
+			return MARKET_COST
+		"housing":
+			return HOUSING_COST
+		"farm":
+			return FARM_COST
+		_:
+			return 0
+
 func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	var g = _get_grid()
 	if g == null or not g.has_method("place_building"):
 		return false
-	var cost := get_inn_cost() if btype == "inn" else (TAVERN_COST if btype == "tavern" else (MARKET_COST if btype == "market" else (HOUSING_COST if btype == "housing" else 0)))
+	var cost := get_building_cost(btype)
 	if money < cost:
 		return false
 	if not g.place_building(cell, btype):
@@ -159,6 +181,17 @@ func get_tavern_income() -> int:
 func get_market_income() -> int:
 	return MARKET_INCOME
 
+func get_farm_count() -> int:
+	var g = _get_grid()
+	if g == null or not g.has_method("get_buildings"):
+		return 0
+	var buildings: Dictionary = g.get_buildings()
+	var n: int = 0
+	for cell in buildings:
+		if str(buildings[cell]) == "farm":
+			n += 1
+	return n
+
 func get_housing_count() -> int:
 	var g = _get_grid()
 	if g == null or not g.has_method("get_buildings"):
@@ -178,7 +211,7 @@ func get_business_count() -> int:
 	var n: int = 0
 	for cell in buildings:
 		var b: String = str(buildings[cell])
-		if b == "inn" or b == "tavern" or b == "market":
+		if b == "inn" or b == "tavern" or b == "market" or b == "farm":
 			n += 1
 	return n
 
@@ -197,10 +230,16 @@ func _run_consumption() -> void:
 	if residents <= 0:
 		return
 	var demand: int = max(1, residents / 4)
-	var had_stock: bool = inn_ale_stock >= demand and inn_food_stock >= demand
+	# Farms supply food: farm_stock counts toward the food portion of demand.
+	var food_available: int = inn_food_stock + farm_stock
+	var had_stock: bool = inn_ale_stock >= demand and food_available >= demand
 	if had_stock:
 		inn_ale_stock -= demand
-		inn_food_stock -= demand
+		var to_drain: int = demand
+		var from_inn: int = min(inn_food_stock, to_drain)
+		inn_food_stock -= from_inn
+		to_drain -= from_inn
+		farm_stock = max(0, farm_stock - to_drain)
 		happiness = min(happiness + 0.5, 100.0)
 	else:
 		happiness = max(happiness - 1.0, 0.0)
@@ -347,6 +386,10 @@ func _process(delta: float) -> void:
 		if consumption_timer >= CONSUMPTION_INTERVAL:
 			consumption_timer -= CONSUMPTION_INTERVAL
 			_run_consumption()
+		farm_timer += delta * ts.speed
+		if farm_timer >= FARM_INTERVAL:
+			farm_timer -= FARM_INTERVAL
+			farm_stock += get_farm_count() * FARM_AMOUNT
 	# Research advances only with running game time; paused or no TimeSystem = no progress.
 	if current_research == "" or ts == null or ts.paused:
 		return
@@ -366,10 +409,13 @@ func save_game() -> bool:
 		var c: Color = placed[cell]
 		placed_arr.append({"x": cell.x, "y": cell.y, "r": c.r, "g": c.g, "b": c.b})
 	var zones_arr: Array = []
+	var buildings_arr: Array = []
 	if g.has_method("get_zones"):
 		var zones: Dictionary = g.get_zones()
 		for cell in zones:
 			zones_arr.append({"x": cell.x, "y": cell.y, "zone": str(zones[cell])})
+	if g.has_method("get_buildings_array"):
+		buildings_arr = g.get_buildings_array()
 	var ts = _get_time()
 	var data := {
 		"placed": placed_arr,
@@ -386,10 +432,13 @@ func save_game() -> bool:
 		"current_research": current_research,
 		"research_hours_left": research_hours_left,
 		"zones": zones_arr,
+		"buildings": buildings_arr,
 		"inn_ale_stock": inn_ale_stock,
 		"inn_food_stock": inn_food_stock,
 		"market_ale_stock": market_ale_stock,
 		"market_food_stock": market_food_stock,
+		"farm_stock": farm_stock,
+		"farm_timer": farm_timer,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -414,10 +463,17 @@ func load_game() -> bool:
 		g.load_placed_from_array(parsed["placed"])
 	if g != null and parsed.has("zones") and parsed["zones"] is Array and g.has_method("load_zones_from_array"):
 		g.load_zones_from_array(parsed["zones"])
+	if g != null and g.has_method("load_buildings_from_array"):
+		if parsed.has("buildings") and parsed["buildings"] is Array:
+			g.load_buildings_from_array(parsed["buildings"])
+		else:
+			g.load_buildings_from_array([])
 	inn_ale_stock = int(parsed.get("inn_ale_stock", inn_ale_stock))
 	inn_food_stock = int(parsed.get("inn_food_stock", inn_food_stock))
 	market_ale_stock = int(parsed.get("market_ale_stock", market_ale_stock))
 	market_food_stock = int(parsed.get("market_food_stock", market_food_stock))
+	farm_stock = int(parsed.get("farm_stock", farm_stock))
+	farm_timer = float(parsed.get("farm_timer", farm_timer))
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))

@@ -25,6 +25,8 @@
 - Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — planned: ROADMAP Phase 12, SYSTEMS.md §12.
 - Done (PR #15): Cover UI key handlers in the smoke test. The smoke test now sends real key events for B and T and presses a Research button. Closes F-007 and F-010.
 - Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows.
+- Onboarding / tutorial: first-run hints or help overlay so players know what to do (addresses reported confusing UX). (future plan) Why: new players do not know the keys or goals.
+- Production chains (deferred): (a) farms can sell produce into market stock for caravans and merchants; (b) taverns get a small bonus when farm stock is above zero. (future plan) Why: connect farms to trade and taverns once production chains are designed; keep v1 aggregate stock simple.
 
 ## Done log
 - T-002 (passerbys travel the road) accepted. Smoke PASS. Low findings F-001, F-002 noted.

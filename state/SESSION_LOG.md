@@ -84,3 +84,7 @@
 | 80 | 2026-12-18T12:50:00Z | T-016 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 81 | 2026-12-18T12:50:00Z | T-016 | [8] | FINALIZE | Task accepted. Housing and residents. Smoke PASS. |
 | 82 | 2026-12-18T12:50:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
+| 83 | 2026-12-18T13:30:00Z | T-017 | [4] | TEST_PASS | Smoke PASS. |
+| 84 | 2026-12-18T13:30:00Z | T-017 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 85 | 2026-12-18T13:30:00Z | T-017 | [8] | FINALIZE | Task accepted. Farm building (supply). Smoke PASS. |
+| 86 | 2026-12-18T13:30:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Ready (hold H2: roles/ protected path). Carry-forward written. |

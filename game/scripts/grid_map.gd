@@ -29,8 +29,17 @@ func _draw() -> void:
 	for cell in buildings:
 		var btype: String = buildings[cell]
 		var bc: Color = Color(0.2, 0.4, 0.7)
-		if btype == "inn":
-			bc = Color(0.2, 0.4, 0.7)
+		match btype:
+			"inn":
+				bc = Color(0.2, 0.4, 0.7)
+			"tavern":
+				bc = Color(0.5, 0.2, 0.6)
+			"market":
+				bc = Color(0.8, 0.7, 0.2)
+			"housing":
+				bc = Color(0.7, 0.4, 0.2)
+			"farm":
+				bc = Color(0.3, 0.6, 0.2)
 		draw_rect(Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE), bc)
 
 func place_tile(cell: Vector2i, color: Color = Color(0.6, 0.4, 0.2)) -> bool:
@@ -93,6 +102,9 @@ func is_market_at(cell: Vector2i) -> bool:
 func is_housing_at(cell: Vector2i) -> bool:
 	return buildings.has(cell) and str(buildings[cell]) == "housing"
 
+func is_farm_at(cell: Vector2i) -> bool:
+	return buildings.has(cell) and str(buildings[cell]) == "farm"
+
 func remove_building(cell: Vector2i) -> void:
 	if buildings.erase(cell):
 		queue_redraw()
@@ -109,4 +121,17 @@ func load_placed_from_array(arr: Array) -> void:
 		var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
 		var c := Color(float(e.get("r", 0.6)), float(e.get("g", 0.4)), float(e.get("b", 0.2)))
 		placed[cell] = c
+	queue_redraw()
+
+func get_buildings_array() -> Array:
+	var arr: Array = []
+	for cell in buildings:
+		arr.append({"x": cell.x, "y": cell.y, "type": str(buildings[cell])})
+	return arr
+
+func load_buildings_from_array(arr: Array) -> void:
+	buildings.clear()
+	for e in arr:
+		var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
+		buildings[cell] = str(e.get("type", "inn"))
 	queue_redraw()

@@ -74,6 +74,23 @@ func _init():
 				if not grid.get_placed().has(cell):
 					failures.append("tile did not persist across save/load")
 
+	# Behavior: building placement persists across save/load.
+	if grid != null and grid.has_method("place_building") and grid.has_method("load_buildings_from_array"):
+		var bcell := Vector2i(6, 6)
+		if grid.place_building(bcell, "inn"):
+			if not instance.save_game():
+				failures.append("save_game failed for building check")
+			else:
+				grid.load_buildings_from_array([])
+				if grid.get_buildings().has(bcell):
+					failures.append("in-memory clear (buildings) failed")
+				if not instance.load_game():
+					failures.append("load_game failed for building check")
+				elif not grid.get_buildings().has(bcell):
+					failures.append("building did not persist across save/load")
+				elif str(grid.get_buildings()[bcell]) != "inn":
+					failures.append("building type did not persist across save/load")
+
 	# Behavior: time advances (direct _process, deterministic).
 	if ts != null:
 		var hour_before: float = ts.hour
@@ -496,9 +513,6 @@ func _init():
 			failures.append("employed count wrong (expected all residents)")
 		if instance.get_unemployed_count() != 0:
 			failures.append("unemployed count wrong (expected 0)")
-			failures.append("employed count wrong (expected 4)")
-		if instance.get_unemployed_count() != 0:
-			failures.append("unemployed count wrong (expected 0)")
 		# consumption timer
 		instance.inn_ale_stock = 10
 		instance.inn_food_stock = 10
@@ -512,6 +526,51 @@ func _init():
 		instance._process(2.0)
 		if instance.inn_ale_stock >= 10 or instance.inn_food_stock >= 10:
 			failures.append("consumption did not drain stock")
+
+	# Behavior: farm building (T-017).
+	if instance.has_method("get_farm_count") and grid != null and grid.has_method("place_building"):
+		var fcell := Vector2i(15, 8)
+		if not grid.place_building(fcell, "farm"):
+			failures.append("farm placement failed")
+		else:
+			if not grid.is_farm_at(fcell):
+				failures.append("farm not tracked")
+			if instance.get_farm_count() < 1:
+				failures.append("farm count wrong")
+		# cost gate
+		if instance.has_method("try_place_building"):
+			instance.money = 500
+			var fm_pre: int = instance.money
+			var fcell2 := Vector2i(17, 8)
+			if not instance.try_place_building(fcell2, "farm"):
+				failures.append("farm try_place failed with enough money")
+			elif instance.money != fm_pre - 70:
+				failures.append("farm cost not deducted (70)")
+			instance.money = 0
+			var fcell3 := Vector2i(24, 8)
+			if instance.try_place_building(fcell3, "farm"):
+				failures.append("farm placed without money")
+		# production timer
+		instance.farm_stock = 0
+		instance.farm_timer = 59.0
+		var time_sys = instance._get_time() if instance.has_method("_get_time") else null
+		if time_sys != null:
+			time_sys.paused = false
+			time_sys.speed = 1.0
+		instance._process(2.0)
+		if instance.farm_stock < 5:
+			failures.append("farm did not produce stock (expected >=5)")
+		# save/load farm_stock
+		instance.farm_stock = 7
+		if instance.save_game():
+			instance.farm_stock = 0
+			if not instance.load_game():
+				failures.append("load_game failed for farm stock check")
+			elif instance.farm_stock != 7:
+				failures.append("farm_stock did not persist across save/load")
+		else:
+			failures.append("save_game failed for farm stock check")
+		instance.farm_stock = 0
 
 	# Behavior: needs and wants (T-014): partial bonus and happiness.
 	if instance.has_method("on_passerby_visited"):

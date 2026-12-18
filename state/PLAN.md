@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Housing and residents: housing buildings, resident population derived from housing, employment at existing businesses or unemployment, and consumption pressure on goods stock (T-016).
+Farm building (supply): farm placement, cost, aggregate farm stock produced on a timer, key G build mode, save/load, UI label and docs (T-017).
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -39,3 +39,8 @@ Out: per-resident tracking; demographics/alignment/values; jobs beyond count; fa
 ## Carry-forward (written at session close)
 - T-016 accepted: housing (cost 80), 4 residents per house, employment, consumption, rent. Smoke PASS.
 - Next: farm (supply) and per-building stock.
+
+## Carry-forward (written at session close)
+- T-017 accepted: farm building (cost 70), aggregate farm_stock produced every 60s (5 per farm), key G, save/load, UI label, smoke PASS.
+- Roles directory filled (8 role hat files).
+- Next: per-building stock refactor or next slice (events/production chains).
