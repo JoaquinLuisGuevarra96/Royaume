@@ -14,6 +14,7 @@
 - Phase 8 session: clear resource alerts (feat/resource-alerts). MINOR. Alert bar shows low food, low money, unhappy residents; smoke checks.
 - Phase 9 session: resident growth (feat/resident-growth). MINOR. Passerbys become residents via inn visit + fee + housing capacity; residents tracked as count; save/load; smoke. No children, no per-resident tracking, no town hall.
 - Phase 8 session: external economy (feat/external-economy). MINOR. Trade routes, import/export at outside prices, caravan visits, market days with surge and stall fees. Smoke checks.
+- Phase 12 session: developer tools (feat/developer-tools). MINOR. Debug mode (F1), dashboard (F2), god mode (F3/F4). Smoke checks.
 
 ## Next agenda
 - External economy: trade routes, import/export, market days. (Roadmap Phase 8.)
