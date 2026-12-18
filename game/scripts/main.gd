@@ -12,6 +12,12 @@ var total_expenses: int = 0
 
 const INCOME_PER_VISIT := 10
 const INN_COST := 50
+const RESTOCK_COST := 20
+const RESTOCK_AMOUNT := 5
+const SERVED_BONUS := 5
+
+var inn_ale_stock: int = 0
+var inn_food_stock: int = 0
 
 # Tech tree v1 (T-008) skeleton plus v2 present-feature techs (T-010). v2 techs have gameplay effects; v1 techs still name later phases only.
 const TECHS := {
@@ -85,6 +91,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					build_mode = "zone_farming"
 				KEY_X:
 					build_mode = "zone_clear"
+				KEY_O:
+					restock_inn()
 				KEY_ESCAPE:
 					build_mode = ""
 
@@ -118,8 +126,21 @@ func get_spawn_interval() -> float:
 
 func on_passerby_visited() -> void:
 	var gain: int = get_income_per_visit()
+	if inn_ale_stock > 0 and inn_food_stock > 0:
+		inn_ale_stock -= 1
+		inn_food_stock -= 1
+		gain += SERVED_BONUS
 	money += gain
 	total_income += gain
+
+func restock_inn() -> bool:
+	if money < RESTOCK_COST:
+		return false
+	money -= RESTOCK_COST
+	total_expenses += RESTOCK_COST
+	inn_ale_stock += RESTOCK_AMOUNT
+	inn_food_stock += RESTOCK_AMOUNT
+	return true
 
 func get_budget() -> Dictionary:
 	return {"income": total_income, "expenses": total_expenses, "net": total_income - total_expenses}
@@ -190,6 +211,8 @@ func save_game() -> bool:
 		"current_research": current_research,
 		"research_hours_left": research_hours_left,
 		"zones": zones_arr,
+		"inn_ale_stock": inn_ale_stock,
+		"inn_food_stock": inn_food_stock,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -214,6 +237,8 @@ func load_game() -> bool:
 		g.load_placed_from_array(parsed["placed"])
 	if g != null and parsed.has("zones") and parsed["zones"] is Array and g.has_method("load_zones_from_array"):
 		g.load_zones_from_array(parsed["zones"])
+	inn_ale_stock = int(parsed.get("inn_ale_stock", inn_ale_stock))
+	inn_food_stock = int(parsed.get("inn_food_stock", inn_food_stock))
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))
