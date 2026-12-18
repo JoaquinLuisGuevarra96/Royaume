@@ -704,6 +704,51 @@ func _init():
 			failures.append("save_game failed for farm stock check")
 		instance.farm_stocks.clear()
 
+	# Behavior: counting house (feat/counting-house).
+	if instance.has_method("get_building_count") and grid != null and grid.has_method("place_building"):
+		var ccell := Vector2i(13, 9)
+		if not grid.place_building(ccell, "counting_house"):
+			failures.append("counting house placement failed")
+		else:
+			if not grid.get_buildings().has(ccell):
+				failures.append("counting house not tracked")
+		# cost gate
+		if instance.has_method("try_place_building"):
+			instance.money = 500
+			var cpre: int = instance.money
+			var ccell2 := Vector2i(14, 9)
+			if not instance.try_place_building(ccell2, "counting_house"):
+				failures.append("counting house try_place failed with enough money")
+			elif instance.money != cpre - 120:
+				failures.append("counting house cost not deducted (120)")
+			instance.money = 0
+			var ccell3 := Vector2i(15, 9)
+			if instance.try_place_building(ccell3, "counting_house"):
+				failures.append("counting house placed without money")
+		# income timer
+		instance.money = 0
+		instance.total_income = 0
+		instance.tax_timer = 59.0
+		var time_sys = instance._get_time() if instance.has_method("_get_time") else null
+		if time_sys != null:
+			time_sys.paused = false
+			time_sys.speed = 1.0
+		instance._process(2.0)
+		if instance.money < 8:
+			failures.append("counting house did not collect tax (expected >=8)")
+		# save/load timer
+		instance.tax_timer = 30.0
+		if instance.save_game():
+			instance.tax_timer = 0.0
+			if not instance.load_game():
+				failures.append("load_game failed for counting house timer check")
+			elif absf(instance.tax_timer - 30.0) > 0.001:
+				failures.append("tax_timer did not persist across save/load")
+		else:
+			failures.append("save_game failed for counting house timer check")
+		instance.tax_timer = 0.0
+		instance.money = 100
+
 	# Behavior: needs and wants (T-014): partial bonus and happiness.
 	if instance.has_method("on_passerby_visited"):
 		instance.population = instance.get_resident_capacity()

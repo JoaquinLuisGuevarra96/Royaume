@@ -104,6 +104,7 @@ func _ready() -> void:
 		["Market (M)", "market", _main.MARKET_COST],
 		["Housing (H)", "housing", _main.HOUSING_COST],
 		["Farm (G)", "farm", _main.FARM_COST],
+		["Counting House (L)", "counting_house", _main.COUNTING_HOUSE_COST],
 	]
 	for item in build_items:
 		var btn := Button.new()
