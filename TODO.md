@@ -17,9 +17,10 @@
 - Phase 12 session: developer tools (feat/developer-tools). MINOR. Debug mode (F1), dashboard (F2), god mode (F3/F4). Smoke checks.
 - Phase 6 session: omni-directional NPC movement (T-021, T-022, T-023). MINOR/PATCH. 8-direction movement capability; edge spawning added then reverted to main-road spawning; smoke checks.
 - Phase 7/10 session: courthouse (feat/courthouse). MINOR. Court sessions, crime, curfew law, save/load, smoke checks.
+- Phase 9 session: tech tree expansion (feat/tech-tree-expansion). MINOR. Full 20-tech tree with real effects on present features and goods; smoke checks.
 
 ## Next agenda
-- Tech tree expansion: full tech tree (Roadmap Phase 9).
+- (none yet) Choose the next item from the Future agenda.
 
 ## Future agenda
 - Inn upgrade: more rooms/appeal for the inn. (Roadmap Phase 7.)
@@ -78,3 +79,4 @@
 - T-023 (spawn on main road) accepted: edge spawning reverted; passerbys spawn at the main-road left entry, moving East; 8-direction capability kept; smoke PASS.
 - T-024 (housekeeping docs sync) accepted: ROADMAP Next Step, TODO agenda/proposals, state files updated; T-020 row restored; tech panel count fixed.
 - T-025 (courthouse v1) accepted: building (cost 150, key J), court sessions (fine 6, crime -5), curfew law (key U), crime tracking, save/load, UI label; smoke PASS.
+- T-026 (tech tree expansion) accepted: 20 techs across 5 groups; new effect getters for farm interval, housing/farm costs, restock, export prices, tavern/court income, research speed; smoke PASS.

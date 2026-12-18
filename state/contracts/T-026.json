@@ -1,0 +1,88 @@
+{
+  "id": "T-026",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Tech tree expansion (Phase 9): a full 20-tech tree across Agriculture, Construction, Industry, Trade, and Social, with real effects on present features and goods. Preserves the 10 existing tech ids; adds 10 new techs, effect getters, updated unlocks text, smoke checks, and docs.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 9 and docs/SYSTEMS.md section 7)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "docs/ROADMAP.md#phase-9",
+    "docs/SYSTEMS.md#7-technology-tree",
+    "state/DECISIONS.md#d-012",
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies",
+    "preserve the 10 existing tech ids and their base effects",
+    "base values stay the same when no tech is researched",
+    "research costs money and time and stays saved",
+    "no new scenes or autoloads"
+  ],
+  "artifact_paths": [
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd",
+    "docs/SYSTEMS.md",
+    "docs/ROADMAP.md"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "The tech table has 20 techs across 5 groups.",
+      "verify": "[ \"$(grep -c '\\\"group\\\":' game/scripts/main.gd)\" -eq 20 ] && grep -q '\\\"group\\\": \\\"Agriculture\\\"' game/scripts/main.gd && grep -q '\\\"group\\\": \\\"Construction\\\"' game/scripts/main.gd && grep -q '\\\"group\\\": \\\"Industry\\\"' game/scripts/main.gd && grep -q '\\\"group\\\": \\\"Trade\\\"' game/scripts/main.gd && grep -q '\\\"group\\\": \\\"Social\\\"' game/scripts/main.gd"
+    },
+    {
+      "id": "AC-2",
+      "statement": "New tech ids are defined: horse_collar, crop_rotation, stone_walls, windmill, forge_improvements, brewing, banking, guilds, courts, schools.",
+      "verify": "grep -q '\\\"horse_collar\\\"' game/scripts/main.gd && grep -q '\\\"crop_rotation\\\"' game/scripts/main.gd && grep -q '\\\"stone_walls\\\"' game/scripts/main.gd && grep -q '\\\"windmill\\\"' game/scripts/main.gd && grep -q '\\\"forge_improvements\\\"' game/scripts/main.gd && grep -q '\\\"brewing\\\"' game/scripts/main.gd && grep -q '\\\"banking\\\"' game/scripts/main.gd && grep -q '\\\"guilds\\\"' game/scripts/main.gd && grep -q '\\\"courts\\\"' game/scripts/main.gd && grep -q '\\\"schools\\\"' game/scripts/main.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "Effect getters exist for farm interval, housing cost, farm cost, restock amount, court fine, court crime reduction, and research speed.",
+      "verify": "grep -q 'func get_farm_interval' game/scripts/main.gd && grep -q 'func get_housing_cost' game/scripts/main.gd && grep -q 'func get_farm_cost' game/scripts/main.gd && grep -q 'func get_restock_amount' game/scripts/main.gd && grep -q 'func get_court_fine' game/scripts/main.gd && grep -q 'func get_court_crime_reduction' game/scripts/main.gd && grep -q 'func get_research_speed_multiplier' game/scripts/main.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "The headless smoke test passes with the expanded tech table.",
+      "verify": "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-5",
+      "statement": "docs/SYSTEMS.md describes the full Phase 9 tech tree.",
+      "verify": "grep -qi 'full tech tree' docs/SYSTEMS.md && grep -qi '20 techs' docs/SYSTEMS.md"
+    }
+  ],
+  "out_of_scope": [
+    "new buildings or new goods types",
+    "production chains",
+    "politics and factions (Phase 10)",
+    "art pass and 2.5D",
+    "tech UI redesign beyond the expanded list"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a new Godot plugin",
+    "needs a new scene or autoload",
+    "breaks existing smoke test checks without a planned update"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-18T21:30:00Z",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-18T21:30:00Z",
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}
