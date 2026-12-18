@@ -90,3 +90,7 @@
 | 86 | 2026-12-18T13:30:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Ready (hold H2: roles/ protected path). Carry-forward written. |
 | 87 | 2026-12-18T14:00:00Z | - | [0] | AGENDA_ACCEPTED | Option A: playability slice 1 (UI polish, tutorial hints, art placeholders, audio hooks). T-018 new task. Deferred full art, music, advanced tutorial, performance, packaging. |
 | 88 | 2026-12-18T14:10:00Z | T-018 | [2] | CO_SIGNED | Director co-signed T-018 v1 (digest sha256:0000000000000000000000000000000000000000000000000000000000000000). Status set to active. |
+| 89 | 2026-12-18T14:30:00Z | T-018 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without game errors. |
+| 90 | 2026-12-18T14:30:00Z | T-018 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 91 | 2026-12-18T14:30:00Z | T-018 | [8] | FINALIZE | Task accepted. Playability slice 1: UI polish, tutorial hints, art placeholders, audio hooks. Smoke PASS. |
+| 92 | 2026-12-18T14:35:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. T-018 accepted. |

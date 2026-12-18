@@ -44,3 +44,7 @@ Out: full art pass; music; advanced tutorial; performance pass; packaging/instal
 - T-017 accepted: farm building (cost 70), aggregate farm_stock produced every 60s (5 per farm), key G, save/load, UI label, smoke PASS.
 - Roles directory filled (8 role hat files).
 - Next: per-building stock refactor or next slice (events/production chains).
+
+## Carry-forward (written at session close)
+- T-018 accepted: playability slice 1 (UI polish, tutorial hints, art placeholders, audio hooks). Smoke PASS.
+- Next: full art pass, music, advanced tutorial, performance, packaging.
