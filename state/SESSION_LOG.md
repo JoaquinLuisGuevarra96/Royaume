@@ -37,3 +37,7 @@
 | 33 | 2026-12-18T08:02:44Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. Phase 3 Option A delivered; carry-forward written. |
 | 34 | 2026-12-18T09:01:21Z | - | [0] | AGENDA_ACCEPTED | Phase 3 tech tree v1 (5 techs, research costs money and time, tech saved with the game; T-008). Post-Black Death and environmental events planned for a future distant version; trigger TBD (D-009). F-008 docs fix included (D-010). |
 | 35 | 2026-12-18T09:06:48Z | T-008 | [2] | CO_SIGNED | Director co-signed T-008 v1 (digest sha256:1f1b86892368b64de6a51b7153ce1b9ebdb78784e204ba7e8596c5dac63e8dcd). Status set to active. |
+| 36 | 2026-12-18T09:14:27Z | T-008 | [4] | TEST_PASS | All three ACs pass; smoke SMOKE PASS exit 0. |
+| 37 | 2026-12-18T09:14:27Z | T-008 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. Low findings F-009, F-010 noted. |
+| 38 | 2026-12-18T09:14:27Z | T-008 | [8] | FINALIZE | Task accepted. Tech tree v1: 5 techs, timed research, tech panel with T, saved research state. |
+| 39 | 2026-12-18T09:18:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Phase 3 tech tree v1 delivered; F-008 fixed; event design note added; carry-forward written. |

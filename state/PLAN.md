@@ -4,7 +4,7 @@
 Phase 3 (Macro Management v1), tech tree v1: the player sees 5 techs and can research one tech. Research costs money and time. Research progress and completed techs are saved with the game. (AGENDA_ACCEPTED by Director in chat, D-010.)
 
 ## Milestones
-- T-008: Tech tree v1 — ready (contract T-008 v1, waiting for co-sign)
+- T-008: Tech tree v1 — accepted
 
 ## Scope
 In: a table of 5 techs (name, group, cost in money, time in game hours, optional prerequisite, unlock note); start research with money and prerequisite checks, one research at a time; research advances with game time and stops while paused; completed tech marked as researched; tech panel toggled with key T; tech state saved and loaded with the game; headless smoke test checks for the new behavior; docs note for The Great Sickness in ROADMAP.md and SYSTEMS.md; F-008 docs fix (budget view and key B in SYSTEMS.md section 10).
@@ -49,7 +49,13 @@ How it is checked: grep -w checks for start_research and toggle_tech, a count ch
 - AC-3: `"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/smoke.gd` prints SMOKE PASS, exit 0.
 
 ## Evaluation (Phase 5)
-T-008 verdict pending.
+Verdict: Complete. All three ACs pass. One declared deviation: research cost is added to budget expenses. Verdict accepted (state/verdicts/T-008.json), review same-context. Low findings F-009 (stale hours left when a saved current research id is unknown) and F-010 (T key and Research button not exercised by the smoke test) are notes only.
 
 ## Carry-forward (written at session close)
-Pending.
+- T-008 accepted: 5 techs (Heavy Plow, Three-Field Rotation, Stone Buildings, Water Mill, Scales and Ledgers); research costs money and game time, one at a time, stops while paused; tech panel opens with key T; researched techs and current research are saved with the game. Phase 3 exit check is met.
+- Techs have unlock notes only (later phases); no gameplay effects yet. Tech effects belong to Phase 9 (Technology Expansion).
+- Phase 3 remaining: zoning (residential, commercial, farming) for a later session. Zoning is the last Phase 3 deliverable.
+- Docs: ROADMAP.md Phase 14 (Future): Environmental Events; SYSTEMS.md section 14 The Great Sickness; trigger TBD (D-009). F-008 docs fix done (SYSTEMS.md section 10).
+- Open decisions: final v1 building list; start trigger for The Great Sickness event (TBD).
+- Open proposal: cover UI key handlers in the smoke test (F-007, F-010).
+- Next smallest coherent step: open a new session for Phase 3 zoning (closes Phase 3).

@@ -1,0 +1,21 @@
+{
+  "task_id": "T-008",
+  "contract_version": 1,
+  "gate": {
+    "rerun": true,
+    "commands": [
+      "grep -qw \"func start_research\" game/scripts/main.gd && [ \"$(grep -c '\"group\":' game/scripts/main.gd)\" -eq 5 ]",
+      "grep -qw \"func toggle_tech\" game/scripts/ui_shell.gd && grep -qw \"KEY_T\" game/scripts/ui_shell.gd",
+      "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    ],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [
+    {"finding_id": "F-009", "valid": true, "reason": "Stale hours left has no effect while current_research is empty; note only.", "action": "note"},
+    {"finding_id": "F-010", "valid": true, "reason": "The key and button paths are checked by code reading only; same limit as F-007. Note only.", "action": "note"}
+  ],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "Tech tree v1 delivered: 5 techs, money and prerequisite gates, one research at a time, timed progress gated on pause, completion, save/load, tech panel toggled with T. Research cost is added to budget expenses (declared deviation). Smoke PASS. Solo context: review is same-context."
+}

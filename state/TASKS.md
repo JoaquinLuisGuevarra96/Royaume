@@ -7,4 +7,4 @@
 | T-005 | Fix Phase 2 low findings | controlled | accepted | development | T-002, T-003, T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 2) | contracts/T-005.json | - | low | 1 |
 | T-006 | Put NPC movement and developer tools in the future plan | direct | accepted | requirements | T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md) | - | - | low | 1 |
 | T-007 | Town stats HUD and budget view | controlled | accepted | development | T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 3 and docs/SYSTEMS.md section 10) | contracts/T-007.json | - | medium | 1 |
-| T-008 | Tech tree v1 | controlled | active | development | T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 3 and docs/SYSTEMS.md section 7) | contracts/T-008.json | - | medium | 0 |
+| T-008 | Tech tree v1 | controlled | accepted | development | T-004 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 3 and docs/SYSTEMS.md section 7) | contracts/T-008.json | - | medium | 0 |
