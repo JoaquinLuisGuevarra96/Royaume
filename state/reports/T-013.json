@@ -1,0 +1,77 @@
+{
+  "task_id": "T-013",
+  "contract_version": 1,
+  "contract_digest": "sha256:20584c8fd0994044b512fd114a47bc28fe8ab50d9414e9bab8cd46131c040e6b",
+  "builder": {
+    "agent": "builder-session",
+    "fresh_context": false
+  },
+  "artifacts_changed": [
+    {
+      "path": "game/scripts/grid_map.gd",
+      "digest": "sha256:de870fc3903ff17bf64ed067337d65b146b8d3e1df0e31a6553629dde042c0df",
+      "lines": "+3/-0"
+    },
+    {
+      "path": "game/scripts/main.gd",
+      "digest": "sha256:c95791a5f9e088b0db260358c12ac10092eec89d1f0b16093b70776243e653d7",
+      "lines": "+19/-1"
+    },
+    {
+      "path": "game/scripts/passerby.gd",
+      "digest": "sha256:179f89700f102ac3df945dde5e1e9b503a07bc61b4cedd09dcb2d094b7f0a886",
+      "lines": "+10/-3"
+    },
+    {
+      "path": "game/scripts/passerby_spawner.gd",
+      "digest": "sha256:e4f63e35a82718c06e666d57f1b7b00114d1ab1be14491066e7322f75b7d42eb",
+      "lines": "+3/-0"
+    },
+    {
+      "path": "game/scripts/ui_shell.gd",
+      "digest": "sha256:7b7e19b6899018c822412808819af3a5cd79a3c0a696e1c17297a06ce765296f",
+      "lines": "+7/-1"
+    },
+    {
+      "path": "game/tests/smoke.gd",
+      "digest": "sha256:1ad53269c25df340c9a922be41ea811bd499d9121371f0d0b1240e2f8fda9cef",
+      "lines": "+44/-2"
+    }
+  ],
+  "criteria_results": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "grep -qw \"func is_tavern_at\" game/scripts/grid_map.gd && grep -qw \"TAVERN_COST\" game/scripts/main.gd && grep -qw \"func on_tavern_visited\" game/scripts/main.gd: exit 0"
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "grep -q \"is_tavern_at\" game/scripts/passerby.gd && grep -q \"visited_tavern\" game/scripts/passerby.gd && grep -q \"visited_tavern\" game/scripts/passerby_spawner.gd: exit 0"
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "grep -q \"tavern_keeping\" game/scripts/main.gd && [ \"$(grep -c '\"group\":' game/scripts/main.gd)\" -eq 10 ]: exit 0"
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "godot --headless --path game --script res://tests/smoke.gd: SMOKE PASS, exit 0"
+    },
+    {
+      "id": "AC-5",
+      "status": "pass",
+      "evidence": "grep -q \"tavern\" game/scripts/ui_shell.gd: exit 0"
+    }
+  ],
+  "deviations": [
+    "Tavern shares the same aggregate stock pool as the inn"
+  ],
+  "gaps": [],
+  "risks": [
+    "Passerbys choose inn or tavern by map position; no preference logic yet"
+  ],
+  "stop_condition_hit": null,
+  "confidence": "high"
+}

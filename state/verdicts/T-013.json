@@ -1,0 +1,20 @@
+{
+  "task_id": "T-013",
+  "contract_version": 1,
+  "gate": {
+    "rerun": true,
+    "commands": [
+      "grep -qw \"func is_tavern_at\" game/scripts/grid_map.gd && grep -qw \"TAVERN_COST\" game/scripts/main.gd && grep -qw \"func on_tavern_visited\" game/scripts/main.gd",
+      "grep -q \"is_tavern_at\" game/scripts/passerby.gd && grep -q \"visited_tavern\" game/scripts/passerby.gd && grep -q \"visited_tavern\" game/scripts/passerby_spawner.gd",
+      "grep -q \"tavern_keeping\" game/scripts/main.gd && [ \"$(grep -c '\"group\":' game/scripts/main.gd)\" -eq 10 ]",
+      "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd",
+      "grep -q \"tavern\" game/scripts/ui_shell.gd"
+    ],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "Taverns delivered: building, income, stock bonus, tech boost, passerbys visit. Smoke PASS. Solo context: review is same-context."
+}

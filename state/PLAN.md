@@ -1,14 +1,14 @@
 # Plan
 
 ## Goal
-Resources in inns (Phase 4 slice): define ale and food (bread) that an inn consumes, and a stock bonus that raises income per visit; add restocking that costs money (T-012).
+Taverns: a tavern building that draws passerbys and grants income, consumes ale and food stock for a bonus, and a tech that boosts tavern income; integrate with existing resources, tech tree and UI (T-013).
 
 ## Milestones
-- T-012: Resources in inns: goods and income — contract T-012 v1 co-signed (digest sha256:bd7538ff65514c639b09b33bac5b67210d7c312dd118486bbe3f4ee0fe5dacd2).
+- T-013: Taverns: building, resources, tech tree — contract T-013 v1 co-signed (digest sha256:20584c8fd0994044b512fd114a47bc28fe8ab50d9414e9bab8cd46131c040e6b).
 
 ## Scope
-In: ale and food stock fields; restock_inn method; on_passerby_visited grants bonus when both stocks > 0; save/load of stock; UI shows stock; smoke test goods checks.
-Out: per-inn stock; production chains; caravans/trade; residents; taverns; needs/wants; events.
+In: tavern building type and cost; passerbys visit taverns; tavern income + stock bonus; tavern_keeping tech; key V build mode; UI label; smoke tests.
+Out: production chains; per-building stock; placement rules by zone; needs/wants; residents; events.
 
 ## Budgets
 - iterations: 20
@@ -18,23 +18,25 @@ Out: per-inn stock; production chains; caravans/trade; residents; taverns; needs
 ## Open questions
 - None blocking.
 
-## Agenda (step [0], accepted 2026-12-18T10:45:00Z)
-- Ready tasks: T-012 resources in inns (controlled, development, depends T-011).
+## Agenda (step [0], accepted 2026-12-18T11:00:00Z)
+- Ready tasks: T-013 taverns (controlled, development, depends T-012).
 - Blocked tasks: none.
-- Deferred tasks: taverns (next); needs/wants (next); environmental events (future).
+- Deferred tasks: needs/wants (next); environmental events (future).
 - Open decisions: final v1 building list; event trigger TBD.
-- Accepted option: resources in inns first.
-- This session will NOT do: per-inn stock, production chains, trade, residents, taverns, needs/wants, events.
-- Predicted semver bump: MINOR (feat). Branch: feat/inn-resources. Hold: none.
+- Accepted option: taverns first.
+- This session will NOT do: production chains, per-building stock, placement rules, needs/wants, residents, events.
+- Predicted semver bump: MINOR (feat). Branch: feat/taverns. Hold: none.
 - Review mode: same-context (review: "same-context", fresh_context: false).
 
 ## Commit outline
-1. feat(main): add inn goods stock and restocking
-2. feat(main): apply stock bonus to income
-3. feat(ui): show inn stock
-4. test(smoke): add goods checks
-5. docs(state): close T-012 session
+1. feat(grid): add tavern building type
+2. feat(main): add tavern placement, income and stock bonus
+3. feat(passerby): visit taverns
+4. feat(main): add tavern_keeping tech
+5. feat(ui): tavern build mode and stock
+6. test(smoke): add tavern checks
+7. docs(state): close T-013 session
 
 ## Carry-forward (written at session close)
-- T-012 accepted: inn ale and food stock; restock costs 20 and adds 5 each; stocked visit +5 bonus; stock saved. Smoke PASS.
-- Next: taverns (with resources, tech, existing features), then needs/wants for inn and tavern consumers.
+- T-013 accepted: tavern building (cost 100), income 20 + stock bonus 10, tavern_keeping tech +5, passerbys visit taverns, key V. Smoke PASS.
+- Next: needs and wants for inn and tavern consumers.
