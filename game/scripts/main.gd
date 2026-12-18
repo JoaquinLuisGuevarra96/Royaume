@@ -50,7 +50,7 @@ var consumption_timer: float = 0.0
 const CARAVAN_INTERVAL := 30.0
 const CARAVAN_AMOUNT := 5
 
-# Tech tree v1 (T-008) skeleton plus v2 present-feature techs (T-010). v2 techs have gameplay effects; v1 techs still name later phases only.
+# Tech tree v1 (T-008) skeleton plus v2 present-feature techs (T-010) and v1 gameplay effects (tech-effects session).
 const TECHS := {
 	"heavy_plow": {"name": "Heavy Plow", "group": "Agriculture", "cost": 60, "hours": 12.0, "requires": "", "unlocks": "Faster farm work (Phase 5)"},
 	"three_field": {"name": "Three-Field Rotation", "group": "Agriculture", "cost": 100, "hours": 24.0, "requires": "heavy_plow", "unlocks": "Better crop yields (Phase 5)"},
@@ -189,7 +189,10 @@ func get_tavern_income() -> int:
 	return base
 
 func get_market_income() -> int:
-	return MARKET_INCOME
+	var income: int = MARKET_INCOME
+	if is_researched("scales_ledgers"):
+		income += 2
+	return income
 
 func get_farm_count() -> int:
 	var g = _get_grid()
@@ -201,6 +204,21 @@ func get_farm_count() -> int:
 		if str(buildings[cell]) == "farm":
 			n += 1
 	return n
+
+func get_farm_amount() -> int:
+	var amount: int = 5
+	if is_researched("heavy_plow"):
+		amount += 2
+	if is_researched("three_field"):
+		amount += 3
+	if is_researched("water_mill"):
+		amount += 2
+	return amount
+
+func get_residents_per_house() -> int:
+	if is_researched("stone_buildings"):
+		return 6
+	return 4
 
 func get_housing_count() -> int:
 	var g = _get_grid()
@@ -229,7 +247,7 @@ func get_resident_count() -> int:
 	return population
 
 func get_resident_capacity() -> int:
-	return get_housing_count() * RESIDENTS_PER_HOUSE
+	return get_housing_count() * get_residents_per_house()
 
 func _business_cells_sorted() -> Array:
 	var g = _get_grid()
@@ -249,13 +267,13 @@ func _sync_worker_assignments() -> void:
 	var new_assign: Dictionary = {}
 	for cell in cells:
 		new_assign[cell] = 0
-	var total_slots: int = cells.size() * RESIDENTS_PER_HOUSE
+	var total_slots: int = cells.size() * get_residents_per_house()
 	var residents: int = get_resident_count()
 	var to_assign: int = min(residents, total_slots)
 	for cell in cells:
 		if to_assign <= 0:
 			break
-		var give: int = min(RESIDENTS_PER_HOUSE, to_assign)
+		var give: int = min(get_residents_per_house(), to_assign)
 		new_assign[cell] = give
 		to_assign -= give
 	worker_assignments = new_assign
@@ -457,7 +475,7 @@ func _process(delta: float) -> void:
 		farm_timer += delta * ts.speed
 		if farm_timer >= FARM_INTERVAL:
 			farm_timer -= FARM_INTERVAL
-			farm_stock += get_farm_count() * FARM_AMOUNT
+			farm_stock += get_farm_count() * get_farm_amount()
 	# Autosave timer (runs with game time).
 	if ts != null and not ts.paused:
 		autosave_timer += delta * ts.speed
