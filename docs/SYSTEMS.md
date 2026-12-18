@@ -297,6 +297,6 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 
 - Housing building (cost 80). Each house holds 4 residents.
 - Resident count = housing count * 4 (aggregate).
-- Residents are employed at existing businesses (inn, tavern, market, farm); each business holds 4 residents. Workers auto-assign to open slots; unemployed residents lower happiness.
+- Housing provides capacity (4 per house). Residents are admitted from passerbys at an inn when capacity is available, for a residency fee. Residents are employed at existing businesses; each business holds 4 workers. Workers auto-assign to open slots; unemployed residents lower happiness.
 - Consumption: every 60 seconds of game time, residents consume 1 ale and 1 food per 4 residents from inn stock. Rent of 1 money per employed resident is collected. Happiness rises on sufficient stock, falls on shortage.
 - Residents are aggregate in v1; per-resident tracking deferred.
