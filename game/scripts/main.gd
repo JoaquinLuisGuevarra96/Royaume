@@ -138,19 +138,45 @@ func get_tavern_income() -> int:
 
 func on_tavern_visited() -> void:
 	var gain: int = get_tavern_income()
-	if inn_ale_stock > 0 and inn_food_stock > 0:
+	var had_both: bool = inn_ale_stock > 0 and inn_food_stock > 0
+	var had_one: bool = (inn_ale_stock > 0) != (inn_food_stock > 0)
+	var had_none: bool = inn_ale_stock <= 0 and inn_food_stock <= 0
+	if had_both:
 		inn_ale_stock -= 1
 		inn_food_stock -= 1
 		gain += TAVERN_STOCK_BONUS
+	elif had_one:
+		if inn_ale_stock > 0:
+			inn_ale_stock -= 1
+		else:
+			inn_food_stock -= 1
+		gain += 4
+	if had_both:
+		happiness = min(happiness + 1.0, 100.0)
+	elif had_none:
+		happiness = max(happiness - 1.0, 0.0)
 	money += gain
 	total_income += gain
 
 func on_passerby_visited() -> void:
 	var gain: int = get_income_per_visit()
-	if inn_ale_stock > 0 and inn_food_stock > 0:
+	var had_both: bool = inn_ale_stock > 0 and inn_food_stock > 0
+	var had_one: bool = (inn_ale_stock > 0) != (inn_food_stock > 0)
+	var had_none: bool = inn_ale_stock <= 0 and inn_food_stock <= 0
+	if had_both:
 		inn_ale_stock -= 1
 		inn_food_stock -= 1
 		gain += SERVED_BONUS
+	elif had_one:
+		if inn_ale_stock > 0:
+			inn_ale_stock -= 1
+		else:
+			inn_food_stock -= 1
+		gain += 2
+	if had_both:
+		happiness = min(happiness + 1.0, 100.0)
+	elif had_none:
+		happiness = max(happiness - 1.0, 0.0)
 	money += gain
 	total_income += gain
 
