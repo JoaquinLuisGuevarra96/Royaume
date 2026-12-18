@@ -164,8 +164,8 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 
 ## 9. Save and Load
 
-- Save to local file. Multiple slots.
-- Autosave on a timer.
+- Save to local file. Multiple slots (save_0.json..save_9.json).
+- Autosave on a timer (every 120 seconds of game time).
 - Save includes: map, buildings, people, economy, time, tech.
 
 ## 10. UI

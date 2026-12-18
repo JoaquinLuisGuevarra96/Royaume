@@ -745,6 +745,34 @@ func _init():
 		grid.remove_building(tcell)
 		instance.farm_stock = 0
 
+	# Behavior: save slots and autosave.
+	if instance.has_method("save_game") and instance.has_method("load_game"):
+		instance.money = 10
+		if instance.save_game(0):
+			instance.money = 20
+			if instance.save_game(1):
+				instance.money = 0
+				if instance.load_game(0) and instance.money != 10:
+					failures.append("slot 0 did not load saved money")
+				if instance.load_game(1) and instance.money != 20:
+					failures.append("slot 1 did not load saved money")
+			else:
+				failures.append("save_game(1) failed")
+		else:
+			failures.append("save_game(0) failed")
+		# autosave timer triggers a save
+		instance.current_slot = 0
+		instance.autosave_timer = 119.0
+		var time_sys = instance._get_time() if instance.has_method("_get_time") else null
+		if time_sys != null:
+			time_sys.paused = false
+			time_sys.speed = 1.0
+		instance._process(2.0)
+		if instance.autosave_timer > 5.0:
+			failures.append("autosave timer did not reset")
+	# restore money
+	instance.money = 100
+
 	# Behavior: UI reflects state, including budget view (T-007).
 	if ui != null:
 		ui._process(0.0)

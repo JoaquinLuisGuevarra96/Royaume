@@ -1,6 +1,10 @@
 extends Node2D
 
 const SAVE_PATH := "user://save.json"
+const AUTOSAVE_INTERVAL := 120.0
+
+var current_slot: int = 0
+var autosave_timer: float = 0.0
 
 var money: int = 100
 var population: int = 0
@@ -454,6 +458,12 @@ func _process(delta: float) -> void:
 		if farm_timer >= FARM_INTERVAL:
 			farm_timer -= FARM_INTERVAL
 			farm_stock += get_farm_count() * FARM_AMOUNT
+	# Autosave timer (runs with game time).
+	if ts != null and not ts.paused:
+		autosave_timer += delta * ts.speed
+		if autosave_timer >= AUTOSAVE_INTERVAL:
+			autosave_timer -= AUTOSAVE_INTERVAL
+			save_game(current_slot)
 	# Research advances only with running game time; paused or no TimeSystem = no progress.
 	if current_research == "" or ts == null or ts.paused:
 		return
@@ -463,7 +473,12 @@ func _process(delta: float) -> void:
 		current_research = ""
 		research_hours_left = 0.0
 
-func save_game() -> bool:
+func _save_path(slot: int) -> String:
+	return "user://save_%d.json" % slot
+
+func save_game(slot: int = -1) -> bool:
+	if slot < 0:
+		slot = current_slot
 	var g = _get_grid()
 	if g == null:
 		return false
@@ -486,6 +501,7 @@ func save_game() -> bool:
 		assignments_arr.append({"x": cell.x, "y": cell.y, "count": int(worker_assignments[cell])})
 	var ts = _get_time()
 	var data := {
+		"slot": slot,
 		"placed": placed_arr,
 		"time_hour": ts.hour if ts != null else 8.0,
 		"time_day": ts.day if ts != null else 1,
@@ -509,17 +525,19 @@ func save_game() -> bool:
 		"farm_stock": farm_stock,
 		"farm_timer": farm_timer,
 	}
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(_save_path(slot), FileAccess.WRITE)
 	if f == null:
 		return false
 	f.store_string(JSON.stringify(data))
 	f.close()
 	return true
 
-func load_game() -> bool:
-	if not FileAccess.file_exists(SAVE_PATH):
+func load_game(slot: int = -1) -> bool:
+	if slot < 0:
+		slot = current_slot
+	if not FileAccess.file_exists(_save_path(slot)):
 		return false
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var f := FileAccess.open(_save_path(slot), FileAccess.READ)
 	if f == null:
 		return false
 	var txt := f.get_as_text()
@@ -569,4 +587,5 @@ func load_game() -> bool:
 	if current_research != "" and not TECHS.has(current_research):
 		current_research = ""
 	research_hours_left = float(parsed.get("research_hours_left", 0.0))
+	current_slot = int(parsed.get("slot", slot))
 	return true
