@@ -1,6 +1,21 @@
 extends Node2D
 
 const CELL_SIZE := 64
+
+var tex_inn: Texture2D
+var tex_tavern: Texture2D
+var tex_market: Texture2D
+var tex_housing: Texture2D
+var tex_farm: Texture2D
+var tex_road: Texture2D
+
+func _ready() -> void:
+	tex_inn = load("res://assets/sprites/inn.png")
+	tex_tavern = load("res://assets/sprites/tavern.png")
+	tex_market = load("res://assets/sprites/market.png")
+	tex_housing = load("res://assets/sprites/housing.png")
+	tex_farm = load("res://assets/sprites/farm.png")
+	tex_road = load("res://assets/sprites/road.png")
 const GRID_W := 24
 const GRID_H := 16
 
@@ -24,23 +39,43 @@ func _draw() -> void:
 			zc = Color(0.8, 0.6, 0.2, 0.35)
 		draw_rect(Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE), zc)
 	for cell in placed:
-		var c: Color = placed[cell]
-		draw_rect(Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE), c)
+		var r := Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
+		if tex_road != null:
+			draw_texture_rect(tex_road, r, false)
+		else:
+			var c: Color = placed[cell]
+			draw_rect(r, c)
 	for cell in buildings:
 		var btype: String = buildings[cell]
-		var bc: Color = Color(0.2, 0.4, 0.7)
+		var r := Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
+		var tex: Texture2D = null
 		match btype:
 			"inn":
-				bc = Color(0.2, 0.4, 0.7)
+				tex = tex_inn
 			"tavern":
-				bc = Color(0.5, 0.2, 0.6)
+				tex = tex_tavern
 			"market":
-				bc = Color(0.8, 0.7, 0.2)
+				tex = tex_market
 			"housing":
-				bc = Color(0.7, 0.4, 0.2)
+				tex = tex_housing
 			"farm":
-				bc = Color(0.3, 0.6, 0.2)
-		draw_rect(Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE), bc)
+				tex = tex_farm
+		if tex != null:
+			draw_texture_rect(tex, r, false)
+		else:
+			var bc: Color = Color(0.2, 0.4, 0.7)
+			match btype:
+				"inn":
+					bc = Color(0.2, 0.4, 0.7)
+				"tavern":
+					bc = Color(0.5, 0.2, 0.6)
+				"market":
+					bc = Color(0.8, 0.7, 0.2)
+				"housing":
+					bc = Color(0.7, 0.4, 0.2)
+				"farm":
+					bc = Color(0.3, 0.6, 0.2)
+			draw_rect(r, bc)
 
 func place_tile(cell: Vector2i, color: Color = Color(0.6, 0.4, 0.2)) -> bool:
 	if cell.x < 0 or cell.y < 0 or cell.x >= GRID_W or cell.y >= GRID_H:
