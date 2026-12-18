@@ -96,6 +96,8 @@ func _init():
 		var wcell := Vector2i(7, 7)
 		var wcell2 := Vector2i(8, 8)
 		if grid.place_building(wcell, "housing") and grid.place_building(wcell2, "inn"):
+			instance.population = 4
+			instance._sync_worker_assignments()
 			if instance.get_total_assigned() != 4:
 				failures.append("assigned workers wrong (expected 4)")
 			if instance.get_employed_count() != 4:
@@ -111,7 +113,54 @@ func _init():
 				# cleanup so later checks see a clean slate
 				grid.remove_building(wcell)
 				grid.remove_building(wcell2)
+				instance.population = 0
 				instance._sync_worker_assignments()
+
+	# Behavior: passerby becomes resident via inn visit (residency).
+	if instance.has_method("on_passerby_visited") and grid != null and grid.has_method("place_building") and passerbys != null and passerbys.has_method("spawn_one"):
+		var rcell := Vector2i(20, 8)
+		var rhouse := Vector2i(21, 8)
+		if grid.place_building(rhouse, "housing") and grid.place_building(rcell, "inn"):
+			instance.population = 0
+			instance.money = 100
+			var r_before: int = instance.population
+			var rm_before: int = instance.money
+			var rp = passerbys.spawn_one()
+			if rp != null:
+				rp.position = Vector2(rcell.x * 64 + 32, rcell.y * 64 + 32)
+				rp.grid = grid
+				rp._process(0.0)
+				rp._process(0.0)
+				if instance.population != r_before + 1:
+					failures.append("passerby did not become resident")
+				if instance.money < rm_before:
+					failures.append("residency fee not collected")
+				# persistence
+				if instance.save_game():
+					instance.population = 0
+					if instance.load_game():
+						if instance.population != 1:
+							failures.append("resident count did not persist across save/load")
+					else:
+						failures.append("load_game failed for residency check")
+				else:
+					failures.append("save_game failed for residency check")
+		# capacity limit: fill capacity, no new resident
+		instance.population = instance.get_resident_capacity()
+		var cap_before: int = instance.population
+		var rm2: int = instance.money
+		var rp2 = passerbys.spawn_one()
+		if rp2 != null:
+			rp2.position = Vector2(rcell.x * 64 + 32, rcell.y * 64 + 32)
+			rp2.grid = grid
+			rp2._process(0.0)
+			rp2._process(0.0)
+			if instance.population != cap_before:
+				failures.append("resident admitted beyond capacity")
+		# cleanup
+		grid.remove_building(rcell)
+		grid.remove_building(rhouse)
+		instance.population = 0
 
 	# Behavior: resource alerts show in the alert bar.
 	var ui_node = instance.get_node_or_null("UI")
@@ -553,8 +602,10 @@ func _init():
 				failures.append("housing not tracked")
 			if instance.get_housing_count() < 1:
 				failures.append("housing count wrong")
-			if instance.get_resident_count() != 4:
-				failures.append("resident count wrong (expected 4)")
+			if instance.get_resident_count() != 0:
+				failures.append("resident count wrong (expected 0)")
+			if instance.get_resident_capacity() != 4:
+				failures.append("resident capacity wrong (expected 4)")
 		# employment: no businesses => all unemployed
 		# with existing businesses, residents are employed
 		if instance.get_employed_count() != instance.get_resident_count():
@@ -562,6 +613,7 @@ func _init():
 		if instance.get_unemployed_count() != 0:
 			failures.append("unemployed count wrong (expected 0)")
 		# consumption timer
+		instance.population = 4
 		instance.inn_ale_stock = 10
 		instance.inn_food_stock = 10
 		instance.happiness = 50.0
@@ -622,6 +674,7 @@ func _init():
 
 	# Behavior: needs and wants (T-014): partial bonus and happiness.
 	if instance.has_method("on_passerby_visited"):
+		instance.population = instance.get_resident_capacity()
 		instance.inn_ale_stock = 1
 		instance.inn_food_stock = 0
 		instance.happiness = 50.0

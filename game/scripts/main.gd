@@ -23,6 +23,7 @@ const FARM_AMOUNT := 5
 const RESIDENTS_PER_HOUSE := 4
 const CONSUMPTION_INTERVAL := 60.0
 const RENT_PER_RESIDENT := 1
+const RESIDENCY_FEE := 10
 const MARKET_INCOME := 5
 const MARKET_BUY_PRICE_ALE := 4
 const MARKET_BUY_PRICE_FOOD := 3
@@ -218,6 +219,9 @@ func get_business_count() -> int:
 	return n
 
 func get_resident_count() -> int:
+	return population
+
+func get_resident_capacity() -> int:
 	return get_housing_count() * RESIDENTS_PER_HOUSE
 
 func _business_cells_sorted() -> Array:
@@ -376,6 +380,11 @@ func on_passerby_visited() -> void:
 		happiness = max(happiness - 1.0, 0.0)
 	money += gain
 	total_income += gain
+	# Residency: a passerby may settle if housing capacity is available (legal process: fee + housing).
+	if population < get_resident_capacity():
+		population += 1
+		money += RESIDENCY_FEE
+		total_income += RESIDENCY_FEE
 
 func restock_inn() -> bool:
 	if money < RESTOCK_COST:
