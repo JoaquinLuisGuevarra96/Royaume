@@ -7,6 +7,7 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 - Grid-based map. Tiles: grass, dirt road, stone road, water, forest, rock.
 - The town starts next to a main road. Passerbys travel along the road.
 - Buildings snap to the grid. Roads connect buildings to the main road.
+- Zones: tiles can be painted residential, commercial or farming (v1: display and storage only; no gameplay effects yet).
 - Camera: 2.5D isometric view. Pan, zoom, rotate in 8 directions.
 
 ## 2. Time System

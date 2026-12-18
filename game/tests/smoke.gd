@@ -293,6 +293,36 @@ func _init():
 	else:
 		failures.append("tech tree API missing")
 
+	# Behavior: zoning (T-011).
+	if grid != null and grid.has_method("set_zone") and grid.has_method("get_zone") and grid.has_method("get_zones"):
+		var zcell1 := Vector2i(1, 1)
+		var zcell2 := Vector2i(2, 1)
+		var zcell3 := Vector2i(3, 1)
+		grid.set_zone(zcell1, "residential")
+		grid.set_zone(zcell2, "commercial")
+		grid.set_zone(zcell3, "farming")
+		if grid.get_zone(zcell1) != "residential":
+			failures.append("residential zone not stored")
+		if grid.get_zone(zcell2) != "commercial":
+			failures.append("commercial zone not stored")
+		if grid.get_zone(zcell3) != "farming":
+			failures.append("farming zone not stored")
+		var zclear := Vector2i(4, 1)
+		grid.set_zone(zclear, "residential")
+		grid.set_zone(zclear, "")
+		if grid.get_zone(zclear) != "":
+			failures.append("zone clear did not erase")
+		if instance.save_game():
+			grid.zones.clear()
+			if not instance.load_game():
+				failures.append("load_game failed for zone check")
+			elif grid.get_zone(zcell1) != "residential" or grid.get_zone(zcell2) != "commercial" or grid.get_zone(zcell3) != "farming":
+				failures.append("zones did not persist across save/load")
+		else:
+			failures.append("save_game failed for zone check")
+	else:
+		failures.append("zoning API missing")
+
 	# Behavior: UI reflects state, including budget view (T-007).
 	if ui != null:
 		ui._process(0.0)
