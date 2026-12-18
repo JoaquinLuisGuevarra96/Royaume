@@ -29,3 +29,4 @@
 | 25 | 2026-12-17T19:08:00Z | T-005 | [8] | FINALIZE | Task accepted. Findings F-002, F-004, F-005, F-006 fixed. |
 | 26 | 2026-12-17T19:08:00Z | T-006 | [8] | FINALIZE | Proposal docs accepted: NPC movement (ROADMAP Phase 6, SYSTEMS §5); developer tools (ROADMAP Phase 12, SYSTEMS §12). |
 | 27 | 2026-12-17T19:09:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. Low findings fixed; proposals planned. |
+| 28 | 2026-12-18T07:54:37Z | - | [0] | AGENDA_ACCEPTED | Option A: Phase 3 town stats HUD only (money, population, happiness, budget view; T-007). Tech tree and zoning deferred to later sessions. Post-Black Death event to be discussed in a future session. |

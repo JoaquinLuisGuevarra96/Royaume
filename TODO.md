@@ -1,11 +1,11 @@
 # TODO
 
 ## Agenda
-(empty; first session pending)
+- Phase 3 session (Option A): town stats HUD and budget view (T-007).
 
 ## Open decisions
 - Final list of buildings for v1 (see SYSTEMS.md draft).
-- Whether to include the post-Black Death event as a late-game scenario.
+- Whether to include the post-Black Death event as a late-game scenario. (Director wants to discuss this in a future session.)
 
 ## Decisions settled
 - Game name: Royaume (D-003).
@@ -23,3 +23,4 @@
 - T-005 (fix Phase 2 low findings) accepted. Pause gating, inn cost, single income trigger, T-004 v3 verify. Smoke PASS.
 - T-006 (future plan) accepted. NPC movement in ROADMAP Phase 6; developer tools in ROADMAP Phase 12; SYSTEMS.md updated.
 - Retro: smoke test pinned every low finding fix; friction: tightening T-004 AC-3 needed a full contract v3; proposal: none.
+- Phase 3 session opened (Option A: town stats HUD and budget view, T-007). Post-Black Death event noted for a future discussion.
