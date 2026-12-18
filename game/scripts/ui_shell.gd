@@ -23,6 +23,7 @@ var lbl_alerts: Label
 var build_menu: PanelContainer
 var lbl_hint: Label
 var lbl_sound: Label
+var lbl_trade: Label
 
 func _ready() -> void:
 	_main = get_parent()
@@ -131,6 +132,10 @@ func _ready() -> void:
 	lbl_sound = _make_label("Sound: on (K)")
 	top_bar.add_child(lbl_sound)
 
+	# Trade status label in top bar (external economy, T-019).
+	lbl_trade = _make_label("Trade: caravan away")
+	top_bar.add_child(lbl_trade)
+
 	# Alert bar at the bottom.
 	lbl_alerts = _make_label("Alerts: none")
 	lbl_alerts.anchor_top = 1.0
@@ -229,6 +234,14 @@ func _process(_delta: float) -> void:
 		lbl_hint.text = hint
 	if lbl_sound != null and _main != null:
 		lbl_sound.text = "Sound: %s (K)" % ("on" if _main.audio_enabled else "off")
+	if lbl_trade != null and _main != null:
+		var cp: bool = false
+		if _main.has_method("is_caravan_present"):
+			cp = _main.is_caravan_present()
+		var md: bool = false
+		if _main.has_method("is_market_day"):
+			md = _main.is_market_day()
+		lbl_trade.text = "Trade: %s%s" % ["caravan here" if cp else "caravan away", " (market day)" if md else ""]
 	if lbl_alerts != null and _main != null:
 		var alerts: Array = []
 		if _main.inn_food_stock <= 0:
