@@ -78,3 +78,4 @@
 | 74 | 2026-12-18T12:20:00Z | T-015 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 75 | 2026-12-18T12:20:00Z | T-015 | [8] | FINALIZE | Task accepted. Market: building, prices, caravan supply. Smoke PASS. |
 | 76 | 2026-12-18T12:20:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
+| 77 | 2026-12-18T12:30:00Z | - | [0] | AGENDA_ACCEPTED | Housing and residents (T-016). Farm follows. |

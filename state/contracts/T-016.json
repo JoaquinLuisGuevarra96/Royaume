@@ -1,0 +1,95 @@
+{
+  "id": "T-016",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Add housing and residents: housing buildings, resident population derived from housing, employment at existing businesses or unemployment, and consumption pressure on goods stock.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 6, docs/SYSTEMS.md sections 5, 6, 7)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "docs/ROADMAP.md#phase-6",
+    "docs/SYSTEMS.md#5-population",
+    "docs/SYSTEMS.md#6-buildings",
+    "game/scripts/main.gd",
+    "game/scripts/grid_map.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies",
+    "preserve existing smoke test checks",
+    "preserve passerbys, inn, tavern, market, income, pause, budget, tech, zoning, stock and save/load behavior",
+    "residents are aggregate in v1; per-resident tracking deferred",
+    "consumption runs on a timer in main; no new nodes or scenes"
+  ],
+  "artifact_paths": [
+    "game/scripts/grid_map.gd",
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd",
+    "docs/SYSTEMS.md"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "grid_map.gd has is_housing_at and main.gd has HOUSING_COST.",
+      "verify": "grep -q \"func is_housing_at\" game/scripts/grid_map.gd && grep -q \"HOUSING_COST\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-2",
+      "statement": "main.gd computes resident_count from housing and employed and unemployed counts.",
+      "verify": "grep -q \"resident_count\" game/scripts/main.gd && grep -q \"unemployed\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "main.gd has a consumption timer that drains stock and adjusts happiness.",
+      "verify": "grep -q \"consumption\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "The headless smoke test passes with all existing checks plus housing checks.",
+      "verify": "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-5",
+      "statement": "docs/SYSTEMS.md describes housing and residents.",
+      "verify": "grep -q \"housing\" docs/SYSTEMS.md"
+    },
+    {
+      "id": "AC-6",
+      "statement": "ui_shell.gd supports housing build mode (key H).",
+      "verify": "grep -q \"housing\" game/scripts/ui_shell.gd"
+    }
+  ],
+  "out_of_scope": [
+    "per-resident tracking",
+    "demographics, alignment, values, virtues",
+    "jobs beyond a simple count",
+    "farm and production chains",
+    "placement rules by zone",
+    "environmental events",
+    "build menu UI"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a new Godot plugin",
+    "needs a scene or autoload change beyond editing scripts"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-18T12:30:00Z",
+      "digest": "sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-18T12:30:00Z",
+      "digest": "sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b"
+    }
+  ]
+}
