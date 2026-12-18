@@ -24,6 +24,7 @@ var build_menu: PanelContainer
 var lbl_hint: Label
 var lbl_sound: Label
 var lbl_trade: Label
+var lbl_court: Label
 var debug_overlay: Label
 var dashboard_panel: PanelContainer
 var dashboard_open: bool = false
@@ -113,6 +114,7 @@ func _ready() -> void:
 		["Housing (H)", "housing", _main.HOUSING_COST],
 		["Farm (G)", "farm", _main.FARM_COST],
 		["Counting House (L)", "counting_house", _main.COUNTING_HOUSE_COST],
+		["Courthouse (J)", "courthouse", _main.COURTHOUSE_COST],
 	]
 	for item in build_items:
 		var btn := Button.new()
@@ -142,6 +144,10 @@ func _ready() -> void:
 	# Trade status label in top bar (external economy, T-019).
 	lbl_trade = _make_label("Trade: caravan away")
 	top_bar.add_child(lbl_trade)
+
+	# Courthouse and law status in top bar (T-025).
+	lbl_court = _make_label("Court: 0, crime 0, curfew off (U)")
+	top_bar.add_child(lbl_court)
 
 	# Debug overlay label (developer tools, T-020). Visible only when debug mode is on.
 	debug_overlay = _make_label("Debug: off")
@@ -305,6 +311,17 @@ func _process(_delta: float) -> void:
 		if _main.has_method("is_market_day"):
 			md = _main.is_market_day()
 		lbl_trade.text = "Trade: %s%s" % ["caravan here" if cp else "caravan away", " (market day)" if md else ""]
+	if lbl_court != null and _main != null:
+		var cc: int = 0
+		if _main.has_method("get_courthouse_count"):
+			cc = _main.get_courthouse_count()
+		var cr: float = 0.0
+		if _main.has_method("get_crime"):
+			cr = _main.get_crime()
+		var law: bool = false
+		if _main.has_method("is_curfew_active"):
+			law = _main.is_curfew_active()
+		lbl_court.text = "Court: %d, crime %d, curfew %s (U)" % [cc, int(cr), "on" if law else "off"]
 	# Debug overlay (developer tools, T-020).
 	if debug_overlay != null and _main != null:
 		var dm: bool = false

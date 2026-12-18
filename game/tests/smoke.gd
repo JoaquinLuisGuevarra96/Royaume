@@ -1139,6 +1139,81 @@ func _init():
 		# reset
 		ui.toggle_dashboard()
 
+	# Behavior: courthouse (T-025) - building, court sessions, curfew law, crime, save/load.
+	if instance.has_method("get_courthouse_count") and grid != null and grid.has_method("place_building"):
+		var ctcell := Vector2i(0, 15)
+		grid.remove_building(ctcell)
+		instance.money = 500
+		var ct_pre: int = instance.money
+		if not instance.try_place_building(ctcell, "courthouse"):
+			failures.append("courthouse try_place failed with enough money")
+		elif instance.money != ct_pre - instance.COURTHOUSE_COST:
+			failures.append("courthouse cost not deducted")
+		if not grid.get_buildings().has(ctcell):
+			failures.append("courthouse not tracked")
+		if instance.get_courthouse_count() < 1:
+			failures.append("courthouse count wrong")
+		if not grid.is_courthouse_at(ctcell):
+			failures.append("is_courthouse_at false")
+		# cost gate
+		instance.money = 0
+		var ctcell2 := Vector2i(1, 15)
+		if instance.try_place_building(ctcell2, "courthouse"):
+			failures.append("courthouse placed without money")
+		# court session: fine income and crime reduction
+		instance.curfew_active = false
+		instance.money = 0
+		instance.total_income = 0
+		instance.crime = 10.0
+		instance.court_timer = 59.0
+		instance.consumption_timer = 0.0
+		instance.farm_timer = 0.0
+		instance.tax_timer = 0.0
+		instance.autosave_timer = 0.0
+		instance.caravan_timer = 0.0
+		instance.caravan_arrival_timer = 0.0
+		var ts_c = instance._get_time()
+		if ts_c != null:
+			ts_c.paused = false
+			ts_c.speed = 1.0
+		instance._process(2.0)
+		if absf(instance.crime - (10.0 - instance.COURT_CRIME_REDUCTION)) > 0.001:
+			failures.append("court session did not reduce crime correctly")
+		if instance.money < instance.COURT_FINE:
+			failures.append("court session did not collect fine")
+		# curfew law: requires courthouse, extra crime reduction, happiness cost
+		instance.happiness = 50.0
+		if not instance.toggle_curfew():
+			failures.append("toggle_curfew failed with courthouse")
+		if not instance.is_curfew_active():
+			failures.append("curfew did not activate")
+		instance.crime = 20.0
+		instance.court_timer = 59.0
+		instance._process(2.0)
+		var expected_crime_cf: float = 20.0 - (instance.COURT_CRIME_REDUCTION + instance.COURT_CURFEW_CRIME_REDUCTION)
+		if absf(instance.crime - expected_crime_cf) > 0.001:
+			failures.append("curfew did not add crime reduction")
+		if absf(instance.happiness - (50.0 - instance.CURFEW_HAPPINESS_COST)) > 0.001:
+			failures.append("curfew did not lower happiness")
+		# save/load
+		var saved_crime: float = instance.crime
+		var saved_timer: float = instance.court_timer
+		if instance.save_game():
+			instance.crime = 0.0
+			instance.curfew_active = false
+			instance.court_timer = 0.0
+			if not instance.load_game():
+				failures.append("load_game failed for courthouse check")
+			elif absf(instance.crime - saved_crime) > 0.001 or not instance.is_curfew_active() or absf(instance.court_timer - saved_timer) > 0.001:
+				failures.append("courthouse state did not persist across save/load")
+		else:
+			failures.append("save_game failed for courthouse check")
+		# cleanup
+		instance.curfew_active = false
+		grid.remove_building(ctcell)
+		if instance.toggle_curfew():
+			failures.append("toggle_curfew allowed without a courthouse")
+
 	# Behavior: omni-directional NPC movement (T-021) - 8 directions.
 	if passerbys != null and passerbys.has_method("spawn_one"):
 		var dp = passerbys.spawn_one()

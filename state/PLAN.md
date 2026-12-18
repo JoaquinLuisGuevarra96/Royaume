@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: housekeeping docs sync (T-024). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023). Next: courthouse (Phase 7/10). Deferred: full tech tree (Phase 9), art pass and 2.5D (Phase 12).
+Current: courthouse v1 (T-025). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024). Next: full tech tree (Phase 9). Deferred: art pass and 2.5D (Phase 12).
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -113,3 +113,14 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 ## Carry-forward (written at session close)
 - T-024 accepted: docs/state synced with shipped features. Restored missing T-020 row in TASKS.md. Fixed tech panel count in SYSTEMS.md.
 - Next: courthouse (Phase 7/10).
+
+## Agenda (step [0], accepted 2026-12-18)
+- Ready tasks: T-025 courthouse v1 (controlled, development, depends T-024).
+- Accepted option: courthouse building (cost 150, key J), court sessions (fine 6, crime -5), curfew law (key U, requires courthouse, extra crime reduction + happiness cost), save/load, smoke.
+- This session will NOT do: council, factions, other laws, inn upgrade, per-resident crime tracking, art pass.
+- Predicted semver bump: MINOR (feat). Branch: feat/courthouse. Hold: none.
+- Review mode: same-context.
+
+## Carry-forward (written at session close)
+- T-025 accepted: courthouse v1. Crime, curfew, court timer saved. Smoke PASS.
+- Next: full tech tree (Phase 9) or art pass (Phase 12).

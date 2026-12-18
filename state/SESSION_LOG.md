@@ -116,3 +116,8 @@
 | 112 | 2026-12-18T20:35:00Z | T-023 | [8] | FINALIZE | Task accepted. Passerbys spawn on the main road; 8-direction capability kept; smoke PASS. Retro: worked - small revert kept visit detection intact; friction - none major; proposal - none. |
 | 113 | 2026-12-18T20:45:00Z | - | [0] | AGENDA_ACCEPTED | Housekeeping: sync ROADMAP.md, TODO.md, and state files with shipped features. T-024. Docs only. Branch docs/sync-shipped-features. |
 | 114 | 2026-12-18T20:50:00Z | T-024 | [8] | FINALIZE | Task accepted. Docs sync: ROADMAP Next Step, TODO agenda/proposals, state PLAN Goal, restored missing T-020 row in TASKS.md, fixed tech panel count (10) in SYSTEMS.md. Retro: worked - stale entries found by cross-checking TASKS.md; friction - T-020 row was lost in an earlier replace; proposal - none. |
+| 115 | 2026-12-18T21:00:00Z | - | [0] | AGENDA_ACCEPTED | Courthouse v1 (court sessions, crime, curfew law). T-025. MINOR. Branch feat/courthouse. |
+| 116 | 2026-12-18T21:00:00Z | T-025 | [2] | CO_SIGN | Director co-signed contract T-025 v1 (direct instruction). Task active. |
+| 117 | 2026-12-18T21:15:00Z | T-025 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without script errors. |
+| 118 | 2026-12-18T21:15:00Z | T-025 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 119 | 2026-12-18T21:15:00Z | T-025 | [8] | FINALIZE | Task accepted. Courthouse v1: court sessions (fine 6, crime -5), curfew law (key U), crime tracking, save/load, UI, smoke PASS. Retro: worked - reusing counting-house timer and build menu patterns kept the diff small; friction - an indentation mistake in a bulk replace caused a parse error, fixed; proposal - none. |

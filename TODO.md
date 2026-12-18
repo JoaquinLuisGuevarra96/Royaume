@@ -16,9 +16,10 @@
 - Phase 8 session: external economy (feat/external-economy). MINOR. Trade routes, import/export at outside prices, caravan visits, market days with surge and stall fees. Smoke checks.
 - Phase 12 session: developer tools (feat/developer-tools). MINOR. Debug mode (F1), dashboard (F2), god mode (F3/F4). Smoke checks.
 - Phase 6 session: omni-directional NPC movement (T-021, T-022, T-023). MINOR/PATCH. 8-direction movement capability; edge spawning added then reverted to main-road spawning; smoke checks.
+- Phase 7/10 session: courthouse (feat/courthouse). MINOR. Court sessions, crime, curfew law, save/load, smoke checks.
 
 ## Next agenda
-- Courthouse: building with disputes, crime, laws. (Roadmap Phase 7/10.)
+- Tech tree expansion: full tech tree (Roadmap Phase 9).
 
 ## Future agenda
 - Inn upgrade: more rooms/appeal for the inn. (Roadmap Phase 7.)
@@ -76,3 +77,4 @@
 - T-022 (8-direction spawning) accepted: spawner picks a random 8 direction and spawns at the matching map edge; default spawn_one() stays East; smoke PASS.
 - T-023 (spawn on main road) accepted: edge spawning reverted; passerbys spawn at the main-road left entry, moving East; 8-direction capability kept; smoke PASS.
 - T-024 (housekeeping docs sync) accepted: ROADMAP Next Step, TODO agenda/proposals, state files updated; T-020 row restored; tech panel count fixed.
+- T-025 (courthouse v1) accepted: building (cost 150, key J), court sessions (fine 6, crime -5), curfew law (key U), crime tracking, save/load, UI label; smoke PASS.
