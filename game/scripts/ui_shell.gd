@@ -153,7 +153,7 @@ func _process(_delta: float) -> void:
 	else:
 		lbl_zone.text = "Zone: none"
 	if _main != null:
-		lbl_stock.text = "Stock: %d/%d (farm %d)" % [_main.inn_ale_stock, _main.inn_food_stock, _main.farm_stock]
+		lbl_stock.text = "Stock: %d/%d (farm %d)" % [_main.inn_ale_stock, _main.inn_food_stock, _main.get_farm_stock_total()]
 		var bm: String = _main.build_mode
 		lbl_build.text = "Build: %s" % (bm if bm != "" else "none")
 	lbl_pop.text = "Population: %d" % _main.population
