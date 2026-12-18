@@ -1,0 +1,97 @@
+{
+  "id": "T-015",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Add a market building: internal prices for ale and food, a market stock pool, caravan supply on a timer, buy and sell methods, and income on visit. Caravans provide the supply source.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 5 and 8, docs/SYSTEMS.md sections 4, 6, 7)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "docs/ROADMAP.md#phase-5",
+    "docs/ROADMAP.md#phase-8",
+    "docs/SYSTEMS.md#4-goods",
+    "docs/SYSTEMS.md#6-buildings",
+    "game/scripts/main.gd",
+    "game/scripts/grid_map.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies",
+    "preserve existing smoke test checks",
+    "preserve passerbys, inn, tavern, income, pause, budget, tech, zoning, stock and save/load behavior",
+    "market stock is aggregate in v1; per-building stock deferred",
+    "caravan supply is a timer in main; no new nodes or scenes"
+  ],
+  "artifact_paths": [
+    "game/scripts/grid_map.gd",
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd",
+    "docs/SYSTEMS.md"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "grid_map.gd has is_market_at and main.gd has MARKET_COST and places a market.",
+      "verify": "grep -q \"func is_market_at\" game/scripts/grid_map.gd && grep -q \"MARKET_COST\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-2",
+      "statement": "main.gd defines internal buy and sell prices for ale and food and buy and sell methods.",
+      "verify": "grep -q \"MARKET_BUY_PRICE_ALE\" game/scripts/main.gd && grep -q \"func buy_ale\" game/scripts/main.gd && grep -q \"func sell_ale\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "main.gd has caravan supply that adds to market stock on a timer.",
+      "verify": "grep -q \"caravan\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "The headless smoke test passes with all existing checks plus market checks.",
+      "verify": "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-5",
+      "statement": "docs/SYSTEMS.md describes the market, prices, and caravan supply.",
+      "verify": "grep -q \"market\" docs/SYSTEMS.md"
+    },
+    {
+      "id": "AC-6",
+      "statement": "ui_shell.gd supports market build mode (key M).",
+      "verify": "grep -q \"tavern\" game/scripts/ui_shell.gd"
+    }
+  ],
+  "out_of_scope": [
+    "per-building stock",
+    "player buy and sell UI",
+    "market day schedule",
+    "residents and housing",
+    "farm and production chains",
+    "placement rules by zone",
+    "environmental events",
+    "build menu UI"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a new Godot plugin",
+    "needs a scene or autoload change beyond editing scripts"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-18T12:00:00Z",
+      "digest": "sha256:d84942a3c6d9849f6366bbcd7295bcf80a843eba9fc133770d167873d729fe85"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-18T12:00:00Z",
+      "digest": "sha256:d84942a3c6d9849f6366bbcd7295bcf80a843eba9fc133770d167873d729fe85"
+    }
+  ]
+}

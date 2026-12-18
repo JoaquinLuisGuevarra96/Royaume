@@ -274,3 +274,12 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Wants: a better drink (ale) or a better meal.
 - Effect on a visit: with both ale and food in stock the inn or tavern grants its full stock bonus and town happiness rises; with one in stock it grants a partial bonus; with none it grants base income only and town happiness falls.
 - Needs and wants are aggregate in v1; per-consumer tracking is deferred.
+
+## Market (v1)
+
+- Market building (cost 150). Grants a small fee per passerby visit.
+- Internal prices: buy ale 4, buy food 3, sell ale 2, sell food 1 (money per unit).
+- Market stock pool (aggregate ale and food) separate from inn stock.
+- Caravans supply the market: every 30 seconds of game time, 5 ale and 5 food are added.
+- Buy and sell methods move stock between market and inn and adjust money.
+- Prices are fixed in v1; supply and demand adjustment is deferred.

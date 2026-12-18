@@ -87,6 +87,9 @@ func is_inn_at(cell: Vector2i) -> bool:
 func is_tavern_at(cell: Vector2i) -> bool:
 	return buildings.has(cell) and str(buildings[cell]) == "tavern"
 
+func is_market_at(cell: Vector2i) -> bool:
+	return buildings.has(cell) and str(buildings[cell]) == "market"
+
 func remove_building(cell: Vector2i) -> void:
 	if buildings.erase(cell):
 		queue_redraw()

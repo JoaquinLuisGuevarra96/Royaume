@@ -42,5 +42,7 @@ func spawn_one() -> Node2D:
 			p.visited_inn.connect(main_node.on_passerby_visited)
 		if main_node.has_method("on_tavern_visited"):
 			p.visited_tavern.connect(main_node.on_tavern_visited)
+		if main_node.has_method("on_market_visited"):
+			p.visited_market.connect(main_node.on_market_visited)
 	add_child(p)
 	return p

@@ -15,12 +15,23 @@ const INN_COST := 50
 const TAVERN_COST := 100
 const TAVERN_INCOME := 20
 const TAVERN_STOCK_BONUS := 10
+const MARKET_COST := 150
+const MARKET_INCOME := 5
+const MARKET_BUY_PRICE_ALE := 4
+const MARKET_BUY_PRICE_FOOD := 3
+const MARKET_SELL_PRICE_ALE := 2
+const MARKET_SELL_PRICE_FOOD := 1
 const RESTOCK_COST := 20
 const RESTOCK_AMOUNT := 5
 const SERVED_BONUS := 5
 
 var inn_ale_stock: int = 0
 var inn_food_stock: int = 0
+var market_ale_stock: int = 0
+var market_food_stock: int = 0
+var caravan_timer: float = 0.0
+const CARAVAN_INTERVAL := 30.0
+const CARAVAN_AMOUNT := 5
 
 # Tech tree v1 (T-008) skeleton plus v2 present-feature techs (T-010). v2 techs have gameplay effects; v1 techs still name later phases only.
 const TECHS := {
@@ -89,6 +100,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					build_mode = "inn"
 				KEY_V:
 					build_mode = "tavern"
+				KEY_M:
+					build_mode = "market"
 				KEY_R:
 					build_mode = "zone_residential"
 				KEY_C:
@@ -106,7 +119,7 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	var g = _get_grid()
 	if g == null or not g.has_method("place_building"):
 		return false
-	var cost := get_inn_cost() if btype == "inn" else (TAVERN_COST if btype == "tavern" else 0)
+	var cost := get_inn_cost() if btype == "inn" else (TAVERN_COST if btype == "tavern" else (MARKET_COST if btype == "market" else 0))
 	if money < cost:
 		return false
 	if not g.place_building(cell, btype):
@@ -135,6 +148,51 @@ func get_tavern_income() -> int:
 	if is_researched("tavern_keeping"):
 		base += 5
 	return base
+
+func get_market_income() -> int:
+	return MARKET_INCOME
+
+func on_market_visited() -> void:
+	money += MARKET_INCOME
+	total_income += MARKET_INCOME
+
+func buy_ale(n: int = 1) -> bool:
+	var cost: int = n * MARKET_BUY_PRICE_ALE
+	if money < cost or market_ale_stock < n:
+		return false
+	money -= cost
+	total_expenses += cost
+	market_ale_stock -= n
+	inn_ale_stock += n
+	return true
+
+func buy_food(n: int = 1) -> bool:
+	var cost: int = n * MARKET_BUY_PRICE_FOOD
+	if money < cost or market_food_stock < n:
+		return false
+	money -= cost
+	total_expenses += cost
+	market_food_stock -= n
+	inn_food_stock += n
+	return true
+
+func sell_ale(n: int = 1) -> bool:
+	if inn_ale_stock < n:
+		return false
+	inn_ale_stock -= n
+	market_ale_stock += n
+	money += n * MARKET_SELL_PRICE_ALE
+	total_income += n * MARKET_SELL_PRICE_ALE
+	return true
+
+func sell_food(n: int = 1) -> bool:
+	if inn_food_stock < n:
+		return false
+	inn_food_stock -= n
+	market_food_stock += n
+	money += n * MARKET_SELL_PRICE_FOOD
+	total_income += n * MARKET_SELL_PRICE_FOOD
+	return true
 
 func on_tavern_visited() -> void:
 	var gain: int = get_tavern_income()
@@ -218,8 +276,15 @@ func start_research(tech_id: String) -> bool:
 	return true
 
 func _process(delta: float) -> void:
-	# Research advances only with running game time; paused or no TimeSystem = no progress.
+	# Caravan supply runs with game time; paused or no TimeSystem = no supply.
 	var ts = _get_time()
+	if ts != null and not ts.paused:
+		caravan_timer += delta * ts.speed
+		if caravan_timer >= CARAVAN_INTERVAL:
+			caravan_timer -= CARAVAN_INTERVAL
+			market_ale_stock += CARAVAN_AMOUNT
+			market_food_stock += CARAVAN_AMOUNT
+	# Research advances only with running game time; paused or no TimeSystem = no progress.
 	if current_research == "" or ts == null or ts.paused:
 		return
 	research_hours_left -= delta * ts.speed / 60.0
@@ -260,6 +325,8 @@ func save_game() -> bool:
 		"zones": zones_arr,
 		"inn_ale_stock": inn_ale_stock,
 		"inn_food_stock": inn_food_stock,
+		"market_ale_stock": market_ale_stock,
+		"market_food_stock": market_food_stock,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -286,6 +353,8 @@ func load_game() -> bool:
 		g.load_zones_from_array(parsed["zones"])
 	inn_ale_stock = int(parsed.get("inn_ale_stock", inn_ale_stock))
 	inn_food_stock = int(parsed.get("inn_food_stock", inn_food_stock))
+	market_ale_stock = int(parsed.get("market_ale_stock", market_ale_stock))
+	market_food_stock = int(parsed.get("market_food_stock", market_food_stock))
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))
