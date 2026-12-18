@@ -16,6 +16,7 @@ var tech_panel: PanelContainer
 var tech_open: bool = false
 var lbl_techs: Dictionary = {}
 var btn_techs: Dictionary = {}
+var lbl_zone: Label
 
 func _ready() -> void:
 	_main = get_parent()
@@ -29,7 +30,8 @@ func _ready() -> void:
 	lbl_happy = _make_label("Happiness: 0")
 	lbl_date = _make_label("Day 1, 08:00")
 	lbl_speed = _make_label("Speed: 1x")
-	for l in [lbl_money, lbl_pop, lbl_happy, lbl_date, lbl_speed]:
+	lbl_zone = _make_label("Zone: none")
+	for l in [lbl_money, lbl_pop, lbl_happy, lbl_date, lbl_speed, lbl_zone]:
 		top_bar.add_child(l)
 
 	# Budget view: toggled with B (D-008).
@@ -125,6 +127,11 @@ func _process(_delta: float) -> void:
 		lbl_date.text = "Day %d, %02d:%02d" % [_ts.day, int(_ts.hour), int((_ts.hour - int(_ts.hour)) * 60)]
 		lbl_speed.text = "Speed: %dx%s" % [int(_ts.speed), " (paused)" if _ts.paused else ""]
 	lbl_money.text = "Money: %d" % _main.money
+	var zm: String = _main.build_mode if _main != null else ""
+	if zm.begins_with("zone_"):
+		lbl_zone.text = "Zone: %s" % zm.substr(5)
+	else:
+		lbl_zone.text = "Zone: none"
 	lbl_pop.text = "Population: %d" % _main.population
 	lbl_happy.text = "Happiness: %d" % int(_main.happiness)
 	var budget: Dictionary = {"income": 0, "expenses": 0, "net": 0}
