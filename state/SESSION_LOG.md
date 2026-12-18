@@ -99,3 +99,8 @@
 | 95 | 2026-12-18T17:30:00Z | - | [0] | AGENDA_ACCEPTED | Developer tools v1 (debug mode, dashboard, god mode). T-020. MINOR. Branch feat/developer-tools. Carry-forward from T-019. |
 | 96 | 2026-12-18T17:35:00Z | T-020 | [2] | CO_SIGN | Director co-signed contract T-020 v1. Task active. |
 | 97 | 2026-12-18T18:00:00Z | T-020 | [8] | FINALIZE | Task accepted. Developer tools v1: debug mode (F1), dashboard (F2), god mode (F3/F4). Smoke PASS. Retro: worked - reusing existing UI panel patterns (budget/tech) kept the diff small; friction - none major; proposal - none. |
+| 98 | 2026-12-18T19:00:00Z | - | [0] | AGENDA_ACCEPTED | Omni-directional NPC movement v1 (8 directions). T-021. MINOR. Branch feat/omni-directional-npc-movement. Carry-forward from T-020. |
+| 99 | 2026-12-18T19:05:00Z | T-021 | [2] | CO_SIGN | Director co-signed contract T-021 v1. Task active. |
+| 100 | 2026-12-18T19:30:00Z | T-021 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without game errors. |
+| 101 | 2026-12-18T19:30:00Z | T-021 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 102 | 2026-12-18T19:30:00Z | T-021 | [8] | FINALIZE | Task accepted. Omni-directional NPC movement v1: 8 directions, bounds despawn, smoke PASS. Retro: worked - reusing existing passerby movement and visit detection kept the change small; friction - none major; proposal - none. |

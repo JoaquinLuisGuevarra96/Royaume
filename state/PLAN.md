@@ -78,3 +78,13 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 - This session will NOT do: full canvas-drawn overlays, per-entity path rendering, performance profiling, packaging, new buildings, art pass.
 - Predicted semver bump: MINOR (feat). Branch: feat/developer-tools. Hold: none.
 - Review mode: same-context.
+
+## Agenda (step [0], accepted 2026-12-18)
+- Ready tasks: T-021 omni-directional NPC movement v1 (controlled, development, depends T-020).
+- Blocked tasks: none.
+- Deferred tasks: politics (Phase 10); art pass and 2.5D (Phase 12); resident entities/per-resident tracking (Phase 6 depth).
+- Open decisions: none blocking.
+- Accepted option: omni-directional NPC movement v1 (8 directions) - Option A.
+- This session will NOT do: resident entities, pathfinding/destination selection, new buildings, art pass, economy effects.
+- Predicted semver bump: MINOR (feat). Branch: feat/omni-directional-npc-movement. Hold: none.
+- Review mode: same-context.

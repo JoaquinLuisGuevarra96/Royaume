@@ -99,6 +99,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 ### Behavior
 - Residents seek work matching skills.
 - Passerbys and residents move in 8 directions (or omni-directional) around the map, not only along the road.
+- Passerbys (v1, T-021): a passerby can move in any of 8 directions (N, NE, E, SE, S, SW, W, NW); default travel is East along the road; despawn occurs when leaving the grid bounds. Residents are aggregate counts in v1, so only passerbys move as entities.
 - Residents consume goods based on needs and wants.
 - Unmet needs lower happiness and may cause leaving.
 - Surplus goods lower prices and raise happiness.

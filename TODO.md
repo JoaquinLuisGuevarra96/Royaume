@@ -21,7 +21,6 @@
 - Developer tools: debug mode, dashboard, god mode. (Roadmap Phase 12; SYSTEMS.md §12.)
 - Housekeeping: sync ROADMAP.md, TODO.md, and state files with shipped features.
 - Courthouse: building with disputes, crime, laws. (Roadmap Phase 7/10.)
-- Omni-directional NPC movement: 8-direction movement for NPCs. (Roadmap Phase 6; SYSTEMS.md §5.)
 
 ## Future agenda
 - Inn upgrade: more rooms/appeal for the inn. (Roadmap Phase 7.)
@@ -39,7 +38,7 @@
 - Post-Black Death and environmental events: planned for a future distant version; trigger TBD (D-009).
 
 ## Proposals
-- 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session) — planned: ROADMAP Phase 6, SYSTEMS.md §5.
+- 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session) — delivered: T-021 (8 directions, v1).
 - Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — planned: ROADMAP Phase 12, SYSTEMS.md §12.
 - Done (PR #15): Cover UI key handlers in the smoke test. The smoke test now sends real key events for B and T and presses a Research button. Closes F-007 and F-010.
 - Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows.
@@ -76,3 +75,4 @@
 - T-018 (playability slice 1) accepted: UI polish, tutorial hints, art placeholders, audio hooks. Smoke PASS.
 - T-019 (external economy v1) accepted: outside prices, import/export, caravan visits, market days, save/load. Smoke PASS.
 - T-020 (developer tools v1) accepted: debug mode (F1), dashboard (F2), god mode (F3/F4). Smoke PASS.
+- T-021 (omni-directional NPC movement v1) accepted: 8-direction movement for passerbys (N, NE, E, SE, S, SW, W, NW), bounds despawn, smoke PASS. Residents remain aggregate counts.
