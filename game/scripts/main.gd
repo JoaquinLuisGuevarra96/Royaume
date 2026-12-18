@@ -13,6 +13,19 @@ var total_expenses: int = 0
 const INCOME_PER_VISIT := 10
 const INN_COST := 50
 
+# Tech tree v1 (T-008): unlock notes name later phases only; no gameplay effect yet.
+const TECHS := {
+	"heavy_plow": {"name": "Heavy Plow", "group": "Agriculture", "cost": 60, "hours": 12.0, "requires": "", "unlocks": "Faster farm work (Phase 5)"},
+	"three_field": {"name": "Three-Field Rotation", "group": "Agriculture", "cost": 100, "hours": 24.0, "requires": "heavy_plow", "unlocks": "Better crop yields (Phase 5)"},
+	"stone_buildings": {"name": "Stone Buildings", "group": "Construction", "cost": 120, "hours": 24.0, "requires": "", "unlocks": "Stone buildings and walls (Phase 11)"},
+	"water_mill": {"name": "Water Mill", "group": "Industry", "cost": 150, "hours": 36.0, "requires": "stone_buildings", "unlocks": "Mill building (Phase 11)"},
+	"scales_ledgers": {"name": "Scales and Ledgers", "group": "Trade", "cost": 100, "hours": 24.0, "requires": "", "unlocks": "Counting house (Phase 7)"},
+}
+
+var researched: Array = []
+var current_research: String = ""
+var research_hours_left: float = 0.0
+
 var grid: Node2D
 var time_sys: Node
 
@@ -77,6 +90,39 @@ func on_passerby_visited() -> void:
 func get_budget() -> Dictionary:
 	return {"income": total_income, "expenses": total_expenses, "net": total_income - total_expenses}
 
+func get_techs() -> Dictionary:
+	return TECHS
+
+func is_researched(tech_id: String) -> bool:
+	return researched.has(tech_id)
+
+func start_research(tech_id: String) -> bool:
+	if not TECHS.has(tech_id) or researched.has(tech_id) or current_research != "":
+		return false
+	var tech: Dictionary = TECHS[tech_id]
+	var req: String = tech.get("requires", "")
+	if req != "" and not researched.has(req):
+		return false
+	var cost: int = int(tech.get("cost", 0))
+	if money < cost:
+		return false
+	money -= cost
+	total_expenses += cost
+	current_research = tech_id
+	research_hours_left = float(tech.get("hours", 0.0))
+	return true
+
+func _process(delta: float) -> void:
+	# Research advances only with running game time; paused or no TimeSystem = no progress.
+	var ts = _get_time()
+	if current_research == "" or ts == null or ts.paused:
+		return
+	research_hours_left -= delta * ts.speed / 60.0
+	if research_hours_left <= 0.0:
+		researched.append(current_research)
+		current_research = ""
+		research_hours_left = 0.0
+
 func save_game() -> bool:
 	var g = _get_grid()
 	if g == null:
@@ -98,6 +144,9 @@ func save_game() -> bool:
 		"happiness": happiness,
 		"total_income": total_income,
 		"total_expenses": total_expenses,
+		"researched": researched,
+		"current_research": current_research,
+		"research_hours_left": research_hours_left,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -131,4 +180,13 @@ func load_game() -> bool:
 	happiness = float(parsed.get("happiness", happiness))
 	total_income = int(parsed.get("total_income", total_income))
 	total_expenses = int(parsed.get("total_expenses", total_expenses))
+	researched = []
+	if parsed.has("researched") and parsed["researched"] is Array:
+		for t in parsed["researched"]:
+			if TECHS.has(str(t)):
+				researched.append(str(t))
+	current_research = str(parsed.get("current_research", ""))
+	if current_research != "" and not TECHS.has(current_research):
+		current_research = ""
+	research_hours_left = float(parsed.get("research_hours_left", 0.0))
 	return true

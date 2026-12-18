@@ -199,6 +199,77 @@ func _init():
 	else:
 		failures.append("get_budget missing")
 
+	# Behavior: tech tree v1 (T-008).
+	if instance.has_method("get_techs") and instance.has_method("start_research") and ts != null:
+		var techs: Dictionary = instance.get_techs()
+		if techs.size() != 5:
+			failures.append("tech table does not have 5 techs")
+		instance.money = 1000
+		ts.set_speed(1.0)
+		ts.set_paused(false)
+		instance.researched = []
+		instance.current_research = ""
+		instance.research_hours_left = 0.0
+		if instance.start_research("no_such_tech"):
+			failures.append("start_research accepted an unknown tech")
+		if instance.start_research("three_field"):
+			failures.append("start_research ignored the prerequisite gate")
+		var exp_pre: int = instance.total_expenses
+		instance.money = 10
+		if instance.start_research("heavy_plow"):
+			failures.append("start_research ignored the money gate")
+		elif instance.current_research != "":
+			failures.append("failed research set current_research")
+		instance.money = 1000
+		if not instance.start_research("heavy_plow"):
+			failures.append("start_research failed for heavy_plow with enough money")
+		else:
+			if instance.money != 940:
+				failures.append("research cost not deducted (60)")
+			if instance.total_expenses != exp_pre + 60:
+				failures.append("research cost not added to expenses")
+			if instance.current_research != "heavy_plow":
+				failures.append("current_research not set")
+			if instance.start_research("stone_buildings"):
+				failures.append("start_research allowed a second research at the same time")
+			ts.set_paused(true)
+			instance._process(60.0)
+			if instance.research_hours_left != 12.0:
+				failures.append("research advanced while paused")
+			ts.set_paused(false)
+			instance._process(60.0)
+			if absf(instance.research_hours_left - 11.0) > 0.001:
+				failures.append("research did not advance 1 hour in 60s at 1x")
+			if instance.save_game():
+				instance.researched = []
+				instance.current_research = ""
+				instance.research_hours_left = 0.0
+				if not instance.load_game():
+					failures.append("load_game failed for tech check")
+				elif instance.current_research != "heavy_plow" or absf(instance.research_hours_left - 11.0) > 0.001:
+					failures.append("current research did not persist across save/load")
+			else:
+				failures.append("save_game failed for tech check")
+			instance._process(11.0 * 60.0)
+			if not instance.researched.has("heavy_plow") or instance.current_research != "":
+				failures.append("research did not complete after its hours")
+			var money_pre2: int = instance.money
+			if not instance.start_research("three_field"):
+				failures.append("prerequisite tech not accepted after heavy_plow completed")
+			elif instance.money != money_pre2 - 100:
+				failures.append("three_field cost not deducted (100)")
+			if instance.save_game():
+				instance.researched = []
+				instance.current_research = ""
+				if not instance.load_game():
+					failures.append("load_game failed for researched check")
+				elif not instance.researched.has("heavy_plow") or instance.current_research != "three_field":
+					failures.append("researched techs did not persist across save/load")
+			else:
+				failures.append("save_game failed for researched check")
+	else:
+		failures.append("tech tree API missing")
+
 	# Behavior: UI reflects state, including budget view (T-007).
 	if ui != null:
 		ui._process(0.0)
@@ -237,6 +308,25 @@ func _init():
 				ui.toggle_budget()
 				if panel.visible:
 					failures.append("budget panel did not close")
+		if not ui.has_method("toggle_tech"):
+			failures.append("toggle_tech missing")
+		else:
+			var tpanel = ui.get("tech_panel")
+			if tpanel == null:
+				failures.append("tech panel missing")
+			else:
+				ui.toggle_tech()
+				ui._process(0.0)
+				if not tpanel.visible:
+					failures.append("tech panel did not open")
+				var lbl_techs = ui.get("lbl_techs")
+				if lbl_techs == null or lbl_techs.size() != 5:
+					failures.append("tech panel does not list 5 techs")
+				elif str(lbl_techs["heavy_plow"].text).find("Heavy Plow") == -1:
+					failures.append("tech label missing Heavy Plow")
+				ui.toggle_tech()
+				if tpanel.visible:
+					failures.append("tech panel did not close")
 
 	if failures.size() > 0:
 		_fail(", ".join(failures))
