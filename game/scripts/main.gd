@@ -129,11 +129,26 @@ func _unhandled_input(event: InputEvent) -> void:
 				KEY_ESCAPE:
 					build_mode = ""
 
+func get_building_cost(btype: String) -> int:
+	match btype:
+		"inn":
+			return get_inn_cost()
+		"tavern":
+			return TAVERN_COST
+		"market":
+			return MARKET_COST
+		"housing":
+			return HOUSING_COST
+		"farm":
+			return FARM_COST
+		_:
+			return 0
+
 func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	var g = _get_grid()
 	if g == null or not g.has_method("place_building"):
 		return false
-	var cost := get_inn_cost() if btype == "inn" else (TAVERN_COST if btype == "tavern" else (MARKET_COST if btype == "market" else (HOUSING_COST if btype == "housing" else (FARM_COST if btype == "farm" else 0))))
+	var cost := get_building_cost(btype)
 	if money < cost:
 		return false
 	if not g.place_building(cell, btype):

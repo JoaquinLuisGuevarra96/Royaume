@@ -496,9 +496,6 @@ func _init():
 			failures.append("employed count wrong (expected all residents)")
 		if instance.get_unemployed_count() != 0:
 			failures.append("unemployed count wrong (expected 0)")
-			failures.append("employed count wrong (expected 4)")
-		if instance.get_unemployed_count() != 0:
-			failures.append("unemployed count wrong (expected 0)")
 		# consumption timer
 		instance.inn_ale_stock = 10
 		instance.inn_food_stock = 10

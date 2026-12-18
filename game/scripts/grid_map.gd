@@ -29,10 +29,17 @@ func _draw() -> void:
 	for cell in buildings:
 		var btype: String = buildings[cell]
 		var bc: Color = Color(0.2, 0.4, 0.7)
-		if btype == "inn":
-			bc = Color(0.2, 0.4, 0.7)
-		elif btype == "farm":
-			bc = Color(0.3, 0.6, 0.2)
+		match btype:
+			"inn":
+				bc = Color(0.2, 0.4, 0.7)
+			"tavern":
+				bc = Color(0.5, 0.2, 0.6)
+			"market":
+				bc = Color(0.8, 0.7, 0.2)
+			"housing":
+				bc = Color(0.7, 0.4, 0.2)
+			"farm":
+				bc = Color(0.3, 0.6, 0.2)
 		draw_rect(Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE), bc)
 
 func place_tile(cell: Vector2i, color: Color = Color(0.6, 0.4, 0.2)) -> bool:
