@@ -65,6 +65,10 @@ var caravan_visit_timer: float = 0.0
 var caravan_arrival_timer: float = 0.0
 var market_day_active: bool = false
 var last_market_day: int = 0
+
+# Developer tools (Phase 12, T-020): runtime-only state, not persisted.
+var debug_mode: bool = false
+var god_mode: bool = false
 var consumption_timer: float = 0.0
 const CARAVAN_INTERVAL := 30.0
 const CARAVAN_AMOUNT := 5
@@ -186,12 +190,13 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	if g == null or not g.has_method("place_building"):
 		return false
 	var cost := get_building_cost(btype)
-	if money < cost:
+	if not god_mode and money < cost:
 		return false
 	if not g.place_building(cell, btype):
 		return false
-	money -= cost
-	total_expenses += cost
+	if not god_mode:
+		money -= cost
+		total_expenses += cost
 	_sync_worker_assignments()
 	play_sfx("build")
 	return true
@@ -300,6 +305,42 @@ func get_market_count() -> int:
 		if str(buildings[cell]) == "market":
 			n += 1
 	return n
+
+# Developer tools (Phase 12, T-020).
+func toggle_debug() -> void:
+	debug_mode = not debug_mode
+
+func is_debug_mode() -> bool:
+	return debug_mode
+
+func toggle_god() -> void:
+	god_mode = not god_mode
+
+func is_god_mode() -> bool:
+	return god_mode
+
+func grant_money(amount: int) -> void:
+	if amount <= 0:
+		return
+	money += amount
+	total_income += amount
+
+func get_passerby_count() -> int:
+	var ps = get_node_or_null("Passerbys")
+	if ps == null:
+		return 0
+	return ps.get_child_count()
+
+func get_debug_overlay_text() -> String:
+	var g = _get_grid()
+	var building_count: int = 0
+	if g != null and g.has_method("get_buildings"):
+		building_count = g.get_buildings().size()
+	var grid_cells: int = 0
+	if g != null and g.has_method("get_placed"):
+		grid_cells = g.get_placed().size()
+	var research: String = current_research if current_research != "" else "none"
+	return "Debug: grid=%d buildings=%d passerbys=%d pop=%d money=%d research=%s caravan=%s" % [grid_cells, building_count, get_passerby_count(), population, money, research, "yes" if caravan_present else "no"]
 
 func import_ale(n: int = 1) -> bool:
 	if n <= 0 or not caravan_present:
