@@ -177,7 +177,7 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Left panel: build menu.
 - Right panel: selected building or person details.
 - Budget view: total income, total expenses and net; toggle with key B.
-- Tech panel: 5 techs with group, cost, time and status; toggle with key T.
+- Tech panel: 10 techs with group, cost, time and status; toggle with key T.
 - Bottom: alerts and messages. Alert bar shows low food, low money, and unhappy residents.
 - Tutorial hint: short hints at the bottom guide the first run.
 - Build menu: left panel lists buildings with keys and costs.
