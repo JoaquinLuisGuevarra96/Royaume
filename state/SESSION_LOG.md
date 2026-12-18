@@ -73,3 +73,8 @@
 | 69 | 2026-12-18T11:40:00Z | T-014 | [8] | FINALIZE | Task accepted. Needs and wants for inn and tavern consumers. Smoke PASS. |
 | 70 | 2026-12-18T11:40:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
 | 71 | 2026-12-18T12:00:00Z | - | [0] | AGENDA_ACCEPTED | Market: building, prices, caravan supply (T-015). Housing/residents and farm follow. |
+| 72 | 2026-12-18T12:15:00Z | T-015 | [2] | CO_SIGNED | Director co-signed T-015 v1 (digest sha256:d84942a3c6d9849f6366bbcd7295bcf80a843eba9fc133770d167873d729fe85). Status set to active. |
+| 73 | 2026-12-18T12:20:00Z | T-015 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0. |
+| 74 | 2026-12-18T12:20:00Z | T-015 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 75 | 2026-12-18T12:20:00Z | T-015 | [8] | FINALIZE | Task accepted. Market: building, prices, caravan supply. Smoke PASS. |
+| 76 | 2026-12-18T12:20:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |

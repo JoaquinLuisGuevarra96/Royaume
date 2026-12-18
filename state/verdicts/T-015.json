@@ -1,0 +1,20 @@
+{
+  "task_id": "T-015",
+  "contract_version": 1,
+  "gate": {
+    "rerun": true,
+    "commands": [
+      "grep -q \"func is_market_at\" game/scripts/grid_map.gd && grep -q \"MARKET_COST\" game/scripts/main.gd",
+      "grep -q \"MARKET_BUY_PRICE_ALE\" game/scripts/main.gd && grep -q \"func buy_ale\" game/scripts/main.gd && grep -q \"func sell_ale\" game/scripts/main.gd",
+      "grep -q \"caravan\" game/scripts/main.gd",
+      "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd",
+      "grep -q \"market\" docs/SYSTEMS.md"
+    ],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "Market delivered: building, prices, caravan supply, buy/sell methods. Smoke PASS. Solo context: review is same-context."
+}

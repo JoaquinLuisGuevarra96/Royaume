@@ -37,4 +37,5 @@ Out: per-building stock; player buy/sell UI; market day schedule; residents; far
 6. docs(state): close T-015 session
 
 ## Carry-forward (written at session close)
-- (to be filled at close)
+- T-015 accepted: market building (cost 150), fee 5 per visit, buy/sell prices, caravan supply 5/30s, key M. Smoke PASS.
+- Next: housing and residents.

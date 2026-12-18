@@ -1,0 +1,37 @@
+{
+  "task_id": "T-015",
+  "contract_digest": "sha256:d84942a3c6d9849f6366bbcd7295bcf80a843eba9fc133770d167873d729fe85",
+  "reviewer": {
+    "agent": "reviewer-session",
+    "fresh_context": false,
+    "authored": []
+  },
+  "attempts": [
+    {
+      "target": "AC-1",
+      "method": "grep for is_market_at and MARKET_COST",
+      "result": "criterion holds: all present"
+    },
+    {
+      "target": "AC-2",
+      "method": "grep for prices and buy/sell methods",
+      "result": "criterion holds: all present"
+    },
+    {
+      "target": "AC-3",
+      "method": "grep for caravan",
+      "result": "criterion holds: present"
+    },
+    {
+      "target": "AC-4",
+      "method": "run the headless smoke test",
+      "result": "SMOKE PASS, exit 0"
+    },
+    {
+      "target": "AC-5",
+      "method": "grep for market in SYSTEMS.md",
+      "result": "criterion holds: present"
+    }
+  ],
+  "findings": []
+}
