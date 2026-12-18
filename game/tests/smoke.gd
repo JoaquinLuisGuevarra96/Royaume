@@ -323,6 +323,72 @@ func _init():
 	else:
 		failures.append("zoning API missing")
 
+	# Behavior: inn goods and stock (T-012).
+	if instance.has_method("restock_inn"):
+		instance.money = 500
+		instance.inn_ale_stock = 0
+		instance.inn_food_stock = 0
+		var stock_pre_money: int = instance.money
+		if not instance.restock_inn():
+			failures.append("restock_inn failed with enough money")
+		elif instance.money != stock_pre_money - 20:
+			failures.append("restock cost not deducted (20)")
+		elif instance.inn_ale_stock != 5 or instance.inn_food_stock != 5:
+			failures.append("restock did not add 5 to each stock")
+		instance.money = 0
+		if instance.restock_inn():
+			failures.append("restock allowed without money")
+		instance.money = 500
+		# visit with stock grants bonus
+		if grid != null and grid.has_method("place_building"):
+			var scell := Vector2i(20, 8)
+			grid.place_building(scell, "inn")
+			instance.inn_ale_stock = 1
+			instance.inn_food_stock = 1
+			var m_before: int = instance.money
+			var pb = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
+			if pb != null:
+				pb.position = Vector2(scell.x * 64 + 32, scell.y * 64 + 32)
+				pb.grid = grid
+				pb._process(0.0)
+				pb._process(0.0)
+				var expected: int = instance.get_income_per_visit() + 5
+				if instance.money != m_before + expected:
+					failures.append("stocked visit did not grant bonus (expected %d)" % expected)
+				if instance.inn_ale_stock != 0 or instance.inn_food_stock != 0:
+					failures.append("stock not consumed on visit")
+		# visit without stock grants base only
+		instance.inn_ale_stock = 0
+		instance.inn_food_stock = 0
+		var m_before2: int = instance.money
+		if grid != null:
+			var scell2 := Vector2i(21, 8)
+			grid.place_building(scell2, "inn")
+			var pb2 = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
+			if pb2 != null:
+				pb2.position = Vector2(scell2.x * 64 + 32, scell2.y * 64 + 32)
+				pb2.grid = grid
+				pb2._process(0.0)
+				pb2._process(0.0)
+				if instance.money != m_before2 + instance.get_income_per_visit():
+					failures.append("unstocked visit did not grant base income only")
+		# save/load stock
+		instance.inn_ale_stock = 3
+		instance.inn_food_stock = 4
+		if instance.save_game():
+			instance.inn_ale_stock = 0
+			instance.inn_food_stock = 0
+			if not instance.load_game():
+				failures.append("load_game failed for stock check")
+			elif instance.inn_ale_stock != 3 or instance.inn_food_stock != 4:
+				failures.append("stock did not persist across save/load")
+		else:
+			failures.append("save_game failed for stock check")
+		instance.inn_ale_stock = 0
+		instance.inn_food_stock = 0
+	else:
+		failures.append("restock_inn missing")
+
 	# Behavior: UI reflects state, including budget view (T-007).
 	if ui != null:
 		ui._process(0.0)
