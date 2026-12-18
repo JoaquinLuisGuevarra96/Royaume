@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: courthouse v1 (T-025). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024). Next: full tech tree (Phase 9). Deferred: art pass and 2.5D (Phase 12).
+Current: tech tree expansion (T-026). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025). Next: art pass and 2.5D (Phase 12) or inn upgrade.
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -124,3 +124,14 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 ## Carry-forward (written at session close)
 - T-025 accepted: courthouse v1. Crime, curfew, court timer saved. Smoke PASS.
 - Next: full tech tree (Phase 9) or art pass (Phase 12).
+
+## Agenda (step [0], accepted 2026-12-18)
+- Ready tasks: T-026 tech tree expansion (controlled, development, depends T-025).
+- Accepted option: full 20-tech tree across 5 groups with real effects on present features and goods.
+- This session will NOT do: new buildings or goods types, production chains, politics, art pass, tech UI redesign beyond the expanded list.
+- Predicted semver bump: MINOR (feat). Branch: feat/tech-tree-expansion. Hold: none.
+- Review mode: same-context.
+
+## Carry-forward (written at session close)
+- T-026 accepted: 20 techs across Agriculture, Construction, Industry, Trade, Social; effect getters wired; smoke PASS.
+- Next: art pass and 2.5D (Phase 12) or inn upgrade (Phase 7).

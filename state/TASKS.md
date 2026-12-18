@@ -25,3 +25,4 @@
 | T-023 | Spawn passerbys on the main road | controlled | accepted | development | T-022 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 6 and docs/SYSTEMS.md section 5) | contracts/T-023.json | - | low | 0 |
 | T-024 | Housekeeping: sync docs and state with shipped features | direct | accepted | requirements | T-023 | none (see docs/ROADMAP.md and TODO.md) | - | - | low | 0 |
 | T-025 | Courthouse v1: court sessions, crime, curfew law | controlled | accepted | development | T-024 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 7/10 and docs/SYSTEMS.md sections 6, 8) | contracts/T-025.json | - | medium | 0 |
+| T-026 | Tech tree expansion: full 20-tech tree | controlled | accepted | development | T-025 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 9 and docs/SYSTEMS.md section 7) | contracts/T-026.json | - | medium | 0 |

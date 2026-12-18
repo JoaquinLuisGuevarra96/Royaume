@@ -84,16 +84,26 @@ const CARAVAN_AMOUNT := 5
 
 # Tech tree v1 (T-008) skeleton plus v2 present-feature techs (T-010) and v1 gameplay effects (tech-effects session).
 const TECHS := {
-	"heavy_plow": {"name": "Heavy Plow", "group": "Agriculture", "cost": 60, "hours": 12.0, "requires": "", "unlocks": "Faster farm work (Phase 5)"},
-	"three_field": {"name": "Three-Field Rotation", "group": "Agriculture", "cost": 100, "hours": 24.0, "requires": "heavy_plow", "unlocks": "Better crop yields (Phase 5)"},
-	"stone_buildings": {"name": "Stone Buildings", "group": "Construction", "cost": 120, "hours": 24.0, "requires": "", "unlocks": "Stone buildings and walls (Phase 11)"},
-	"water_mill": {"name": "Water Mill", "group": "Industry", "cost": 150, "hours": 36.0, "requires": "stone_buildings", "unlocks": "Mill building (Phase 11)"},
-	"scales_ledgers": {"name": "Scales and Ledgers", "group": "Trade", "cost": 100, "hours": 24.0, "requires": "", "unlocks": "Counting house (Phase 7)"},
-	"hospitality": {"name": "Hospitality", "group": "Trade", "cost": 80, "hours": 18.0, "requires": "", "unlocks": "Inn income +5 per visit"},
+	"heavy_plow": {"name": "Heavy Plow", "group": "Agriculture", "cost": 60, "hours": 12.0, "requires": "", "unlocks": "Farm output +2 per farm"},
+	"three_field": {"name": "Three-Field Rotation", "group": "Agriculture", "cost": 100, "hours": 24.0, "requires": "heavy_plow", "unlocks": "Farm output +3 per farm"},
+	"horse_collar": {"name": "Horse Collar", "group": "Agriculture", "cost": 80, "hours": 16.0, "requires": "heavy_plow", "unlocks": "Farm interval 60s to 45s"},
+	"crop_rotation": {"name": "Crop Rotation", "group": "Agriculture", "cost": 120, "hours": 24.0, "requires": "three_field", "unlocks": "Farm output +4 per farm"},
+	"stone_buildings": {"name": "Stone Buildings", "group": "Construction", "cost": 120, "hours": 24.0, "requires": "", "unlocks": "Residents per house 4 to 6"},
 	"road_improvements": {"name": "Road Improvements", "group": "Construction", "cost": 70, "hours": 16.0, "requires": "", "unlocks": "Passerbys spawn every 3s"},
 	"frugal_construction": {"name": "Frugal Construction", "group": "Construction", "cost": 90, "hours": 20.0, "requires": "", "unlocks": "Inn costs 35 money"},
+	"stone_walls": {"name": "Stone Walls", "group": "Construction", "cost": 150, "hours": 30.0, "requires": "stone_buildings", "unlocks": "Housing costs 60 money"},
+	"water_mill": {"name": "Water Mill", "group": "Industry", "cost": 150, "hours": 36.0, "requires": "stone_buildings", "unlocks": "Farm output +2 per farm"},
+	"windmill": {"name": "Windmill", "group": "Industry", "cost": 160, "hours": 32.0, "requires": "water_mill", "unlocks": "Farm output +3 per farm"},
+	"forge_improvements": {"name": "Forge Improvements", "group": "Industry", "cost": 180, "hours": 36.0, "requires": "water_mill", "unlocks": "Farm costs 55 money"},
+	"brewing": {"name": "Brewing", "group": "Industry", "cost": 140, "hours": 28.0, "requires": "water_mill", "unlocks": "Inn restock adds 7 each"},
+	"scales_ledgers": {"name": "Scales and Ledgers", "group": "Trade", "cost": 100, "hours": 24.0, "requires": "", "unlocks": "Market income +2 per visit"},
+	"hospitality": {"name": "Hospitality", "group": "Trade", "cost": 80, "hours": 18.0, "requires": "", "unlocks": "Inn income +5 per visit"},
 	"bookkeeping": {"name": "Bookkeeping", "group": "Trade", "cost": 60, "hours": 12.0, "requires": "", "unlocks": "Research costs 25% less"},
 	"tavern_keeping": {"name": "Tavern Keeping", "group": "Trade", "cost": 100, "hours": 20.0, "requires": "", "unlocks": "Tavern income +5 per visit"},
+	"banking": {"name": "Banking", "group": "Trade", "cost": 140, "hours": 28.0, "requires": "bookkeeping", "unlocks": "Export prices +1 per unit"},
+	"guilds": {"name": "Guilds", "group": "Social", "cost": 90, "hours": 18.0, "requires": "", "unlocks": "Tavern income +3 per visit"},
+	"courts": {"name": "Courts", "group": "Social", "cost": 110, "hours": 22.0, "requires": "", "unlocks": "Court fine +2, crime reduction +2"},
+	"schools": {"name": "Schools", "group": "Social", "cost": 160, "hours": 32.0, "requires": "courts", "unlocks": "Research speed +25%"},
 }
 
 var researched: Array = []
@@ -194,9 +204,9 @@ func get_building_cost(btype: String) -> int:
 		"courthouse":
 			return COURTHOUSE_COST
 		"housing":
-			return HOUSING_COST
+			return get_housing_cost()
 		"farm":
-			return FARM_COST
+			return get_farm_cost()
 		_:
 			return 0
 
@@ -265,6 +275,16 @@ func get_inn_cost() -> int:
 		return 35
 	return 50
 
+func get_housing_cost() -> int:
+	if is_researched("stone_walls"):
+		return 60
+	return HOUSING_COST
+
+func get_farm_cost() -> int:
+	if is_researched("forge_improvements"):
+		return 55
+	return FARM_COST
+
 func get_spawn_interval() -> float:
 	var base: float = 5.0
 	if is_researched("road_improvements"):
@@ -279,6 +299,8 @@ func get_tavern_income() -> int:
 	var base: int = TAVERN_INCOME
 	if is_researched("tavern_keeping"):
 		base += 5
+	if is_researched("guilds"):
+		base += 3
 	return base
 
 func get_market_income() -> int:
@@ -295,10 +317,10 @@ func get_outside_buy_price_food() -> int:
 	return OUTSIDE_BUY_PRICE_FOOD
 
 func get_outside_sell_price_ale() -> int:
-	return OUTSIDE_SELL_PRICE_ALE
+	return OUTSIDE_SELL_PRICE_ALE + (1 if is_researched("banking") else 0)
 
 func get_outside_sell_price_food() -> int:
-	return OUTSIDE_SELL_PRICE_FOOD
+	return OUTSIDE_SELL_PRICE_FOOD + (1 if is_researched("banking") else 0)
 
 func is_caravan_present() -> bool:
 	return caravan_present
@@ -343,6 +365,21 @@ func toggle_curfew() -> bool:
 		return false
 	curfew_active = not curfew_active
 	return true
+
+func get_court_fine() -> int:
+	if is_researched("courts"):
+		return COURT_FINE + 2
+	return COURT_FINE
+
+func get_court_crime_reduction() -> float:
+	if is_researched("courts"):
+		return COURT_CRIME_REDUCTION + 2.0
+	return COURT_CRIME_REDUCTION
+
+func get_research_speed_multiplier() -> float:
+	if is_researched("schools"):
+		return 1.25
+	return 1.0
 
 # Developer tools (Phase 12, T-020).
 func toggle_debug() -> void:
@@ -408,7 +445,7 @@ func export_ale(n: int = 1) -> bool:
 	if market_ale_stock < n:
 		return false
 	market_ale_stock -= n
-	var gain: int = n * OUTSIDE_SELL_PRICE_ALE
+	var gain: int = n * get_outside_sell_price_ale()
 	money += gain
 	total_income += gain
 	return true
@@ -419,7 +456,7 @@ func export_food(n: int = 1) -> bool:
 	if market_food_stock < n:
 		return false
 	market_food_stock -= n
-	var gain: int = n * OUTSIDE_SELL_PRICE_FOOD
+	var gain: int = n * get_outside_sell_price_food()
 	money += gain
 	total_income += gain
 	return true
@@ -455,7 +492,16 @@ func get_farm_amount() -> int:
 		amount += 3
 	if is_researched("water_mill"):
 		amount += 2
+	if is_researched("crop_rotation"):
+		amount += 4
+	if is_researched("windmill"):
+		amount += 3
 	return amount
+
+func get_farm_interval() -> float:
+	if is_researched("horse_collar"):
+		return 45.0
+	return FARM_INTERVAL
 
 func get_residents_per_house() -> int:
 	if is_researched("stone_buildings"):
@@ -692,9 +738,15 @@ func restock_inn() -> bool:
 		return false
 	money -= RESTOCK_COST
 	total_expenses += RESTOCK_COST
-	inn_ale_stock += RESTOCK_AMOUNT
-	inn_food_stock += RESTOCK_AMOUNT
+	var amount: int = get_restock_amount()
+	inn_ale_stock += amount
+	inn_food_stock += amount
 	return true
+
+func get_restock_amount() -> int:
+	if is_researched("brewing"):
+		return 7
+	return RESTOCK_AMOUNT
 
 func get_budget() -> Dictionary:
 	return {"income": total_income, "expenses": total_expenses, "net": total_income - total_expenses}
@@ -756,9 +808,10 @@ func _process(delta: float) -> void:
 		if consumption_timer >= CONSUMPTION_INTERVAL:
 			consumption_timer -= CONSUMPTION_INTERVAL
 			_run_consumption()
+		var _farm_interval: float = get_farm_interval()
 		farm_timer += delta * ts.speed
-		if farm_timer >= FARM_INTERVAL:
-			farm_timer -= FARM_INTERVAL
+		if farm_timer >= _farm_interval:
+			farm_timer -= _farm_interval
 			# Per-farm production.
 			var g = _get_grid()
 			if g != null and g.has_method("get_buildings"):
@@ -800,10 +853,10 @@ func _process(delta: float) -> void:
 			court_timer += delta * ts.speed
 			if court_timer >= COURT_INTERVAL:
 				court_timer -= COURT_INTERVAL
-				var _fine: int = COURT_FINE * _court_count
+				var _fine: int = get_court_fine() * _court_count
 				money += _fine
 				total_income += _fine
-				var _reduction: float = COURT_CRIME_REDUCTION * _court_count
+				var _reduction: float = get_court_crime_reduction() * _court_count
 				if curfew_active:
 					_reduction += COURT_CURFEW_CRIME_REDUCTION * _court_count
 					happiness = max(happiness - CURFEW_HAPPINESS_COST, 0.0)
@@ -817,7 +870,7 @@ func _process(delta: float) -> void:
 	# Research advances only with running game time; paused or no TimeSystem = no progress.
 	if current_research == "" or ts == null or ts.paused:
 		return
-	research_hours_left -= delta * ts.speed / 60.0
+	research_hours_left -= delta * ts.speed * get_research_speed_multiplier() / 60.0
 	if research_hours_left <= 0.0:
 		researched.append(current_research)
 		current_research = ""

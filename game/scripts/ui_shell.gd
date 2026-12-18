@@ -77,7 +77,7 @@ func _ready() -> void:
 	tech_panel.offset_left = 8.0
 	tech_panel.offset_top = 40.0
 	tech_panel.offset_right = 560.0
-	tech_panel.offset_bottom = 360.0
+	tech_panel.offset_bottom = 600.0
 	tech_panel.visible = false
 	add_child(tech_panel)
 	var tech_box := VBoxContainer.new()
