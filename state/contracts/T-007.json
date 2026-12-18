@@ -1,0 +1,76 @@
+{
+  "id": "T-007",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Show money, population and happiness in the top bar and add a toggleable budget view with total income, total expenses and net.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 3 and docs/SYSTEMS.md section 10)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "docs/ROADMAP.md#phase-3",
+    "docs/SYSTEMS.md#10-ui",
+    "docs/REQUIREMENTS.md"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies",
+    "preserve existing smoke test checks",
+    "preserve passerbys, inn, income, pause and save/load behavior"
+  ],
+  "artifact_paths": [
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "main.gd tracks total income and total expenses and defines a get_budget function that returns them with net.",
+      "verify": "grep -qw \"func get_budget\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-2",
+      "statement": "ui_shell.gd defines a toggle_budget function for the budget view.",
+      "verify": "grep -qw \"func toggle_budget\" game/scripts/ui_shell.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "The top bar labels use the full words Population and Happiness.",
+      "verify": "grep -qw \"Population\" game/scripts/ui_shell.gd && grep -qw \"Happiness\" game/scripts/ui_shell.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "Smoke test passes including budget totals, net, toggle and top bar label checks.",
+      "verify": "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    }
+  ],
+  "out_of_scope": [
+    "tech tree",
+    "zoning",
+    "taxes or wages",
+    "per-day ledger",
+    "new buildings",
+    "art"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a Godot plugin",
+    "needs a scene restructure beyond editing scripts"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-18T07:55:48Z",
+      "digest": "sha256:b36557d883789689cdf13c842be64167ae86a2106f45a275280764422e401d08"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-18T08:00:29Z",
+      "digest": "sha256:b36557d883789689cdf13c842be64167ae86a2106f45a275280764422e401d08"
+    }
+  ]
+}

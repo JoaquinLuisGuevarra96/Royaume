@@ -7,6 +7,11 @@ var lbl_pop: Label
 var lbl_happy: Label
 var lbl_date: Label
 var lbl_speed: Label
+var lbl_budget_income: Label
+var lbl_budget_expenses: Label
+var lbl_budget_net: Label
+var budget_panel: PanelContainer
+var budget_open: bool = false
 
 func _ready() -> void:
 	_main = get_parent()
@@ -16,18 +21,46 @@ func _ready() -> void:
 	add_child(top_bar)
 
 	lbl_money = _make_label("Money: 0")
-	lbl_pop = _make_label("Pop: 0")
-	lbl_happy = _make_label("Happy: 0")
+	lbl_pop = _make_label("Population: 0")
+	lbl_happy = _make_label("Happiness: 0")
 	lbl_date = _make_label("Day 1, 08:00")
 	lbl_speed = _make_label("Speed: 1x")
 	for l in [lbl_money, lbl_pop, lbl_happy, lbl_date, lbl_speed]:
 		top_bar.add_child(l)
+
+	# Budget view: toggled with B (D-008).
+	budget_panel = PanelContainer.new()
+	budget_panel.name = "BudgetPanel"
+	budget_panel.anchor_left = 1.0
+	budget_panel.anchor_right = 1.0
+	budget_panel.offset_left = -220.0
+	budget_panel.offset_top = 40.0
+	budget_panel.offset_right = -8.0
+	budget_panel.offset_bottom = 150.0
+	budget_panel.visible = false
+	add_child(budget_panel)
+	var budget_box := VBoxContainer.new()
+	budget_panel.add_child(budget_box)
+	budget_box.add_child(_make_label("Budget (B)"))
+	lbl_budget_income = _make_label("Income: 0")
+	lbl_budget_expenses = _make_label("Expenses: 0")
+	lbl_budget_net = _make_label("Net: 0")
+	for l in [lbl_budget_income, lbl_budget_expenses, lbl_budget_net]:
+		budget_box.add_child(l)
 
 func _make_label(text: String) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.custom_minimum_size = Vector2(120, 0)
 	return l
+
+func toggle_budget() -> void:
+	budget_open = not budget_open
+	budget_panel.visible = budget_open
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_B:
+		toggle_budget()
 
 func _process(_delta: float) -> void:
 	if _main == null:
@@ -40,5 +73,11 @@ func _process(_delta: float) -> void:
 		lbl_date.text = "Day %d, %02d:%02d" % [_ts.day, int(_ts.hour), int((_ts.hour - int(_ts.hour)) * 60)]
 		lbl_speed.text = "Speed: %dx%s" % [int(_ts.speed), " (paused)" if _ts.paused else ""]
 	lbl_money.text = "Money: %d" % _main.money
-	lbl_pop.text = "Pop: %d" % _main.population
-	lbl_happy.text = "Happy: %d" % int(_main.happiness)
+	lbl_pop.text = "Population: %d" % _main.population
+	lbl_happy.text = "Happiness: %d" % int(_main.happiness)
+	var budget: Dictionary = {"income": 0, "expenses": 0, "net": 0}
+	if _main.has_method("get_budget"):
+		budget = _main.get_budget()
+	lbl_budget_income.text = "Income: %d" % int(budget.get("income", 0))
+	lbl_budget_expenses.text = "Expenses: %d" % int(budget.get("expenses", 0))
+	lbl_budget_net.text = "Net: %d" % int(budget.get("net", 0))
