@@ -30,3 +30,4 @@
 | 26 | 2026-12-17T19:08:00Z | T-006 | [8] | FINALIZE | Proposal docs accepted: NPC movement (ROADMAP Phase 6, SYSTEMS §5); developer tools (ROADMAP Phase 12, SYSTEMS §12). |
 | 27 | 2026-12-17T19:09:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. Low findings fixed; proposals planned. |
 | 28 | 2026-12-18T07:54:37Z | - | [0] | AGENDA_ACCEPTED | Option A: Phase 3 town stats HUD only (money, population, happiness, budget view; T-007). Tech tree and zoning deferred to later sessions. Post-Black Death event to be discussed in a future session. |
+| 29 | 2026-12-18T08:00:29Z | T-007 | [2] | CO_SIGNED | Director co-signed T-007 v1 (digest sha256:b36557d883789689cdf13c842be64167ae86a2106f45a275280764422e401d08). Status set to active. |
