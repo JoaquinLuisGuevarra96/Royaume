@@ -1,0 +1,18 @@
+{
+  "task_id": "T-012",
+  "contract_version": 1,
+  "gate": {
+    "rerun": true,
+    "commands": [
+      "grep -qw \"func restock_inn\" game/scripts/main.gd && grep -qw \"inn_ale_stock\" game/scripts/main.gd && grep -qw \"inn_food_stock\" game/scripts/main.gd",
+      "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd",
+      "grep -q \"stock\" game/scripts/ui_shell.gd"
+    ],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "Inn goods delivered: ale and food stock, restocking, bonus on visit, save/load. Smoke PASS. Solo context: review is same-context."
+}

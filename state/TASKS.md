@@ -11,3 +11,4 @@
 | T-009 | Record tech tree v1 as a sketch and plan tech tree v2 | direct | accepted | requirements | T-008 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 9 and docs/SYSTEMS.md section 7) | - | - | low | 0 |
 | T-010 | Tech tree v2: present-feature techs | controlled | accepted | development | T-008, T-009 | none (REQUIREMENTS.md has no FR IDs; see docs/SYSTEMS.md section 7 and state/DECISIONS.md D-012) | contracts/T-010.json | - | medium | 0 |
 | T-011 | Zoning: residential, commercial, farming | controlled | accepted | development | T-010 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 3 and docs/SYSTEMS.md section 6) | contracts/T-011.json | - | medium | 0 |
+| T-012 | Resources in inns: goods and income | controlled | accepted | development | T-011 | none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 4 and docs/SYSTEMS.md sections 3, 4, 6) | contracts/T-012.json | - | medium | 0 |

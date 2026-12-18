@@ -1,0 +1,27 @@
+{
+  "task_id": "T-012",
+  "contract_digest": "sha256:bd7538ff65514c639b09b33bac5b67210d7c312dd118486bbe3f4ee0fe5dacd2",
+  "reviewer": {
+    "agent": "reviewer-session",
+    "fresh_context": false,
+    "authored": []
+  },
+  "attempts": [
+    {
+      "target": "AC-1",
+      "method": "grep for restock_inn, inn_ale_stock, inn_food_stock",
+      "result": "criterion holds: all present"
+    },
+    {
+      "target": "AC-3",
+      "method": "run the headless smoke test",
+      "result": "SMOKE PASS, exit 0"
+    },
+    {
+      "target": "AC-2",
+      "method": "set stock, save, clear, load, read back",
+      "result": "criterion holds: stock persists"
+    }
+  ],
+  "findings": []
+}

@@ -54,3 +54,9 @@
 | 50 | 2026-12-18T10:35:00Z | T-011 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 51 | 2026-12-18T10:35:00Z | T-011 | [8] | FINALIZE | Task accepted. Zoning: residential, commercial, farming. Smoke PASS. |
 | 52 | 2026-12-18T10:35:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
+| 53 | 2026-12-18T10:45:00Z | - | [0] | AGENDA_ACCEPTED | Resources in inns: ale and food goods, stock bonus to income, restocking (T-012). Following: taverns, then needs/wants. |
+| 54 | 2026-12-18T10:50:00Z | T-012 | [2] | CO_SIGNED | Director co-signed T-012 v1 (digest sha256:bd7538ff65514c639b09b33bac5b67210d7c312dd118486bbe3f4ee0fe5dacd2). Status set to active. |
+| 55 | 2026-12-18T10:55:00Z | T-012 | [4] | TEST_PASS | All four ACs pass; smoke SMOKE PASS exit 0. |
+| 56 | 2026-12-18T10:55:00Z | T-012 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 57 | 2026-12-18T10:55:00Z | T-012 | [8] | FINALIZE | Task accepted. Inn goods: ale and food stock, restocking, bonus. Smoke PASS. |
+| 58 | 2026-12-18T10:55:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |

@@ -1,0 +1,57 @@
+{
+  "task_id": "T-012",
+  "contract_version": 1,
+  "contract_digest": "sha256:bd7538ff65514c639b09b33bac5b67210d7c312dd118486bbe3f4ee0fe5dacd2",
+  "builder": {
+    "agent": "builder-session",
+    "fresh_context": false
+  },
+  "artifacts_changed": [
+    {
+      "path": "game/scripts/main.gd",
+      "digest": "sha256:87cf20eb3c176b7bba6faa880591f620e3bdcb179bcd5cc3ae7a5f1f32030018",
+      "lines": "+24/-1"
+    },
+    {
+      "path": "game/scripts/ui_shell.gd",
+      "digest": "sha256:cb1462bb126b575638b99c19d7f466f721808901336ca291a5ac6b9d4521a54a",
+      "lines": "+6/-1"
+    },
+    {
+      "path": "game/tests/smoke.gd",
+      "digest": "sha256:6052e21f5a36933321dfd85ed43d69f1b6e025063d31417c3e851dc0407971c7",
+      "lines": "+62/-0"
+    }
+  ],
+  "criteria_results": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "grep -qw \"func restock_inn\" game/scripts/main.gd && grep -qw \"inn_ale_stock\" game/scripts/main.gd && grep -qw \"inn_food_stock\" game/scripts/main.gd: exit 0"
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "godot --headless --path game --script res://tests/smoke.gd: SMOKE PASS, exit 0 (stock save/load)"
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "godot --headless --path game --script res://tests/smoke.gd: SMOKE PASS, exit 0"
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "grep -q \"stock\" game/scripts/ui_shell.gd: exit 0"
+    }
+  ],
+  "deviations": [
+    "Goods are aggregate stock for all inns; per-inn stock deferred"
+  ],
+  "gaps": [],
+  "risks": [
+    "Restock key O and stock display are minimal; final UI may change"
+  ],
+  "stop_condition_hit": null,
+  "confidence": "high"
+}
