@@ -13,13 +13,17 @@ var total_expenses: int = 0
 const INCOME_PER_VISIT := 10
 const INN_COST := 50
 
-# Tech tree v1 (T-008): unlock notes name later phases only; no gameplay effect yet.
+# Tech tree v1 (T-008) skeleton plus v2 present-feature techs (T-010). v2 techs have gameplay effects; v1 techs still name later phases only.
 const TECHS := {
 	"heavy_plow": {"name": "Heavy Plow", "group": "Agriculture", "cost": 60, "hours": 12.0, "requires": "", "unlocks": "Faster farm work (Phase 5)"},
 	"three_field": {"name": "Three-Field Rotation", "group": "Agriculture", "cost": 100, "hours": 24.0, "requires": "heavy_plow", "unlocks": "Better crop yields (Phase 5)"},
 	"stone_buildings": {"name": "Stone Buildings", "group": "Construction", "cost": 120, "hours": 24.0, "requires": "", "unlocks": "Stone buildings and walls (Phase 11)"},
 	"water_mill": {"name": "Water Mill", "group": "Industry", "cost": 150, "hours": 36.0, "requires": "stone_buildings", "unlocks": "Mill building (Phase 11)"},
 	"scales_ledgers": {"name": "Scales and Ledgers", "group": "Trade", "cost": 100, "hours": 24.0, "requires": "", "unlocks": "Counting house (Phase 7)"},
+	"hospitality": {"name": "Hospitality", "group": "Trade", "cost": 80, "hours": 18.0, "requires": "", "unlocks": "Inn income +5 per visit"},
+	"road_improvements": {"name": "Road Improvements", "group": "Construction", "cost": 70, "hours": 16.0, "requires": "", "unlocks": "Passerbys spawn every 3s"},
+	"frugal_construction": {"name": "Frugal Construction", "group": "Construction", "cost": 90, "hours": 20.0, "requires": "", "unlocks": "Inn costs 35 money"},
+	"bookkeeping": {"name": "Bookkeeping", "group": "Trade", "cost": 60, "hours": 12.0, "requires": "", "unlocks": "Research costs 25% less"},
 }
 
 var researched: Array = []
@@ -74,7 +78,7 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	var g = _get_grid()
 	if g == null or not g.has_method("place_building"):
 		return false
-	var cost := INN_COST if btype == "inn" else 0
+	var cost := get_inn_cost() if btype == "inn" else 0
 	if money < cost:
 		return false
 	if not g.place_building(cell, btype):
@@ -83,9 +87,25 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	total_expenses += cost
 	return true
 
+func get_income_per_visit() -> int:
+	if is_researched("hospitality"):
+		return 15
+	return 10
+
+func get_inn_cost() -> int:
+	if is_researched("frugal_construction"):
+		return 35
+	return 50
+
+func get_spawn_interval() -> float:
+	if is_researched("road_improvements"):
+		return 3.0
+	return 5.0
+
 func on_passerby_visited() -> void:
-	money += INCOME_PER_VISIT
-	total_income += INCOME_PER_VISIT
+	var gain: int = get_income_per_visit()
+	money += gain
+	total_income += gain
 
 func get_budget() -> Dictionary:
 	return {"income": total_income, "expenses": total_expenses, "net": total_income - total_expenses}
@@ -103,7 +123,10 @@ func start_research(tech_id: String) -> bool:
 	var req: String = tech.get("requires", "")
 	if req != "" and not researched.has(req):
 		return false
-	var cost: int = int(tech.get("cost", 0))
+	var base_cost: int = int(tech.get("cost", 0))
+	var cost: int = base_cost
+	if is_researched("bookkeeping"):
+		cost = int(round(base_cost * 0.75))
 	if money < cost:
 		return false
 	money -= cost

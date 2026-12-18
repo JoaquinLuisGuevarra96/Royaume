@@ -44,3 +44,7 @@
 | 40 | 2026-12-18T09:43:13Z | - | [0] | AGENDA_ACCEPTED | Director feedback: tech tree v1 is a rough sketch; it must connect to present features (inn). Docs note and plan for tech tree v2 (T-009, T-010; D-012). |
 | 41 | 2026-12-18T09:45:00Z | T-009 | [8] | FINALIZE | Task accepted. D-012; docs mark tech tree v1 as a sketch; T-010 tech tree v2 ready. |
 | 42 | 2026-12-18T09:45:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). |
+| 43 | 2026-12-18T10:01:01Z | - | [0] | AGENDA_ACCEPTED | Tech tree v2: present-feature techs (inn, passerbys, income, budget). T-010 controlled development, MINOR bump. Contract T-010 v1 co-signed (digest sha256:318c21ab4412869156deee7f90501d07a26f3b81583866d30dc052f486e32421). Branch feat/tech-tree-v2-present-features. |
+| 44 | 2026-12-18T10:04:50Z | T-010 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. Low finding F-010 noted. |
+| 45 | 2026-12-18T10:04:50Z | T-010 | [8] | FINALIZE | Task accepted. Tech tree v2: 4 present-feature techs with effects; smoke PASS. |
+| 46 | 2026-12-18T10:04:50Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |

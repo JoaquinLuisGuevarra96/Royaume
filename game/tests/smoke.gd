@@ -202,7 +202,7 @@ func _init():
 	# Behavior: tech tree v1 (T-008).
 	if instance.has_method("get_techs") and instance.has_method("start_research") and ts != null:
 		var techs: Dictionary = instance.get_techs()
-		if techs.size() != 5:
+		if techs.size() != 9:
 			failures.append("tech table does not have 5 techs")
 		instance.money = 1000
 		ts.set_speed(1.0)
@@ -267,6 +267,29 @@ func _init():
 					failures.append("researched techs did not persist across save/load")
 			else:
 				failures.append("save_game failed for researched check")
+
+		# Behavior: tech tree v2 present-feature effects (T-010).
+		instance.researched = ["hospitality"]
+		if instance.get_income_per_visit() != 15:
+			failures.append("hospitality effect not applied (expected 15)")
+		instance.researched = ["frugal_construction"]
+		if instance.get_inn_cost() != 35:
+			failures.append("frugal_construction effect not applied (expected 35)")
+		instance.researched = ["road_improvements"]
+		if absf(instance.get_spawn_interval() - 3.0) > 0.001:
+			failures.append("road_improvements effect not applied (expected 3.0)")
+		instance.researched = []
+		if instance.get_income_per_visit() != 10 or instance.get_inn_cost() != 50 or absf(instance.get_spawn_interval() - 5.0) > 0.001:
+			failures.append("base values changed when no tech researched")
+		instance.researched = ["bookkeeping"]
+		instance.money = 1000
+		instance.current_research = ""
+		if not instance.start_research("hospitality"):
+			failures.append("discounted research did not start")
+		elif instance.money != 1000 - 60:
+			failures.append("bookkeeping did not discount research cost (expected 60)")
+		instance.current_research = ""
+		instance.researched = []
 	else:
 		failures.append("tech tree API missing")
 
@@ -320,7 +343,7 @@ func _init():
 				if not tpanel.visible:
 					failures.append("tech panel did not open")
 				var lbl_techs = ui.get("lbl_techs")
-				if lbl_techs == null or lbl_techs.size() != 5:
+				if lbl_techs == null or lbl_techs.size() != 9:
 					failures.append("tech panel does not list 5 techs")
 				elif str(lbl_techs["heavy_plow"].text).find("Heavy Plow") == -1:
 					failures.append("tech label missing Heavy Plow")

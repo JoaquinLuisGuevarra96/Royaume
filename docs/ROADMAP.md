@@ -29,7 +29,7 @@
 ## Phase 3: Macro Management v1
 
 - Goal: Manage the town as a whole.
-- Deliverables: Budget view, population counter, happiness, tech tree v1 (5 techs; rough sketch only, D-012), zoning (residential, commercial, farming).
+- Deliverables: Budget view, population counter, happiness, tech tree v1 (5 techs; rough sketch only, D-012), tech tree v2 present-feature techs (inn, passerbys, income, budget; T-010), zoning (residential, commercial, farming).
 - Exit check: Player can see town stats and research one tech.
 
 ## Phase 4: Resources and Internal Economy
@@ -118,4 +118,4 @@
 
 ## Next Step
 
-Phase 2 (Core Loop) is complete. Phase 3 (Macro Management v1) is in progress: town stats and budget view are done; tech tree v1 is a rough sketch (D-012) and tech tree v2 is planned (T-010); zoning remains. Environmental events are planned for a future distant version (Phase 14).
+Phase 2 (Core Loop) is complete. Phase 3 (Macro Management v1) is in progress: town stats and budget view are done; tech tree v1 is a rough sketch (D-012); tech tree v2 present-feature techs are done (T-010); zoning remains. Environmental events are planned for a future distant version (Phase 14).

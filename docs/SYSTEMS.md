@@ -147,11 +147,11 @@ Medieval advances, grouped:
 
 Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 
-### Current status (v1 sketch)
+### Current status (v1 sketch + v2 present-feature techs)
 - The tech table added in T-008 is a rough sketch only. It is not the final design (D-012).
-- The sketch has 5 techs with unlock notes for later phases. It has no gameplay effects yet.
-- The final tech tree will be fuller and more comprehensive.
-- Its techs will connect to features that exist in the game now, such as the inn, passerbys, income and the budget. Examples: inn upgrades, better service for passerbys, and bookkeeping for the budget. Techs for later phases come on top of that.
+- The v1 sketch has 5 techs with unlock notes for later phases and no gameplay effects.
+- tech tree v2 (T-010) adds 4 present-feature techs with real gameplay effects: Hospitality (inn income +5 per visit), Road Improvements (passerbys spawn every 3s), Frugal Construction (inn costs 35 money), Bookkeeping (research costs 25% less). Base values stay the same when no tech is researched.
+- The final tech tree (Phase 9) will be fuller and more comprehensive, and will add techs for later phases on top of these.
 
 ## 8. Politics (Optional, Later Phase)
 

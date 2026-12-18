@@ -1,0 +1,91 @@
+{
+  "id": "T-010",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Add tech tree v2: techs that affect features that exist now (inn, passerbys, income, budget), with real gameplay effects, on top of the v1 skeleton.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 3 and Phase 9, docs/SYSTEMS.md section 7, state/DECISIONS.md D-012)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "state/DECISIONS.md#D-012",
+    "docs/ROADMAP.md#phase-3",
+    "docs/ROADMAP.md#phase-9",
+    "docs/SYSTEMS.md#7-technology-tree",
+    "docs/SYSTEMS.md#10-ui",
+    "game/scripts/main.gd",
+    "game/scripts/passerby_spawner.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies",
+    "preserve existing smoke test checks (update counts from 5 to 9 techs)",
+    "preserve passerbys, inn, income, pause, budget and save/load behavior",
+    "one research at a time",
+    "research advances only when game time runs (not paused)",
+    "base values stay the same when no tech is researched (income 10, inn cost 50, spawn interval 5s)",
+    "effects are keyed to tech ids; no new abstraction or effect system"
+  ],
+  "artifact_paths": [
+    "game/scripts/main.gd",
+    "game/scripts/passerby_spawner.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd",
+    "docs/SYSTEMS.md",
+    "docs/ROADMAP.md"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "main.gd keeps the 5 v1 techs and adds 4 present-feature techs (hospitality, road_improvements, frugal_construction, bookkeeping) with group, cost, hours, unlock note and prerequisite, for 9 techs total. Helper methods get_income_per_visit(), get_inn_cost(), get_spawn_interval() and a research-cost discount when bookkeeping is researched are defined.",
+      "verify": "grep -qw \"func get_income_per_visit\" game/scripts/main.gd && grep -qw \"func get_inn_cost\" game/scripts/main.gd && grep -qw \"func get_spawn_interval\" game/scripts/main.gd && [ \"$(grep -c '\\\"group\\\":' game/scripts/main.gd)\" -eq 9 ]"
+    },
+    {
+      "id": "AC-2",
+      "statement": "ui_shell.gd lists all 9 techs with status and Research buttons; key T toggles the tech panel.",
+      "verify": "grep -qw \"func toggle_tech\" game/scripts/ui_shell.gd && grep -qw \"KEY_T\" game/scripts/ui_shell.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "The headless smoke test passes with all existing checks (counts updated to 9 techs) plus effect checks: income per visit is 10 without hospitality and 15 with it; inn cost is 50 without frugal_construction and 35 with it; spawn interval is 5.0 without road_improvements and 3.0 with it; research costs are 25% lower when bookkeeping is researched.",
+      "verify": "\"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "docs/SYSTEMS.md section 7 and docs/ROADMAP.md are updated to note that tech tree v2 adds present-feature techs with gameplay effects (D-012), while the final fuller tree remains Phase 9.",
+      "verify": "grep -q \"tech tree v2\" docs/SYSTEMS.md && grep -q \"tech tree v2\" docs/ROADMAP.md"
+    }
+  ],
+  "out_of_scope": [
+    "zoning (residential, commercial, farming)",
+    "tech effects on later-phase features (farms, stone buildings, mill, counting house)",
+    "unlocking new buildings",
+    "taxes or wages",
+    "environmental events and The Great Sickness",
+    "art",
+    "replacing the v1 5-tech skeleton"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a new Godot plugin",
+    "needs a scene or autoload change beyond editing scripts",
+    "needs a change to the save file format beyond the existing fields"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-18T10:01:01Z",
+      "digest": "sha256:318c21ab4412869156deee7f90501d07a26f3b81583866d30dc052f486e32421"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-18T10:01:01Z",
+      "digest": "sha256:318c21ab4412869156deee7f90501d07a26f3b81583866d30dc052f486e32421"
+    }
+  ]
+}
