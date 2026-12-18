@@ -202,7 +202,7 @@ func _init():
 	# Behavior: tech tree v1 (T-008).
 	if instance.has_method("get_techs") and instance.has_method("start_research") and ts != null:
 		var techs: Dictionary = instance.get_techs()
-		if techs.size() != 9:
+		if techs.size() != 10:
 			failures.append("tech table does not have 5 techs")
 		instance.money = 1000
 		ts.set_speed(1.0)
@@ -389,6 +389,48 @@ func _init():
 	else:
 		failures.append("restock_inn missing")
 
+	# Behavior: taverns (T-013).
+	if instance.has_method("on_tavern_visited") and grid != null and grid.has_method("place_building"):
+		var tcell := Vector2i(22, 8)
+		if not grid.place_building(tcell, "tavern"):
+			failures.append("tavern placement failed")
+		else:
+			if not grid.is_tavern_at(tcell):
+				failures.append("tavern not tracked")
+			instance.money = 500
+			instance.inn_ale_stock = 0
+			instance.inn_food_stock = 0
+			var tm_before: int = instance.money
+			var tp = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
+			if tp != null:
+				tp.position = Vector2(tcell.x * 64 + 32, tcell.y * 64 + 32)
+				tp.grid = grid
+				tp._process(0.0)
+				tp._process(0.0)
+				var expected_t: int = instance.get_tavern_income()
+				if instance.money != tm_before + expected_t:
+					failures.append("tavern visit did not grant income (expected %d)" % expected_t)
+			# stocked tavern visit grants bonus
+			instance.inn_ale_stock = 1
+			instance.inn_food_stock = 1
+			var tm_before2: int = instance.money
+			var tp2 = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
+			if tp2 != null:
+				var tcell2 := Vector2i(23, 8)
+				grid.place_building(tcell2, "tavern")
+				tp2.position = Vector2(tcell2.x * 64 + 32, tcell2.y * 64 + 32)
+				tp2.grid = grid
+				tp2._process(0.0)
+				tp2._process(0.0)
+				var expected_t2: int = instance.get_tavern_income() + 10
+				if instance.money != tm_before2 + expected_t2:
+					failures.append("stocked tavern visit did not grant bonus (expected %d)" % expected_t2)
+		# tech boost
+		instance.researched = ["tavern_keeping"]
+		if instance.get_tavern_income() != 25:
+			failures.append("tavern_keeping tech did not boost income (expected 25)")
+		instance.researched = []
+
 	# Behavior: UI reflects state, including budget view (T-007).
 	if ui != null:
 		ui._process(0.0)
@@ -439,7 +481,7 @@ func _init():
 				if not tpanel.visible:
 					failures.append("tech panel did not open")
 				var lbl_techs = ui.get("lbl_techs")
-				if lbl_techs == null or lbl_techs.size() != 9:
+				if lbl_techs == null or lbl_techs.size() != 10:
 					failures.append("tech panel does not list 5 techs")
 				elif str(lbl_techs["heavy_plow"].text).find("Heavy Plow") == -1:
 					failures.append("tech label missing Heavy Plow")

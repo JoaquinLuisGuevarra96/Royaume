@@ -1,0 +1,32 @@
+{
+  "task_id": "T-013",
+  "contract_digest": "sha256:20584c8fd0994044b512fd114a47bc28fe8ab50d9414e9bab8cd46131c040e6b",
+  "reviewer": {
+    "agent": "reviewer-session",
+    "fresh_context": false,
+    "authored": []
+  },
+  "attempts": [
+    {
+      "target": "AC-1",
+      "method": "grep for is_tavern_at, TAVERN_COST, on_tavern_visited",
+      "result": "criterion holds: all present"
+    },
+    {
+      "target": "AC-2",
+      "method": "grep for is_tavern_at and visited_tavern in passerby and spawner",
+      "result": "criterion holds: all present"
+    },
+    {
+      "target": "AC-3",
+      "method": "grep for tavern_keeping and count techs",
+      "result": "criterion holds: 10 techs"
+    },
+    {
+      "target": "AC-4",
+      "method": "run the headless smoke test",
+      "result": "SMOKE PASS, exit 0"
+    }
+  ],
+  "findings": []
+}

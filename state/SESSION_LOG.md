@@ -60,3 +60,9 @@
 | 56 | 2026-12-18T10:55:00Z | T-012 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 57 | 2026-12-18T10:55:00Z | T-012 | [8] | FINALIZE | Task accepted. Inn goods: ale and food stock, restocking, bonus. Smoke PASS. |
 | 58 | 2026-12-18T10:55:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
+| 59 | 2026-12-18T11:00:00Z | - | [0] | AGENDA_ACCEPTED | Taverns: building, resources, tech tree (T-013). Following: needs/wants. |
+| 60 | 2026-12-18T11:10:00Z | T-013 | [2] | CO_SIGNED | Director co-signed T-013 v1 (digest sha256:20584c8fd0994044b512fd114a47bc28fe8ab50d9414e9bab8cd46131c040e6b). Status set to active. |
+| 61 | 2026-12-18T11:15:00Z | T-013 | [4] | TEST_PASS | All five ACs pass; smoke SMOKE PASS exit 0. |
+| 62 | 2026-12-18T11:15:00Z | T-013 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 63 | 2026-12-18T11:15:00Z | T-013 | [8] | FINALIZE | Task accepted. Taverns: building, resources, tech. Smoke PASS. |
+| 64 | 2026-12-18T11:15:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
