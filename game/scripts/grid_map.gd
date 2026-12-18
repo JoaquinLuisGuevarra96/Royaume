@@ -31,6 +31,8 @@ func _draw() -> void:
 		var bc: Color = Color(0.2, 0.4, 0.7)
 		if btype == "inn":
 			bc = Color(0.2, 0.4, 0.7)
+		elif btype == "farm":
+			bc = Color(0.3, 0.6, 0.2)
 		draw_rect(Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE), bc)
 
 func place_tile(cell: Vector2i, color: Color = Color(0.6, 0.4, 0.2)) -> bool:
@@ -92,6 +94,9 @@ func is_market_at(cell: Vector2i) -> bool:
 
 func is_housing_at(cell: Vector2i) -> bool:
 	return buildings.has(cell) and str(buildings[cell]) == "housing"
+
+func is_farm_at(cell: Vector2i) -> bool:
+	return buildings.has(cell) and str(buildings[cell]) == "farm"
 
 func remove_building(cell: Vector2i) -> void:
 	if buildings.erase(cell):

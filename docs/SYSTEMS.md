@@ -284,6 +284,14 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Buy and sell methods move stock between market and inn and adjust money.
 - Prices are fixed in v1; supply and demand adjustment is deferred.
 
+## Farm (v1)
+
+- Farm building (cost 70). Key G places a farm.
+- Farm stock is an aggregate counter (`farm_stock`) of grain/food produced by all farms.
+- Production: every 60 seconds of game time, each farm adds 5 to farm_stock.
+- Farm stock is aggregate in v1; per-building stock is deferred.
+- Farms count as businesses for employment (4 residents per farm).
+
 ## Housing and residents (v1)
 
 - Housing building (cost 80). Each house holds 4 residents.

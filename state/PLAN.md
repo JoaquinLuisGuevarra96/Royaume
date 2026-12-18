@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Housing and residents: housing buildings, resident population derived from housing, employment at existing businesses or unemployment, and consumption pressure on goods stock (T-016).
+Farm building (supply): farm placement, cost, aggregate farm stock produced on a timer, key G build mode, save/load, UI label and docs (T-017).
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
