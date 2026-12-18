@@ -20,6 +20,9 @@ var lbl_zone: Label
 var lbl_stock: Label
 var lbl_build: Label
 var lbl_alerts: Label
+var build_menu: PanelContainer
+var lbl_hint: Label
+var lbl_sound: Label
 
 func _ready() -> void:
 	_main = get_parent()
@@ -84,6 +87,49 @@ func _ready() -> void:
 		lbl_techs[tech_id] = lbl
 		btn_techs[tech_id] = btn
 
+	# Build menu: left panel listing buildings (playability slice 1).
+	build_menu = PanelContainer.new()
+	build_menu.name = "BuildMenu"
+	build_menu.offset_left = 8.0
+	build_menu.offset_top = 40.0
+	build_menu.offset_right = 170.0
+	build_menu.offset_bottom = 230.0
+	add_child(build_menu)
+	var build_box := VBoxContainer.new()
+	build_menu.add_child(build_box)
+	build_box.add_child(_make_label("Build"))
+	var build_items := [
+		["Inn (I)", "inn", _main.INN_COST],
+		["Tavern (V)", "tavern", _main.TAVERN_COST],
+		["Market (M)", "market", _main.MARKET_COST],
+		["Housing (H)", "housing", _main.HOUSING_COST],
+		["Farm (G)", "farm", _main.FARM_COST],
+	]
+	for item in build_items:
+		var btn := Button.new()
+		btn.text = "%s - %d" % [item[0], item[2]]
+		var btype: String = item[1]
+		btn.pressed.connect(func():
+			if _main != null:
+				_main.build_mode = btype
+		)
+		build_box.add_child(btn)
+
+	# Tutorial hint above alerts.
+	lbl_hint = _make_label("Tutorial: place an inn (I) to attract passerbys.")
+	lbl_hint.name = "TutorialHint"
+	lbl_hint.anchor_top = 1.0
+	lbl_hint.anchor_bottom = 1.0
+	lbl_hint.offset_top = -64.0
+	lbl_hint.offset_bottom = -32.0
+	lbl_hint.offset_left = 8.0
+	lbl_hint.custom_minimum_size = Vector2(700, 0)
+	add_child(lbl_hint)
+
+	# Sound status label in top bar.
+	lbl_sound = _make_label("Sound: on (K)")
+	top_bar.add_child(lbl_sound)
+
 	# Alert bar at the bottom.
 	lbl_alerts = _make_label("Alerts: none")
 	lbl_alerts.anchor_top = 1.0
@@ -135,6 +181,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			toggle_budget()
 		elif event.keycode == KEY_T:
 			toggle_tech()
+		elif event.keycode == KEY_K:
+			if _main != null and _main.has_method("toggle_audio"):
+				_main.toggle_audio()
+				if lbl_sound != null:
+					lbl_sound.text = "Sound: %s (K)" % ("on" if _main.audio_enabled else "off")
 
 func _process(_delta: float) -> void:
 	if _main == null:
@@ -158,6 +209,25 @@ func _process(_delta: float) -> void:
 		lbl_build.text = "Build: %s" % (bm if bm != "" else "none")
 	lbl_pop.text = "Population: %d" % _main.population
 	lbl_happy.text = "Happiness: %d" % int(_main.happiness)
+	# Tutorial hint (playability slice 1).
+	if lbl_hint != null and _main != null:
+		var g = _main._get_grid()
+		var buildings: Dictionary = {}
+		if g != null and g.has_method("get_buildings"):
+			buildings = g.get_buildings()
+		var has_inn: bool = buildings.values().has("inn")
+		var hint := ""
+		if not has_inn:
+			hint = "Tutorial: place an inn (I) to attract passerbys."
+		elif _main.population <= 0:
+			hint = "Tutorial: wait for passerbys to visit and earn money."
+		elif _main.get_unemployed_count() > 0:
+			hint = "Tutorial: build housing (H) and businesses to employ residents."
+		else:
+			hint = "Tutorial: research techs (T), build farms (G) and markets (M)."
+		lbl_hint.text = hint
+	if lbl_sound != null and _main != null:
+		lbl_sound.text = "Sound: %s (K)" % ("on" if _main.audio_enabled else "off")
 	if lbl_alerts != null and _main != null:
 		var alerts: Array = []
 		if _main.inn_food_stock <= 0:
