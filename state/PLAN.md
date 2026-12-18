@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: tech tree expansion (T-026). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025). Next: art pass and 2.5D (Phase 12) or inn upgrade.
+Current: art pass and 2.5D presentation (T-027). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025), full tech tree (T-026). Next: inn upgrade or remaining Phase 12 items (tutorial, audio, performance, packaging).
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -135,3 +135,10 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 ## Carry-forward (written at session close)
 - T-026 accepted: 20 techs across Agriculture, Construction, Industry, Trade, Social; effect getters wired; smoke PASS.
 - Next: art pass and 2.5D (Phase 12) or inn upgrade (Phase 7).
+
+## Agenda (step [0], accepted 2026-12-18)
+- Ready tasks: T-027 art pass and 2.5D presentation (controlled, development, depends T-026).
+- Accepted option: pixel-art sprites for 7 buildings + road + grass + passerby; 2.5D lift/shadow; camera 45-degree rotation Q/E; fallback rectangles kept.
+- This session will NOT do: true isometric projection, sprite animation, music, tutorial, performance pass, Windows packaging.
+- Predicted semver bump: MINOR (feat). Branch: feat/art-pass-2-5d. Hold: artwork review by Director before push.
+- Review mode: same-context.
