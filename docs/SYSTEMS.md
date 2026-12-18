@@ -267,3 +267,10 @@ Our version of the Black Death. It is a mid/late-game event.
 ### Other events
 
 Famine, fire, or a hard winter can use the same event system later: TBD.
+
+## Needs and wants (inn and tavern consumers, v1)
+
+- Needs: food (bread) and drink (ale). A consumer is fully served only when both are in stock.
+- Wants: a better drink (ale) or a better meal.
+- Effect on a visit: with both ale and food in stock the inn or tavern grants its full stock bonus and town happiness rises; with one in stock it grants a partial bonus; with none it grants base income only and town happiness falls.
+- Needs and wants are aggregate in v1; per-consumer tracking is deferred.

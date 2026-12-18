@@ -431,6 +431,43 @@ func _init():
 			failures.append("tavern_keeping tech did not boost income (expected 25)")
 		instance.researched = []
 
+	# Behavior: needs and wants (T-014): partial bonus and happiness.
+	if instance.has_method("on_passerby_visited"):
+		instance.inn_ale_stock = 1
+		instance.inn_food_stock = 0
+		instance.happiness = 50.0
+		var pm_before: int = instance.money
+		var pp = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
+		if pp != null:
+			var pcell := Vector2i(18, 8)
+			grid.place_building(pcell, "inn")
+			pp.position = Vector2(pcell.x * 64 + 32, pcell.y * 64 + 32)
+			pp.grid = grid
+			pp._process(0.0)
+			pp._process(0.0)
+			if instance.money != pm_before + instance.get_income_per_visit() + 2:
+				failures.append("partial bonus (one stock) wrong for inn")
+		# happiness unchanged on partial
+		if absf(instance.happiness - 50.0) > 0.001:
+			failures.append("happiness changed on partial visit")
+		# no stock: base only, happiness down
+		instance.inn_ale_stock = 0
+		instance.inn_food_stock = 0
+		instance.happiness = 50.0
+		var pm_before2: int = instance.money
+		var pp2 = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
+		if pp2 != null:
+			var pcell2 := Vector2i(19, 8)
+			grid.place_building(pcell2, "inn")
+			pp2.position = Vector2(pcell2.x * 64 + 32, pcell2.y * 64 + 32)
+			pp2.grid = grid
+			pp2._process(0.0)
+			pp2._process(0.0)
+			if instance.money != pm_before2 + instance.get_income_per_visit():
+				failures.append("base-only visit wrong")
+			if absf(instance.happiness - 49.0) > 0.001:
+				failures.append("happiness did not fall on unstocked visit")
+
 	# Behavior: UI reflects state, including budget view (T-007).
 	if ui != null:
 		ui._process(0.0)

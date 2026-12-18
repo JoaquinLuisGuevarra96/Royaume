@@ -7,6 +7,7 @@
 - Phase 3 session: zoning (residential, commercial, farming) — T-011, accepted. Smoke PASS.
 - Phase 4 slice: resources in inns (goods and income) — T-012, accepted. Smoke PASS.
 - Phase 5 slice: taverns (building, resources, tech tree) — T-013, accepted. Smoke PASS.
+- Phase 6 slice: needs and wants for inn and tavern consumers — T-014, accepted. Smoke PASS.
 
 ## Open decisions
 - Design of tech tree v2: which present-feature techs (inn, passerbys, income, budget) and what effects.
@@ -21,6 +22,7 @@
 - 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session) — planned: ROADMAP Phase 6, SYSTEMS.md §5.
 - Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — planned: ROADMAP Phase 12, SYSTEMS.md §12.
 - Done (PR #15): Cover UI key handlers in the smoke test. The smoke test now sends real key events for B and T and presses a Research button. Closes F-007 and F-010.
+- Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows.
 
 ## Done log
 - T-002 (passerbys travel the road) accepted. Smoke PASS. Low findings F-001, F-002 noted.
@@ -42,4 +44,5 @@
 - T-011 (zoning: residential, commercial, farming) accepted. Paint tiles as zones; stored and saved; display only. Smoke PASS.
 - T-012 (resources in inns: goods and income) accepted. Ale and food stock; restock costs 20 and adds 5 each; stocked visit +5 bonus; stock saved. Smoke PASS.
 - T-013 (taverns: building, resources, tech tree) accepted. Tavern cost 100, income 20 + stock bonus 10, tavern_keeping tech +5, passerbys visit taverns, key V. Smoke PASS.
+- T-014 (needs and wants for inn and tavern consumers) accepted. Partial bonus +2/+4 when one stock; base only when none; happiness +1/-1. Smoke PASS.
 - Retro: docs-only session kept the change small; friction: T-008 techs pointed only at later phases and ignored present features; proposal: none (T-010 covers the fix).
