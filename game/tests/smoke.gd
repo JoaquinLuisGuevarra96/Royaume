@@ -1152,6 +1152,19 @@ func _init():
 		if dp2 != null and dp2.has_method("get_direction_index"):
 			if dp2.get_direction_index() != 2:
 				failures.append("default passerby direction is not East (got %d)" % dp2.get_direction_index())
+		# Spawner supports all 8 directions, each entering the map and moving.
+		var seen_dirs: Dictionary = {}
+		for idx in range(8):
+			var sp = passerbys.spawn_one(idx)
+			if sp != null and sp.has_method("get_direction_index"):
+				seen_dirs[sp.get_direction_index()] = true
+				var pos_before: Vector2 = sp.position
+				sp._process(0.1)
+				if sp.position == pos_before:
+					failures.append("passerby spawned in direction %d did not move" % idx)
+				sp.queue_free()
+		if seen_dirs.size() != 8:
+			failures.append("spawner did not spawn in all 8 directions (got %d)" % seen_dirs.size())
 
 	if failures.size() > 0:
 		_fail(", ".join(failures))
