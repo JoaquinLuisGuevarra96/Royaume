@@ -95,3 +95,10 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 - This session will NOT do: resident entities, pathfinding/destination selection, new buildings, art pass, economy effects.
 - Predicted semver bump: MINOR (feat). Branch: feat/passerby-8dir-spawning. Hold: none.
 - Review mode: same-context.
+
+## Agenda (step [0], accepted 2026-12-18)
+- Ready tasks: T-023 spawn passerbys on the main road (controlled, development, depends T-022).
+- Accepted option: revert edge spawning; spawn at main-road left entry moving East; keep 8-direction capability.
+- This session will NOT do: resident entities, pathfinding, new buildings, art pass, economy effects.
+- Predicted semver bump: PATCH (fix). Branch: fix/main-road-spawning. Hold: none.
+- Review mode: same-context.

@@ -109,3 +109,8 @@
 | 105 | 2026-12-18T20:10:00Z | T-022 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without script errors. |
 | 106 | 2026-12-18T20:10:00Z | T-022 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 107 | 2026-12-18T20:10:00Z | T-022 | [8] | FINALIZE | Task accepted. 8-direction spawning: random 8 direction, edge spawn positions, default East kept; smoke PASS. Retro: worked - default East index kept existing smoke checks green; friction - none major; proposal - none. |
+| 108 | 2026-12-18T20:30:00Z | - | [0] | AGENDA_ACCEPTED | Revert edge spawning: passerbys spawn on the main road. T-023. PATCH. Branch fix/main-road-spawning. |
+| 109 | 2026-12-18T20:30:00Z | T-023 | [2] | CO_SIGN | Director co-signed contract T-023 v1 (direct instruction). Task active. |
+| 110 | 2026-12-18T20:35:00Z | T-023 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0. |
+| 111 | 2026-12-18T20:35:00Z | T-023 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 112 | 2026-12-18T20:35:00Z | T-023 | [8] | FINALIZE | Task accepted. Passerbys spawn on the main road; 8-direction capability kept; smoke PASS. Retro: worked - small revert kept visit detection intact; friction - none major; proposal - none. |
