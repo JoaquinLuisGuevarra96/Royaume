@@ -30,8 +30,8 @@
 - Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows.
 - Onboarding / tutorial: deferred to a later, playable version. (future plan) Why: first-run hints help only once the core loop is playable; revisit after worker assignment, alerts, and resident growth land.
 - Production chains (deferred): (a) farms can sell produce into market stock for caravans and merchants; (b) taverns get a small bonus when farm stock is above zero. (future plan) Why: connect farms to trade and taverns once production chains are designed; keep v1 aggregate stock simple.
-- Onboarding / tutorial: first-run hints or help overlay so players know what to do (addresses reported confusing UX). (future plan) Why: new players do not know the keys or goals.
-- Production chains (deferred): (a) farms can sell produce into market stock for caravans and merchants; (b) taverns get a small bonus when farm stock is above zero. (future plan) Why: connect farms to trade and taverns once production chains are designed; keep v1 aggregate stock simple.
+- Residency v2 (future): comprehensive residency process in a courthouse (or town hall), bound to historical research. Replaces the v1 inn-visit + fee process. (future plan) Why: more historically grounded and gives a dedicated building a role.
+- Make the game playable (near future): UI polish, art assets, sounds and music, tutorials/onboarding, and general playability pass. (future plan) Why: move from sim prototype to a playable game.
 
 ## Done log
 - T-002 (passerbys travel the road) accepted. Smoke PASS. Low findings F-001, F-002 noted.

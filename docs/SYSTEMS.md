@@ -292,6 +292,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Farm stock counts as food in consumption: residents draw food from inn stock first, then farm stock. Farms thus affect happiness and reduce market dependence.
 - Farm stock is aggregate in v1; per-building stock is deferred.
 - Farms count as businesses for employment (4 residents per farm).
+- Production chains (v1): farms can sell produce into market food stock (sell_produce) for money; tavern visits grant a small bonus when farm stock is above zero.
 
 ## Housing and residents (v1)
 

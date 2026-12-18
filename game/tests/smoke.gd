@@ -710,6 +710,41 @@ func _init():
 			if absf(instance.happiness - 49.0) > 0.001:
 				failures.append("happiness did not fall on unstocked visit")
 
+	# Behavior: production chains (farm -> market, farm -> tavern bonus).
+	if instance.has_method("sell_produce"):
+		instance.farm_stock = 5
+		instance.market_food_stock = 0
+		instance.money = 0
+		if instance.sell_produce(2):
+			if instance.farm_stock != 3:
+				failures.append("sell_produce did not reduce farm_stock")
+			if instance.market_food_stock != 2:
+				failures.append("sell_produce did not increase market stock")
+			if instance.money != 2:
+				failures.append("sell_produce did not grant money")
+		else:
+			failures.append("sell_produce failed")
+		instance.farm_stock = 0
+		instance.market_food_stock = 0
+	if instance.has_method("on_tavern_visited") and passerbys != null and passerbys.has_method("spawn_one") and grid != null:
+		var tcell := Vector2i(22, 8)
+		grid.place_building(tcell, "tavern")
+		instance.farm_stock = 5
+		instance.inn_ale_stock = 0
+		instance.inn_food_stock = 0
+		var tm_before: int = instance.money
+		var tp = passerbys.spawn_one()
+		if tp != null:
+			tp.position = Vector2(tcell.x * 64 + 32, tcell.y * 64 + 32)
+			tp.grid = grid
+			tp._process(0.0)
+			tp._process(0.0)
+			var expected_tavern: int = instance.get_tavern_income() + instance.TAVERN_FARM_BONUS
+			if instance.money != tm_before + expected_tavern:
+				failures.append("tavern farm bonus wrong")
+		grid.remove_building(tcell)
+		instance.farm_stock = 0
+
 	# Behavior: UI reflects state, including budget view (T-007).
 	if ui != null:
 		ui._process(0.0)
