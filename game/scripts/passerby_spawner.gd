@@ -13,13 +13,20 @@ func _get_time() -> Node:
 		return null
 	return main_node.get_node_or_null("TimeSystem")
 
+func _get_main() -> Node:
+	return get_parent()
+
 func _process(delta: float) -> void:
 	var ts = _get_time()
 	if ts != null and ts.paused:
 		return
+	var interval := SPAWN_INTERVAL
+	var main_node = _get_main()
+	if main_node != null and main_node.has_method("get_spawn_interval"):
+		interval = main_node.get_spawn_interval()
 	_timer += delta
-	if _timer >= SPAWN_INTERVAL:
-		_timer -= SPAWN_INTERVAL
+	if _timer >= interval:
+		_timer -= interval
 		spawn_one()
 
 func spawn_one() -> Node2D:
