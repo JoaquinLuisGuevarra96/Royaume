@@ -75,3 +75,4 @@
 - Retro: docs-only session kept the change small; friction: T-008 techs pointed only at later phases and ignored present features; proposal: none (T-010 covers the fix).
 - T-018 (playability slice 1) accepted: UI polish, tutorial hints, art placeholders, audio hooks. Smoke PASS.
 - T-019 (external economy v1) accepted: outside prices, import/export, caravan visits, market days, save/load. Smoke PASS.
+- T-020 (developer tools v1) accepted: debug mode (F1), dashboard (F2), god mode (F3/F4). Smoke PASS.
