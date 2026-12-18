@@ -24,6 +24,12 @@ const HOUSING_COST := 80
 const FARM_COST := 70
 const COUNTING_HOUSE_COST := 120
 const COUNTING_HOUSE_INCOME := 8
+const COURTHOUSE_COST := 150
+const COURT_INTERVAL := 60.0
+const COURT_FINE := 6
+const COURT_CRIME_REDUCTION := 5.0
+const COURT_CURFEW_CRIME_REDUCTION := 3.0
+const CURFEW_HAPPINESS_COST := 0.5
 const TAX_INTERVAL := 60.0
 const FARM_INTERVAL := 60.0
 const FARM_AMOUNT := 5
@@ -59,6 +65,9 @@ var farm_stocks: Dictionary = {}  # Vector2i (farm cell) -> int
 var worker_assignments: Dictionary = {}  # Vector2i -> int (assigned workers per business building)
 var farm_timer: float = 0.0
 var tax_timer: float = 0.0
+var court_timer: float = 0.0
+var crime: float = 0.0
+var curfew_active: bool = false
 var caravan_timer: float = 0.0
 var caravan_present: bool = false
 var caravan_visit_timer: float = 0.0
@@ -153,6 +162,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					build_mode = "farm"
 				KEY_L:
 					build_mode = "counting_house"
+				KEY_J:
+					build_mode = "courthouse"
+				KEY_U:
+					toggle_curfew()
 				KEY_R:
 					build_mode = "zone_residential"
 				KEY_C:
@@ -178,6 +191,8 @@ func get_building_cost(btype: String) -> int:
 			return MARKET_COST
 		"counting_house":
 			return COUNTING_HOUSE_COST
+		"courthouse":
+			return COURTHOUSE_COST
 		"housing":
 			return HOUSING_COST
 		"farm":
@@ -305,6 +320,29 @@ func get_market_count() -> int:
 		if str(buildings[cell]) == "market":
 			n += 1
 	return n
+
+func get_courthouse_count() -> int:
+	var g = _get_grid()
+	if g == null or not g.has_method("get_buildings"):
+		return 0
+	var buildings: Dictionary = g.get_buildings()
+	var n: int = 0
+	for cell in buildings:
+		if str(buildings[cell]) == "courthouse":
+			n += 1
+	return n
+
+func get_crime() -> float:
+	return crime
+
+func is_curfew_active() -> bool:
+	return curfew_active
+
+func toggle_curfew() -> bool:
+	if get_courthouse_count() <= 0:
+		return false
+	curfew_active = not curfew_active
+	return true
 
 # Developer tools (Phase 12, T-020).
 func toggle_debug() -> void:
@@ -443,7 +481,7 @@ func get_business_count() -> int:
 	var n: int = 0
 	for cell in buildings:
 		var b: String = str(buildings[cell])
-		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house":
+		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house" or b == "courthouse":
 			n += 1
 	return n
 
@@ -461,7 +499,7 @@ func _business_cells_sorted() -> Array:
 	var cells: Array = []
 	for cell in buildings:
 		var b: String = str(buildings[cell])
-		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house":
+		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house" or b == "courthouse":
 			cells.append(cell)
 	cells.sort()
 	return cells
@@ -534,6 +572,7 @@ func _run_consumption() -> void:
 	var unemployed: int = get_unemployed_count()
 	if unemployed > 0:
 		happiness = max(happiness - 0.5, 0.0)
+		crime = min(crime + 1.0, 100.0)
 
 func on_market_visited() -> void:
 	money += MARKET_INCOME
@@ -755,6 +794,20 @@ func _process(delta: float) -> void:
 				tax_timer -= TAX_INTERVAL
 				money += COUNTING_HOUSE_INCOME * _ch_count
 				total_income += COUNTING_HOUSE_INCOME * _ch_count
+		# Courthouse sessions: fines and crime reduction (T-025).
+		var _court_count: int = get_courthouse_count()
+		if _court_count > 0:
+			court_timer += delta * ts.speed
+			if court_timer >= COURT_INTERVAL:
+				court_timer -= COURT_INTERVAL
+				var _fine: int = COURT_FINE * _court_count
+				money += _fine
+				total_income += _fine
+				var _reduction: float = COURT_CRIME_REDUCTION * _court_count
+				if curfew_active:
+					_reduction += COURT_CURFEW_CRIME_REDUCTION * _court_count
+					happiness = max(happiness - CURFEW_HAPPINESS_COST, 0.0)
+				crime = max(crime - _reduction, 0.0)
 	# Autosave timer (runs with game time).
 	if ts != null and not ts.paused:
 		autosave_timer += delta * ts.speed
@@ -822,6 +875,9 @@ func save_game(slot: int = -1) -> bool:
 		"farm_stocks": _farm_stocks_array(),
 		"farm_timer": farm_timer,
 		"tax_timer": tax_timer,
+		"court_timer": court_timer,
+		"crime": crime,
+		"curfew_active": curfew_active,
 		"caravan_present": caravan_present,
 		"caravan_visit_timer": caravan_visit_timer,
 		"caravan_arrival_timer": caravan_arrival_timer,
@@ -878,6 +934,9 @@ func load_game(slot: int = -1) -> bool:
 		pass
 	farm_timer = float(parsed.get("farm_timer", farm_timer))
 	tax_timer = float(parsed.get("tax_timer", tax_timer))
+	court_timer = float(parsed.get("court_timer", court_timer))
+	crime = float(parsed.get("crime", crime))
+	curfew_active = bool(parsed.get("curfew_active", curfew_active))
 	caravan_present = bool(parsed.get("caravan_present", caravan_present))
 	caravan_visit_timer = float(parsed.get("caravan_visit_timer", caravan_visit_timer))
 	caravan_arrival_timer = float(parsed.get("caravan_arrival_timer", caravan_arrival_timer))

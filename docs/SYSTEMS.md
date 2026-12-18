@@ -302,6 +302,14 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Farms count as businesses for employment (4 residents per farm).
 - Production chains (v1): farms can sell produce into market food stock (sell_produce) for money; tavern visits grant a small bonus when farm stock is above zero.
 
+## Courthouse (v1, T-025)
+
+- Courthouse building (cost 150). Key J places a courthouse.
+- Every 60 seconds of game time each courthouse holds a court session: collects a fine of 6 money and lowers crime by 5.
+- Crime rises by 1 on each consumption tick when residents are unemployed (cap 100).
+- Curfew law: toggle with key U; requires at least one courthouse. While active, each court session lowers crime by an extra 3 per courthouse and lowers happiness by 0.5.
+- Crime, curfew state, and court timer are saved with the game.
+
 ## Housing and residents (v1)
 
 - Housing building (cost 80). Each house holds 4 residents.
