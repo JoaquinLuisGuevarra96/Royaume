@@ -70,10 +70,15 @@ var research_hours_left: float = 0.0
 
 var grid: Node2D
 var time_sys: Node
+var audio_enabled: bool = true
+var audio_player: AudioStreamPlayer
 
 func _ready() -> void:
 	grid = get_node_or_null("GridMap")
 	time_sys = get_node_or_null("TimeSystem")
+	audio_player = AudioStreamPlayer.new()
+	add_child(audio_player)
+	audio_player.volume_db = 0.0
 
 func _get_grid() -> Node2D:
 	if grid == null:
@@ -165,7 +170,47 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	money -= cost
 	total_expenses += cost
 	_sync_worker_assignments()
+	play_sfx("build")
 	return true
+
+func toggle_audio() -> void:
+	audio_enabled = not audio_enabled
+	if audio_player != null:
+		audio_player.volume_db = 0.0 if audio_enabled else -80.0
+
+func play_sfx(_name: String) -> void:
+	if not audio_enabled or audio_player == null:
+		return
+	audio_player.stream = _make_beep()
+	audio_player.play()
+
+func _make_beep(freq: float = 440.0, duration: float = 0.08) -> AudioStreamWAV:
+	var sample_rate := 22050
+	var samples := int(sample_rate * duration)
+	var data := PackedByteArray()
+	data.resize(samples * 2)
+	for i in range(samples):
+		var t := float(i) / float(sample_rate)
+		var v := int(sin(t * freq * TAU) * 12000.0)
+		data[i * 2] = v & 0xFF
+		data[i * 2 + 1] = (v >> 8) & 0xFF
+	var stream := AudioStreamWAV.new()
+	stream.mix_rate = sample_rate
+	stream.stereo = false
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.data = data
+	return stream
+
+func get_building_count(btype: String) -> int:
+	var g = _get_grid()
+	if g == null or not g.has_method("get_buildings"):
+		return 0
+	var buildings: Dictionary = g.get_buildings()
+	var n := 0
+	for b in buildings.values():
+		if str(b) == btype:
+			n += 1
+	return n
 
 func get_income_per_visit() -> int:
 	if is_researched("hospitality"):
