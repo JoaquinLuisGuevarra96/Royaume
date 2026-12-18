@@ -73,3 +73,4 @@
 - T-016 (housing and residents) accepted. Housing cost 80, 4 residents per house, employment, consumption, rent. Smoke PASS.
 - Retro: docs-only session kept the change small; friction: T-008 techs pointed only at later phases and ignored present features; proposal: none (T-010 covers the fix).
 - T-018 (playability slice 1) accepted: UI polish, tutorial hints, art placeholders, audio hooks. Smoke PASS.
+- T-019 (external economy v1) accepted: outside prices, import/export, caravan visits, market days, save/load. Smoke PASS.
