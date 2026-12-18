@@ -38,7 +38,7 @@
 - Post-Black Death and environmental events: planned for a future distant version; trigger TBD (D-009).
 
 ## Proposals
-- 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session) — delivered: T-021 (8 directions, v1).
+- 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session) — delivered: T-021/T-022 (8 directions and spawning across all 8).
 - Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — planned: ROADMAP Phase 12, SYSTEMS.md §12.
 - Done (PR #15): Cover UI key handlers in the smoke test. The smoke test now sends real key events for B and T and presses a Research button. Closes F-007 and F-010.
 - Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows.
@@ -76,3 +76,4 @@
 - T-019 (external economy v1) accepted: outside prices, import/export, caravan visits, market days, save/load. Smoke PASS.
 - T-020 (developer tools v1) accepted: debug mode (F1), dashboard (F2), god mode (F3/F4). Smoke PASS.
 - T-021 (omni-directional NPC movement v1) accepted: 8-direction movement for passerbys (N, NE, E, SE, S, SW, W, NW), bounds despawn, smoke PASS. Residents remain aggregate counts.
+- T-022 (8-direction spawning) accepted: spawner picks a random 8 direction and spawns at the matching map edge; default spawn_one() stays East; smoke PASS.

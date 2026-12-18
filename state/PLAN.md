@@ -88,3 +88,10 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 - This session will NOT do: resident entities, pathfinding/destination selection, new buildings, art pass, economy effects.
 - Predicted semver bump: MINOR (feat). Branch: feat/omni-directional-npc-movement. Hold: none.
 - Review mode: same-context.
+
+## Agenda (step [0], accepted 2026-12-18)
+- Ready tasks: T-022 8-direction spawning for passerbys (controlled, development, depends T-021).
+- Accepted option: random 8-direction spawn, edge-matched spawn positions, default East kept.
+- This session will NOT do: resident entities, pathfinding/destination selection, new buildings, art pass, economy effects.
+- Predicted semver bump: MINOR (feat). Branch: feat/passerby-8dir-spawning. Hold: none.
+- Review mode: same-context.

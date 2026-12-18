@@ -104,3 +104,8 @@
 | 100 | 2026-12-18T19:30:00Z | T-021 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without game errors. |
 | 101 | 2026-12-18T19:30:00Z | T-021 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 102 | 2026-12-18T19:30:00Z | T-021 | [8] | FINALIZE | Task accepted. Omni-directional NPC movement v1: 8 directions, bounds despawn, smoke PASS. Retro: worked - reusing existing passerby movement and visit detection kept the change small; friction - none major; proposal - none. |
+| 103 | 2026-12-18T20:00:00Z | - | [0] | AGENDA_ACCEPTED | 8-direction spawning for passerbys. T-022. MINOR. Branch feat/passerby-8dir-spawning. Carry-forward from T-021. |
+| 104 | 2026-12-18T20:00:00Z | T-022 | [2] | CO_SIGN | Director co-signed contract T-022 v1 (direct instruction). Task active. |
+| 105 | 2026-12-18T20:10:00Z | T-022 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without script errors. |
+| 106 | 2026-12-18T20:10:00Z | T-022 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 107 | 2026-12-18T20:10:00Z | T-022 | [8] | FINALIZE | Task accepted. 8-direction spawning: random 8 direction, edge spawn positions, default East kept; smoke PASS. Retro: worked - default East index kept existing smoke checks green; friction - none major; proposal - none. |
