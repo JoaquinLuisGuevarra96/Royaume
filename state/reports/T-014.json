@@ -1,0 +1,57 @@
+{
+  "task_id": "T-014",
+  "contract_version": 1,
+  "contract_digest": "sha256:9d4464000310845c030a55280c7d2535edcb71917c46b7209718591f6a640e85",
+  "builder": {
+    "agent": "builder-session",
+    "fresh_context": false
+  },
+  "artifacts_changed": [
+    {
+      "path": "game/scripts/main.gd",
+      "digest": "sha256:b55257cebf27b98099753cabb4e0b562c70040c33270e64397c0d90cc8ebd072",
+      "lines": "+30/-6"
+    },
+    {
+      "path": "game/tests/smoke.gd",
+      "digest": "sha256:69effd988f77cb3d0b655346e7527b2888156945a34b227b2ddc5ae0b5f50e6b",
+      "lines": "+40/-0"
+    },
+    {
+      "path": "docs/SYSTEMS.md",
+      "digest": "sha256:74111b469fd329c819287f1032519ebaf569b8aafb13975234677b3396c10088",
+      "lines": "+8/-0"
+    }
+  ],
+  "criteria_results": [
+    {
+      "id": "AC-1",
+      "status": "pass",
+      "evidence": "grep -q \"SERVED_BONUS\" game/scripts/main.gd && grep -q \"inn_ale_stock\" game/scripts/main.gd: exit 0"
+    },
+    {
+      "id": "AC-2",
+      "status": "pass",
+      "evidence": "grep -q \"happiness\" game/scripts/main.gd: exit 0"
+    },
+    {
+      "id": "AC-3",
+      "status": "pass",
+      "evidence": "godot --headless --path game --script res://tests/smoke.gd: SMOKE PASS, exit 0"
+    },
+    {
+      "id": "AC-4",
+      "status": "pass",
+      "evidence": "grep -q \"needs and wants\" docs/SYSTEMS.md: exit 0"
+    }
+  ],
+  "deviations": [
+    "Needs and wants stay aggregate; per-consumer tracking deferred"
+  ],
+  "gaps": [],
+  "risks": [
+    "Partial bonus values (+2 inn, +4 tavern) are not configurable"
+  ],
+  "stop_condition_hit": null,
+  "confidence": "high"
+}
