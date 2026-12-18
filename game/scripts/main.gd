@@ -215,10 +215,16 @@ func _run_consumption() -> void:
 	if residents <= 0:
 		return
 	var demand: int = max(1, residents / 4)
-	var had_stock: bool = inn_ale_stock >= demand and inn_food_stock >= demand
+	# Farms supply food: farm_stock counts toward the food portion of demand.
+	var food_available: int = inn_food_stock + farm_stock
+	var had_stock: bool = inn_ale_stock >= demand and food_available >= demand
 	if had_stock:
 		inn_ale_stock -= demand
-		inn_food_stock -= demand
+		var to_drain: int = demand
+		var from_inn: int = min(inn_food_stock, to_drain)
+		inn_food_stock -= from_inn
+		to_drain -= from_inn
+		farm_stock = max(0, farm_stock - to_drain)
 		happiness = min(happiness + 0.5, 100.0)
 	else:
 		happiness = max(happiness - 1.0, 0.0)
