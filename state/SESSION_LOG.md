@@ -94,3 +94,5 @@
 | 90 | 2026-12-18T14:30:00Z | T-018 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 91 | 2026-12-18T14:30:00Z | T-018 | [8] | FINALIZE | Task accepted. Playability slice 1: UI polish, tutorial hints, art placeholders, audio hooks. Smoke PASS. |
 | 92 | 2026-12-18T14:35:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. T-018 accepted. |
+| 93 | 2026-12-18T16:30:00Z | - | [0] | AGENDA_ACCEPTED | External economy v1 (trade routes, import/export, market days). T-019. MINOR. Branch feat/external-economy. Carry-forward from T-018. |
+| 94 | 2026-12-18T17:00:00Z | T-019 | [8] | FINALIZE | Task accepted. External economy v1: outside prices, import/export, caravan visits, market days, save/load, smoke PASS. Retro: worked - reusing existing market stock and caravan timer kept the diff small; friction - commit subjects exceeded 72 chars and needed amend/force-push; proposal - add a commit-msg hook or pre-push check for subject length. |

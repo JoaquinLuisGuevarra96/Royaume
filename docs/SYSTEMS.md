@@ -70,6 +70,8 @@ Each good has: weight, base price, storage type, spoilage (some).
 - The player can import (buy from caravan) and export (sell to caravan).
 - Profit = outside price vs listing price.
 - Trade routes unlock with technology and reputation.
+- v1 (T-019): outside (caravan) prices are ale buy 3 / sell 6 and food buy 2 / sell 5 money per unit. Import and export require a present caravan. A caravan arrives every 60 seconds of game time and stays for 15 seconds (caravan_present). Import (import_ale, import_food) moves stock from caravan into market stock and costs money at the outside buy price. Export (export_ale, export_food) moves stock from market stock to the caravan and grants money at the outside sell price. Market stock is shared aggregate stock.
+- Market days (v1): every 7 in-game days is a market day. On a market day the passerby spawn interval is halved and a flat stall fee of 10 money is collected once. Market day state is derived from the in-game day number (is_market_day).
 
 ### Market days
 - Default: weekly market days. Larger towns can run daily markets. Configurable.

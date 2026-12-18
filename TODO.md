@@ -13,6 +13,7 @@
 - Phase 7 session: worker assignment (feat/worker-assignment). MINOR. Per-building job slots and assigned counts; auto-assign unemployed to open slots on consumption tick; rent from assigned; save/load; smoke. Manual per-resident UI and passerbys-becoming-residents deferred.
 - Phase 8 session: clear resource alerts (feat/resource-alerts). MINOR. Alert bar shows low food, low money, unhappy residents; smoke checks.
 - Phase 9 session: resident growth (feat/resident-growth). MINOR. Passerbys become residents via inn visit + fee + housing capacity; residents tracked as count; save/load; smoke. No children, no per-resident tracking, no town hall.
+- Phase 8 session: external economy (feat/external-economy). MINOR. Trade routes, import/export at outside prices, caravan visits, market days with surge and stall fees. Smoke checks.
 
 ## Next agenda
 - External economy: trade routes, import/export, market days. (Roadmap Phase 8.)
@@ -72,3 +73,4 @@
 - T-016 (housing and residents) accepted. Housing cost 80, 4 residents per house, employment, consumption, rent. Smoke PASS.
 - Retro: docs-only session kept the change small; friction: T-008 techs pointed only at later phases and ignored present features; proposal: none (T-010 covers the fix).
 - T-018 (playability slice 1) accepted: UI polish, tutorial hints, art placeholders, audio hooks. Smoke PASS.
+- T-019 (external economy v1) accepted: outside prices, import/export, caravan visits, market days, save/load. Smoke PASS.

@@ -41,6 +41,16 @@ const RESTOCK_AMOUNT := 5
 const SERVED_BONUS := 5
 const TAVERN_FARM_BONUS := 2
 
+# External economy (Phase 8, T-019): outside (caravan) prices.
+const OUTSIDE_BUY_PRICE_ALE := 3
+const OUTSIDE_BUY_PRICE_FOOD := 2
+const OUTSIDE_SELL_PRICE_ALE := 6
+const OUTSIDE_SELL_PRICE_FOOD := 5
+const CARAVAN_VISIT_INTERVAL := 60.0
+const CARAVAN_VISIT_DURATION := 15.0
+const MARKET_DAY_INTERVAL := 7
+const MARKET_DAY_STALL_FEE := 10
+
 var inn_ale_stock: int = 0
 var inn_food_stock: int = 0
 var market_ale_stock: int = 0
@@ -50,6 +60,11 @@ var worker_assignments: Dictionary = {}  # Vector2i -> int (assigned workers per
 var farm_timer: float = 0.0
 var tax_timer: float = 0.0
 var caravan_timer: float = 0.0
+var caravan_present: bool = false
+var caravan_visit_timer: float = 0.0
+var caravan_arrival_timer: float = 0.0
+var market_day_active: bool = false
+var last_market_day: int = 0
 var consumption_timer: float = 0.0
 const CARAVAN_INTERVAL := 30.0
 const CARAVAN_AMOUNT := 5
@@ -231,9 +246,14 @@ func get_inn_cost() -> int:
 	return 50
 
 func get_spawn_interval() -> float:
+	var base: float = 5.0
 	if is_researched("road_improvements"):
-		return 3.0
-	return 5.0
+		base = 3.0
+	if market_day_active:
+		base = base * 0.5
+		if base < 1.0:
+			base = 1.0
+	return base
 
 func get_tavern_income() -> int:
 	var base: int = TAVERN_INCOME
@@ -246,6 +266,84 @@ func get_market_income() -> int:
 	if is_researched("scales_ledgers"):
 		income += 2
 	return income
+
+# External economy (T-019).
+func get_outside_buy_price_ale() -> int:
+	return OUTSIDE_BUY_PRICE_ALE
+
+func get_outside_buy_price_food() -> int:
+	return OUTSIDE_BUY_PRICE_FOOD
+
+func get_outside_sell_price_ale() -> int:
+	return OUTSIDE_SELL_PRICE_ALE
+
+func get_outside_sell_price_food() -> int:
+	return OUTSIDE_SELL_PRICE_FOOD
+
+func is_caravan_present() -> bool:
+	return caravan_present
+
+func on_caravan_arrived() -> void:
+	caravan_present = true
+	caravan_visit_timer = CARAVAN_VISIT_DURATION
+
+func is_market_day() -> bool:
+	return market_day_active
+
+func get_market_count() -> int:
+	var g = _get_grid()
+	if g == null or not g.has_method("get_buildings"):
+		return 0
+	var buildings: Dictionary = g.get_buildings()
+	var n: int = 0
+	for cell in buildings:
+		if str(buildings[cell]) == "market":
+			n += 1
+	return n
+
+func import_ale(n: int = 1) -> bool:
+	if n <= 0 or not caravan_present:
+		return false
+	var cost: int = n * OUTSIDE_BUY_PRICE_ALE
+	if money < cost:
+		return false
+	money -= cost
+	total_expenses += cost
+	market_ale_stock += n
+	return true
+
+func import_food(n: int = 1) -> bool:
+	if n <= 0 or not caravan_present:
+		return false
+	var cost: int = n * OUTSIDE_BUY_PRICE_FOOD
+	if money < cost:
+		return false
+	money -= cost
+	total_expenses += cost
+	market_food_stock += n
+	return true
+
+func export_ale(n: int = 1) -> bool:
+	if n <= 0 or not caravan_present:
+		return false
+	if market_ale_stock < n:
+		return false
+	market_ale_stock -= n
+	var gain: int = n * OUTSIDE_SELL_PRICE_ALE
+	money += gain
+	total_income += gain
+	return true
+
+func export_food(n: int = 1) -> bool:
+	if n <= 0 or not caravan_present:
+		return false
+	if market_food_stock < n:
+		return false
+	market_food_stock -= n
+	var gain: int = n * OUTSIDE_SELL_PRICE_FOOD
+	money += gain
+	total_income += gain
+	return true
 
 func get_farm_count() -> int:
 	var g = _get_grid()
@@ -555,6 +653,25 @@ func _process(delta: float) -> void:
 			caravan_timer -= CARAVAN_INTERVAL
 			market_ale_stock += CARAVAN_AMOUNT
 			market_food_stock += CARAVAN_AMOUNT
+		# Caravan visits (trade routes, T-019).
+		caravan_arrival_timer += delta * ts.speed
+		if caravan_arrival_timer >= CARAVAN_VISIT_INTERVAL:
+			caravan_arrival_timer -= CARAVAN_VISIT_INTERVAL
+			on_caravan_arrived()
+		if caravan_present:
+			caravan_visit_timer -= delta * ts.speed
+			if caravan_visit_timer <= 0.0:
+				caravan_visit_timer = 0.0
+				caravan_present = false
+		# Market days (T-019): every MARKET_DAY_INTERVAL in-game days.
+		var current_day: int = ts.day
+		if current_day % MARKET_DAY_INTERVAL == 0 and current_day != last_market_day:
+			last_market_day = current_day
+			market_day_active = true
+			money += MARKET_DAY_STALL_FEE
+			total_income += MARKET_DAY_STALL_FEE
+		elif current_day % MARKET_DAY_INTERVAL != 0:
+			market_day_active = false
 		consumption_timer += delta * ts.speed
 		if consumption_timer >= CONSUMPTION_INTERVAL:
 			consumption_timer -= CONSUMPTION_INTERVAL
@@ -664,6 +781,11 @@ func save_game(slot: int = -1) -> bool:
 		"farm_stocks": _farm_stocks_array(),
 		"farm_timer": farm_timer,
 		"tax_timer": tax_timer,
+		"caravan_present": caravan_present,
+		"caravan_visit_timer": caravan_visit_timer,
+		"caravan_arrival_timer": caravan_arrival_timer,
+		"market_day_active": market_day_active,
+		"last_market_day": last_market_day,
 	}
 	var f := FileAccess.open(_save_path(slot), FileAccess.WRITE)
 	if f == null:
@@ -715,6 +837,11 @@ func load_game(slot: int = -1) -> bool:
 		pass
 	farm_timer = float(parsed.get("farm_timer", farm_timer))
 	tax_timer = float(parsed.get("tax_timer", tax_timer))
+	caravan_present = bool(parsed.get("caravan_present", caravan_present))
+	caravan_visit_timer = float(parsed.get("caravan_visit_timer", caravan_visit_timer))
+	caravan_arrival_timer = float(parsed.get("caravan_arrival_timer", caravan_arrival_timer))
+	market_day_active = bool(parsed.get("market_day_active", market_day_active))
+	last_market_day = int(parsed.get("last_market_day", last_market_day))
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))
