@@ -19,6 +19,7 @@ var btn_techs: Dictionary = {}
 var lbl_zone: Label
 var lbl_stock: Label
 var lbl_build: Label
+var lbl_alerts: Label
 
 func _ready() -> void:
 	_main = get_parent()
@@ -83,11 +84,26 @@ func _ready() -> void:
 		lbl_techs[tech_id] = lbl
 		btn_techs[tech_id] = btn
 
+	# Alert bar at the bottom.
+	lbl_alerts = _make_label("Alerts: none")
+	lbl_alerts.anchor_top = 1.0
+	lbl_alerts.anchor_bottom = 1.0
+	lbl_alerts.offset_top = -32.0
+	lbl_alerts.offset_bottom = 0.0
+	lbl_alerts.offset_left = 8.0
+	lbl_alerts.custom_minimum_size = Vector2(400, 0)
+	add_child(lbl_alerts)
+
 func _make_label(text: String) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.custom_minimum_size = Vector2(120, 0)
 	return l
+
+func get_alert_text() -> String:
+	if lbl_alerts == null:
+		return ""
+	return lbl_alerts.text
 
 func toggle_budget() -> void:
 	budget_open = not budget_open
@@ -142,6 +158,18 @@ func _process(_delta: float) -> void:
 		lbl_build.text = "Build: %s" % (bm if bm != "" else "none")
 	lbl_pop.text = "Population: %d" % _main.population
 	lbl_happy.text = "Happiness: %d" % int(_main.happiness)
+	if lbl_alerts != null and _main != null:
+		var alerts: Array = []
+		if _main.inn_food_stock <= 0:
+			alerts.append("Low food")
+		if _main.money < 20:
+			alerts.append("Low money")
+		if _main.happiness < 40.0 or (_main.has_method("get_unemployed_count") and _main.get_unemployed_count() > 0):
+			alerts.append("Unhappy residents")
+		if alerts.is_empty():
+			lbl_alerts.text = "Alerts: none"
+		else:
+			lbl_alerts.text = "Alerts: " + ", ".join(alerts)
 	var budget: Dictionary = {"income": 0, "expenses": 0, "net": 0}
 	if _main.has_method("get_budget"):
 		budget = _main.get_budget()

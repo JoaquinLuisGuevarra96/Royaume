@@ -113,6 +113,32 @@ func _init():
 				grid.remove_building(wcell2)
 				instance._sync_worker_assignments()
 
+	# Behavior: resource alerts show in the alert bar.
+	var ui_node = instance.get_node_or_null("UI")
+	if ui_node != null and ui_node.has_method("get_alert_text"):
+		instance.inn_food_stock = 0
+		instance.money = 5
+		instance.happiness = 20.0
+		await process_frame
+		var atext: String = ui_node.get_alert_text()
+		if not atext.contains("Low food"):
+			failures.append("low food alert missing")
+		if not atext.contains("Low money"):
+			failures.append("low money alert missing")
+		if not atext.contains("Unhappy residents"):
+			failures.append("unhappy alert missing")
+		# resolved state clears alerts
+		instance.inn_food_stock = 5
+		instance.money = 100
+		instance.happiness = 80.0
+		instance.inn_ale_stock = 0
+		await process_frame
+		var atext2: String = ui_node.get_alert_text()
+		if not atext2.contains("none"):
+			failures.append("alerts did not clear (got: %s)" % atext2)
+		# restore defaults so later checks are unaffected
+		instance.inn_food_stock = 0
+
 	# Behavior: time advances (direct _process, deterministic).
 	if ts != null:
 		var hour_before: float = ts.hour
