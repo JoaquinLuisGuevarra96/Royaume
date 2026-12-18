@@ -8,6 +8,7 @@
 - Phase 4 slice: resources in inns (goods and income) — T-012, accepted. Smoke PASS.
 - Phase 5 slice: taverns (building, resources, tech tree) — T-013, accepted. Smoke PASS.
 - Phase 6 slice: needs and wants for inn and tavern consumers — T-014, accepted. Smoke PASS.
+- Phase 5 slice: market (building, prices, caravan supply) — T-015, in progress.
 
 ## Open decisions
 - Design of tech tree v2: which present-feature techs (inn, passerbys, income, budget) and what effects.

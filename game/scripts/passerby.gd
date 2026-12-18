@@ -2,6 +2,7 @@ extends Node2D
 
 signal visited_inn
 signal visited_tavern
+signal visited_market
 
 const SPEED := 80.0
 
@@ -26,6 +27,12 @@ func _process(delta: float) -> void:
 			if not _visited:
 				_visited = true
 				visited_tavern.emit()
+			queue_free()
+			return
+		if grid.has_method("is_market_at") and grid.is_market_at(cell):
+			if not _visited:
+				_visited = true
+				visited_market.emit()
 			queue_free()
 			return
 	if position.x > 2000.0:

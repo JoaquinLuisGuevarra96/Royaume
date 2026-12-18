@@ -431,6 +431,53 @@ func _init():
 			failures.append("tavern_keeping tech did not boost income (expected 25)")
 		instance.researched = []
 
+	# Behavior: market (T-015).
+	if instance.has_method("on_market_visited") and grid != null and grid.has_method("place_building"):
+		var mcell := Vector2i(16, 8)
+		if not grid.place_building(mcell, "market"):
+			failures.append("market placement failed")
+		else:
+			if not grid.is_market_at(mcell):
+				failures.append("market not tracked")
+			instance.money = 1000
+			var market_before: int = instance.money
+			var mp = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
+			if mp != null:
+				mp.position = Vector2(mcell.x * 64 + 32, mcell.y * 64 + 32)
+				mp.grid = grid
+				mp._process(0.0)
+				mp._process(0.0)
+				if instance.money != market_before + instance.get_market_income():
+					failures.append("market visit did not grant income")
+		# buy/sell methods
+		instance.market_ale_stock = 3
+		instance.inn_ale_stock = 0
+		instance.money = 100
+		if not instance.buy_ale(1):
+			failures.append("buy_ale failed")
+		else:
+			if instance.inn_ale_stock != 1 or instance.market_ale_stock != 2:
+				failures.append("buy_ale did not move stock")
+		instance.inn_ale_stock = 1
+		instance.market_ale_stock = 0
+		instance.money = 0
+		if not instance.sell_ale(1):
+			failures.append("sell_ale failed")
+		else:
+			if instance.inn_ale_stock != 0 or instance.market_ale_stock != 1:
+				failures.append("sell_ale did not move stock")
+		# caravan supply: advance timer
+		instance.market_ale_stock = 0
+		instance.market_food_stock = 0
+		instance.caravan_timer = 29.0
+		var time_sys = instance._get_time() if instance.has_method("_get_time") else null
+		if time_sys != null:
+			time_sys.paused = false
+			time_sys.speed = 1.0
+		instance._process(2.0)
+		if instance.market_ale_stock != 5 or instance.market_food_stock != 5:
+			failures.append("caravan supply did not add stock")
+
 	# Behavior: needs and wants (T-014): partial bonus and happiness.
 	if instance.has_method("on_passerby_visited"):
 		instance.inn_ale_stock = 1
