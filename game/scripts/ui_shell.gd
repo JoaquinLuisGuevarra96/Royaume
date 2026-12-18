@@ -18,6 +18,7 @@ var lbl_techs: Dictionary = {}
 var btn_techs: Dictionary = {}
 var lbl_zone: Label
 var lbl_stock: Label
+var lbl_build: Label
 
 func _ready() -> void:
 	_main = get_parent()
@@ -33,7 +34,8 @@ func _ready() -> void:
 	lbl_speed = _make_label("Speed: 1x")
 	lbl_zone = _make_label("Zone: none")
 	lbl_stock = _make_label("Stock: 0/0")
-	for l in [lbl_money, lbl_pop, lbl_happy, lbl_date, lbl_speed, lbl_zone, lbl_stock]:
+	lbl_build = _make_label("Build: none (I inn, V tavern)")
+	for l in [lbl_money, lbl_pop, lbl_happy, lbl_date, lbl_speed, lbl_zone, lbl_stock, lbl_build]:
 		top_bar.add_child(l)
 
 	# Budget view: toggled with B (D-008).
@@ -136,6 +138,8 @@ func _process(_delta: float) -> void:
 		lbl_zone.text = "Zone: none"
 	if _main != null:
 		lbl_stock.text = "Stock: %d/%d" % [_main.inn_ale_stock, _main.inn_food_stock]
+		var bm: String = _main.build_mode
+		lbl_build.text = "Build: %s" % (bm if bm != "" else "none")
 	lbl_pop.text = "Population: %d" % _main.population
 	lbl_happy.text = "Happiness: %d" % int(_main.happiness)
 	var budget: Dictionary = {"income": 0, "expenses": 0, "net": 0}

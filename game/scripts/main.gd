@@ -12,6 +12,9 @@ var total_expenses: int = 0
 
 const INCOME_PER_VISIT := 10
 const INN_COST := 50
+const TAVERN_COST := 100
+const TAVERN_INCOME := 20
+const TAVERN_STOCK_BONUS := 10
 const RESTOCK_COST := 20
 const RESTOCK_AMOUNT := 5
 const SERVED_BONUS := 5
@@ -30,6 +33,7 @@ const TECHS := {
 	"road_improvements": {"name": "Road Improvements", "group": "Construction", "cost": 70, "hours": 16.0, "requires": "", "unlocks": "Passerbys spawn every 3s"},
 	"frugal_construction": {"name": "Frugal Construction", "group": "Construction", "cost": 90, "hours": 20.0, "requires": "", "unlocks": "Inn costs 35 money"},
 	"bookkeeping": {"name": "Bookkeeping", "group": "Trade", "cost": 60, "hours": 12.0, "requires": "", "unlocks": "Research costs 25% less"},
+	"tavern_keeping": {"name": "Tavern Keeping", "group": "Trade", "cost": 100, "hours": 20.0, "requires": "", "unlocks": "Tavern income +5 per visit"},
 }
 
 var researched: Array = []
@@ -83,6 +87,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					ts.set_speed(4.0)
 				KEY_I:
 					build_mode = "inn"
+				KEY_V:
+					build_mode = "tavern"
 				KEY_R:
 					build_mode = "zone_residential"
 				KEY_C:
@@ -100,7 +106,7 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	var g = _get_grid()
 	if g == null or not g.has_method("place_building"):
 		return false
-	var cost := get_inn_cost() if btype == "inn" else 0
+	var cost := get_inn_cost() if btype == "inn" else (TAVERN_COST if btype == "tavern" else 0)
 	if money < cost:
 		return false
 	if not g.place_building(cell, btype):
@@ -123,6 +129,21 @@ func get_spawn_interval() -> float:
 	if is_researched("road_improvements"):
 		return 3.0
 	return 5.0
+
+func get_tavern_income() -> int:
+	var base: int = TAVERN_INCOME
+	if is_researched("tavern_keeping"):
+		base += 5
+	return base
+
+func on_tavern_visited() -> void:
+	var gain: int = get_tavern_income()
+	if inn_ale_stock > 0 and inn_food_stock > 0:
+		inn_ale_stock -= 1
+		inn_food_stock -= 1
+		gain += TAVERN_STOCK_BONUS
+	money += gain
+	total_income += gain
 
 func on_passerby_visited() -> void:
 	var gain: int = get_income_per_visit()

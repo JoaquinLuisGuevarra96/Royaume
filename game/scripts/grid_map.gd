@@ -84,6 +84,9 @@ func load_zones_from_array(arr: Array) -> void:
 func is_inn_at(cell: Vector2i) -> bool:
 	return buildings.has(cell) and str(buildings[cell]) == "inn"
 
+func is_tavern_at(cell: Vector2i) -> bool:
+	return buildings.has(cell) and str(buildings[cell]) == "tavern"
+
 func remove_building(cell: Vector2i) -> void:
 	if buildings.erase(cell):
 		queue_redraw()
