@@ -35,3 +35,4 @@
 | 31 | 2026-12-18T08:02:06Z | T-007 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. Low findings F-007, F-008 noted. |
 | 32 | 2026-12-18T08:02:06Z | T-007 | [8] | FINALIZE | Task accepted. Town stats HUD and budget view. |
 | 33 | 2026-12-18T08:02:44Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete. Phase 3 Option A delivered; carry-forward written. |
+| 34 | 2026-12-18T09:01:21Z | - | [0] | AGENDA_ACCEPTED | Phase 3 tech tree v1 (5 techs, research costs money and time, tech saved with the game; T-008). Post-Black Death and environmental events planned for a future distant version; trigger TBD (D-009). F-008 docs fix included (D-010). |
