@@ -92,6 +92,14 @@
 - Deliverables: Four seasons, crop cycles, weather effects on trade and farming.
 - Exit check: Seasons change farming and prices.
 
+## Phase 14 (Future): Environmental Events
+
+- Goal: Environmental events that affect the town and tell a story.
+- Deliverables: Event system (start, spread, end, messages); The Great Sickness (our version of the Black Death) as a mid/late-game event; sickness that spreads across the country and through the town; player responses (for example close the inn, buy medicine); later historical effects (labor shortage, higher wages, more demand for meat and quality goods).
+- Trigger: TBD. The event needs residents, wages and goods (Phases 4 to 6).
+- Exit check: TBD.
+- Note: planned for a future distant version (D-009). Not part of Phase 3.
+
 ## Dependencies
 
 - Phase 4 depends on Phase 3 (economy needs macro view).
@@ -110,4 +118,4 @@
 
 ## Next Step
 
-Phase 2 (Core Loop) is complete. Next is Phase 3 (Macro Management v1).
+Phase 2 (Core Loop) is complete. Phase 3 (Macro Management v1) is in progress: town stats and budget view are done; tech tree v1 is next; zoning remains. Environmental events are planned for a future distant version (Phase 14).

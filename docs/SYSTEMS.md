@@ -166,6 +166,8 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Top bar: money, population, happiness, date, speed, pause.
 - Left panel: build menu.
 - Right panel: selected building or person details.
+- Budget view: total income, total expenses and net; toggle with key B.
+- Tech panel: 5 techs with group, cost, time and status; toggle with key T.
 - Bottom: alerts and messages.
 - Minimap (maybe later).
 
@@ -237,3 +239,24 @@ Core rules:
 6. Nature means wildness/instinct/ecological embeddedness, not "the environment" or "natural resources."
 " "instructions">
 Incorporate the user's bracketed comments into SYSTEMS.md and add new sections.
+
+## 14. Environmental Events
+
+Planned for a future distant version (D-009). No event code in v1.
+
+- Events change the town and support environmental storytelling.
+- Event system: start, spread, end, and messages in the message log.
+
+### The Great Sickness (working name)
+
+Our version of the Black Death. It is a mid/late-game event.
+
+- Trigger: TBD.
+- Spread: the sickness starts outside the town. Travelers on the road bring it in. At first it spreads through passerbys and inns. With residents, it spreads house to house.
+- Effects: fewer passerbys, lower income, lower happiness. Later, with residents: sickness and death, labor shortage, higher wages, more demand for meat and quality goods, decline of serfdom (see REQUIREMENTS.md section 3 and research/historical.md section 13).
+- Player response: close the inn; later, buy herbs and medicine, or build a hospital.
+- Story: alerts and messages tell the event (for example "A traveler arrives coughing").
+
+### Other events
+
+Famine, fire, or a hard winter can use the same event system later: TBD.

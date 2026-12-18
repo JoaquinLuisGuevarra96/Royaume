@@ -1,0 +1,65 @@
+{
+  "task_id": "T-008",
+  "contract_digest": "sha256:1f1b86892368b64de6a51b7153ce1b9ebdb78784e204ba7e8596c5dac63e8dcd",
+  "reviewer": {
+    "agent": "reviewer-session",
+    "fresh_context": false,
+    "authored": []
+  },
+  "attempts": [
+    {
+      "target": "AC-1",
+      "method": "start research with 10 money, with no prerequisite, with an unknown tech, and with a second research while one runs",
+      "result": "criterion holds: all four are refused and no money is spent (smoke check)"
+    },
+    {
+      "target": "AC-1",
+      "method": "start Heavy Plow with 1000 money and read money and expenses",
+      "result": "criterion holds: money goes from 1000 to 940 and expenses rise by 60"
+    },
+    {
+      "target": "AC-3",
+      "method": "pause the game, call main._process(60.0), then unpause and call it again",
+      "result": "criterion holds: hours left stay at 12.0 while paused, then drop to 11.0 in 60 s at 1x"
+    },
+    {
+      "target": "AC-3",
+      "method": "save mid-research, clear state, load; then finish research and save/load again",
+      "result": "criterion holds: current research, hours left, researched techs and a started follow-up research persist"
+    },
+    {
+      "target": "AC-3",
+      "method": "finish Heavy Plow with 11 * 60 s, then start Three-Field Rotation",
+      "result": "criterion holds: Heavy Plow becomes researched and unlocks the follow-up tech"
+    },
+    {
+      "target": "AC-2",
+      "method": "read the tech panel code and call toggle_tech twice",
+      "result": "criterion holds: panel opens and closes and lists 5 labels; the T key handler and Research button press are checked by code reading only"
+    },
+    {
+      "target": "save/load",
+      "method": "load a save where current_research is an unknown id",
+      "result": "counterexample: current_research is cleared, but research_hours_left keeps the saved value; harmless while no research runs"
+    },
+    {
+      "target": "AC-3",
+      "method": "run headless smoke test",
+      "result": "SMOKE PASS, exit 0"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-009",
+      "target": "save/load",
+      "statement": "load_game clears an unknown current_research but keeps the saved research_hours_left value.",
+      "severity": "low"
+    },
+    {
+      "id": "F-010",
+      "target": "AC-2",
+      "statement": "The smoke test does not send the T key or press a Research button; it calls toggle_tech and start_research directly.",
+      "severity": "low"
+    }
+  ]
+}

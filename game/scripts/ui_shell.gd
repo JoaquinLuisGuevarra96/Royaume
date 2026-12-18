@@ -12,6 +12,10 @@ var lbl_budget_expenses: Label
 var lbl_budget_net: Label
 var budget_panel: PanelContainer
 var budget_open: bool = false
+var tech_panel: PanelContainer
+var tech_open: bool = false
+var lbl_techs: Dictionary = {}
+var btn_techs: Dictionary = {}
 
 func _ready() -> void:
 	_main = get_parent()
@@ -48,6 +52,31 @@ func _ready() -> void:
 	for l in [lbl_budget_income, lbl_budget_expenses, lbl_budget_net]:
 		budget_box.add_child(l)
 
+	# Tech panel: toggled with T (T-008). One row per tech with a Research button.
+	tech_panel = PanelContainer.new()
+	tech_panel.name = "TechPanel"
+	tech_panel.offset_left = 8.0
+	tech_panel.offset_top = 40.0
+	tech_panel.offset_right = 560.0
+	tech_panel.offset_bottom = 360.0
+	tech_panel.visible = false
+	add_child(tech_panel)
+	var tech_box := VBoxContainer.new()
+	tech_panel.add_child(tech_box)
+	tech_box.add_child(_make_label("Techs (T)"))
+	for tech_id in _main.get_techs().keys():
+		var row := HBoxContainer.new()
+		var lbl := _make_label("")
+		lbl.custom_minimum_size = Vector2(420, 0)
+		var btn := Button.new()
+		btn.text = "Research"
+		btn.pressed.connect(_on_research_pressed.bind(tech_id))
+		row.add_child(lbl)
+		row.add_child(btn)
+		tech_box.add_child(row)
+		lbl_techs[tech_id] = lbl
+		btn_techs[tech_id] = btn
+
 func _make_label(text: String) -> Label:
 	var l := Label.new()
 	l.text = text
@@ -58,9 +87,32 @@ func toggle_budget() -> void:
 	budget_open = not budget_open
 	budget_panel.visible = budget_open
 
+func toggle_tech() -> void:
+	tech_open = not tech_open
+	tech_panel.visible = tech_open
+
+func _on_research_pressed(tech_id: String) -> void:
+	if _main != null and _main.has_method("start_research"):
+		_main.start_research(tech_id)
+
+func _tech_status(tech_id: String, tech: Dictionary) -> String:
+	if _main.is_researched(tech_id):
+		return "Researched"
+	if _main.current_research == tech_id:
+		return "Researching (%.1f h left)" % _main.research_hours_left
+	var req: String = tech.get("requires", "")
+	if req != "" and not _main.is_researched(req):
+		return "Locked: needs %s" % str(_main.get_techs()[req].get("name", req))
+	if _main.money < int(tech.get("cost", 0)):
+		return "Not enough money"
+	return "Available"
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_B:
-		toggle_budget()
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_B:
+			toggle_budget()
+		elif event.keycode == KEY_T:
+			toggle_tech()
 
 func _process(_delta: float) -> void:
 	if _main == null:
@@ -81,3 +133,13 @@ func _process(_delta: float) -> void:
 	lbl_budget_income.text = "Income: %d" % int(budget.get("income", 0))
 	lbl_budget_expenses.text = "Expenses: %d" % int(budget.get("expenses", 0))
 	lbl_budget_net.text = "Net: %d" % int(budget.get("net", 0))
+	var techs: Dictionary = _main.get_techs() if _main.has_method("get_techs") else {}
+	for tech_id in lbl_techs:
+		if not techs.has(tech_id):
+			continue
+		var tech: Dictionary = techs[tech_id]
+		var status := _tech_status(tech_id, tech)
+		var label: Label = lbl_techs[tech_id]
+		label.text = "%s (%s) - %d money, %d h - unlocks: %s [%s]" % [tech["name"], tech["group"], int(tech["cost"]), int(tech["hours"]), tech["unlocks"], status]
+		var btn: Button = btn_techs[tech_id]
+		btn.disabled = status != "Available"
