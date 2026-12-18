@@ -14,6 +14,19 @@
 - Phase 8 session: clear resource alerts (feat/resource-alerts). MINOR. Alert bar shows low food, low money, unhappy residents; smoke checks.
 - Phase 9 session: resident growth (feat/resident-growth). MINOR. Passerbys become residents via inn visit + fee + housing capacity; residents tracked as count; save/load; smoke. No children, no per-resident tracking, no town hall.
 
+## Next agenda
+- External economy: trade routes, import/export, market days. (Roadmap Phase 8.)
+- Developer tools: debug mode, dashboard, god mode. (Roadmap Phase 12; SYSTEMS.md §12.)
+- Housekeeping: sync ROADMAP.md, TODO.md, and state files with shipped features.
+- Courthouse: building with disputes, crime, laws. (Roadmap Phase 7/10.)
+- Omni-directional NPC movement: 8-direction movement for NPCs. (Roadmap Phase 6; SYSTEMS.md §5.)
+
+## Future agenda
+- Inn upgrade: more rooms/appeal for the inn. (Roadmap Phase 7.)
+- Inn rework: comprehensive inn changes. (future plan.)
+- Art pass: free assets or manual art; spike/art-assets branch. (future plan.)
+- Per-resident tracking and demographics. (Roadmap Phase 6 depth.)
+
 ## Open decisions
 - Design of tech tree v2: which present-feature techs (inn, passerbys, income, budget) and what effects.
 - Final list of buildings for v1 (see SYSTEMS.md draft).
