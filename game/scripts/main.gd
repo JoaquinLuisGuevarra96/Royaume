@@ -32,6 +32,7 @@ const MARKET_SELL_PRICE_FOOD := 1
 const RESTOCK_COST := 20
 const RESTOCK_AMOUNT := 5
 const SERVED_BONUS := 5
+const TAVERN_FARM_BONUS := 2
 
 var inn_ale_stock: int = 0
 var inn_food_stock: int = 0
@@ -128,6 +129,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					build_mode = "zone_clear"
 				KEY_O:
 					restock_inn()
+				KEY_S:
+					sell_produce(1)
 				KEY_ESCAPE:
 					build_mode = ""
 
@@ -337,8 +340,19 @@ func sell_food(n: int = 1) -> bool:
 	total_income += n * MARKET_SELL_PRICE_FOOD
 	return true
 
+func sell_produce(n: int = 1) -> bool:
+	if farm_stock < n:
+		return false
+	farm_stock -= n
+	market_food_stock += n
+	money += n * MARKET_SELL_PRICE_FOOD
+	total_income += n * MARKET_SELL_PRICE_FOOD
+	return true
+
 func on_tavern_visited() -> void:
 	var gain: int = get_tavern_income()
+	if farm_stock > 0:
+		gain += TAVERN_FARM_BONUS
 	var had_both: bool = inn_ale_stock > 0 and inn_food_stock > 0
 	var had_one: bool = (inn_ale_stock > 0) != (inn_food_stock > 0)
 	var had_none: bool = inn_ale_stock <= 0 and inn_food_stock <= 0
