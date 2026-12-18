@@ -158,7 +158,48 @@ func _init():
 	else:
 		failures.append("try_place_building missing")
 
-	# Behavior: UI reflects state.
+	# Behavior: budget totals, net and persistence (T-007).
+	if instance.has_method("get_budget") and grid != null and passerbys != null and passerbys.has_method("spawn_one"):
+		instance.money = 500
+		var b_before: Dictionary = instance.get_budget()
+		var inc_before: int = int(b_before.get("income", -1))
+		var exp_before: int = int(b_before.get("expenses", -1))
+		if inc_before < 0 or exp_before < 0 or not b_before.has("net"):
+			failures.append("get_budget missing keys")
+		else:
+			if not instance.try_place_building(Vector2i(12, 8), "inn"):
+				failures.append("budget check: inn placement failed")
+			var bcell := Vector2i(13, 8)
+			grid.place_building(bcell, "inn")
+			var pb = passerbys.spawn_one()
+			if pb != null:
+				pb.position = Vector2(bcell.x * 64 + 32, bcell.y * 64 + 32)
+				pb.grid = grid
+				pb._process(0.0)
+			var b_after: Dictionary = instance.get_budget()
+			var inc_after: int = int(b_after.get("income", -1))
+			var exp_after: int = int(b_after.get("expenses", -1))
+			if inc_after != inc_before + 10:
+				failures.append("budget income did not increase by 10")
+			if exp_after != exp_before + 50:
+				failures.append("budget expenses did not increase by 50")
+			if int(b_after.get("net", 0)) != inc_after - exp_after:
+				failures.append("budget net is not income minus expenses")
+			if instance.save_game():
+				instance.total_income = 0
+				instance.total_expenses = 0
+				if not instance.load_game():
+					failures.append("load_game failed for budget check")
+				else:
+					var b_loaded: Dictionary = instance.get_budget()
+					if int(b_loaded.get("income", -1)) != inc_after or int(b_loaded.get("expenses", -1)) != exp_after:
+						failures.append("budget totals did not persist across save/load")
+			else:
+				failures.append("save_game failed for budget check")
+	else:
+		failures.append("get_budget missing")
+
+	# Behavior: UI reflects state, including budget view (T-007).
 	if ui != null:
 		ui._process(0.0)
 		var lbl = ui.get("lbl_date")
@@ -166,6 +207,36 @@ func _init():
 			failures.append("UI date label not updated")
 		if ui.get_child_count() == 0:
 			failures.append("UI has no children")
+		var lbl_pop = ui.get("lbl_pop")
+		if lbl_pop == null or str(lbl_pop.text).find("Population:") == -1:
+			failures.append("UI population label missing")
+		var lbl_happy = ui.get("lbl_happy")
+		if lbl_happy == null or str(lbl_happy.text).find("Happiness:") == -1:
+			failures.append("UI happiness label missing")
+		if not ui.has_method("toggle_budget"):
+			failures.append("toggle_budget missing")
+		else:
+			var panel = ui.get("budget_panel")
+			if panel == null:
+				failures.append("budget panel missing")
+			else:
+				var b_cur: Dictionary = instance.get_budget()
+				ui.toggle_budget()
+				ui._process(0.0)
+				if not panel.visible:
+					failures.append("budget panel did not open")
+				var bi = ui.get("lbl_budget_income")
+				var be = ui.get("lbl_budget_expenses")
+				var bn = ui.get("lbl_budget_net")
+				if bi == null or bi.text != "Income: %d" % int(b_cur["income"]):
+					failures.append("budget income label not updated")
+				if be == null or be.text != "Expenses: %d" % int(b_cur["expenses"]):
+					failures.append("budget expenses label not updated")
+				if bn == null or bn.text != "Net: %d" % int(b_cur["net"]):
+					failures.append("budget net label not updated")
+				ui.toggle_budget()
+				if panel.visible:
+					failures.append("budget panel did not close")
 
 	if failures.size() > 0:
 		_fail(", ".join(failures))

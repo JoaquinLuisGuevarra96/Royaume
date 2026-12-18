@@ -7,6 +7,8 @@ var population: int = 0
 var happiness: float = 50.0
 
 var build_mode: String = ""
+var total_income: int = 0
+var total_expenses: int = 0
 
 const INCOME_PER_VISIT := 10
 const INN_COST := 50
@@ -65,10 +67,15 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	if not g.place_building(cell, btype):
 		return false
 	money -= cost
+	total_expenses += cost
 	return true
 
 func on_passerby_visited() -> void:
 	money += INCOME_PER_VISIT
+	total_income += INCOME_PER_VISIT
+
+func get_budget() -> Dictionary:
+	return {"income": total_income, "expenses": total_expenses, "net": total_income - total_expenses}
 
 func save_game() -> bool:
 	var g = _get_grid()
@@ -89,6 +96,8 @@ func save_game() -> bool:
 		"money": money,
 		"population": population,
 		"happiness": happiness,
+		"total_income": total_income,
+		"total_expenses": total_expenses,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -120,4 +129,6 @@ func load_game() -> bool:
 	money = int(parsed.get("money", money))
 	population = int(parsed.get("population", population))
 	happiness = float(parsed.get("happiness", happiness))
+	total_income = int(parsed.get("total_income", total_income))
+	total_expenses = int(parsed.get("total_expenses", total_expenses))
 	return true
