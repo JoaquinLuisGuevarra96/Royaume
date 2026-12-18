@@ -1139,6 +1139,20 @@ func _init():
 		# reset
 		ui.toggle_dashboard()
 
+	# Behavior: omni-directional NPC movement (T-021) - 8 directions.
+	if passerbys != null and passerbys.has_method("spawn_one"):
+		var dp = passerbys.spawn_one()
+		if dp != null and dp.has_method("set_direction"):
+			dp.set_direction(Vector2(0, 1))
+			var y_before: float = dp.position.y
+			dp._process(1.0)
+			if dp.position.y == y_before:
+				failures.append("passerby did not move in 8-direction mode")
+		var dp2 = passerbys.spawn_one()
+		if dp2 != null and dp2.has_method("get_direction_index"):
+			if dp2.get_direction_index() != 2:
+				failures.append("default passerby direction is not East (got %d)" % dp2.get_direction_index())
+
 	if failures.size() > 0:
 		_fail(", ".join(failures))
 		return
