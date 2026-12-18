@@ -953,6 +953,107 @@ func _init():
 			if instance.current_research != "heavy_plow":
 				failures.append("Research button did not start research")
 
+	# Behavior: external economy (T-019) - outside prices, import/export, caravan, market days.
+	if instance.has_method("import_ale") and instance.has_method("export_ale") and instance.has_method("import_food") and instance.has_method("export_food"):
+		# outside price constants
+		if instance.OUTSIDE_BUY_PRICE_ALE != 3 or instance.OUTSIDE_SELL_PRICE_ALE != 6:
+			failures.append("outside ale prices wrong")
+		if instance.OUTSIDE_BUY_PRICE_FOOD != 2 or instance.OUTSIDE_SELL_PRICE_FOOD != 5:
+			failures.append("outside food prices wrong")
+		# import requires caravan present
+		instance.caravan_present = false
+		instance.market_ale_stock = 0
+		instance.money = 100
+		if instance.import_ale(1):
+			failures.append("import_ale succeeded without caravan")
+		# caravan arrival enables trade
+		instance.on_caravan_arrived()
+		if not instance.is_caravan_present():
+			failures.append("on_caravan_arrived did not set caravan_present")
+		# import ale
+		instance.market_ale_stock = 0
+		instance.money = 100
+		if not instance.import_ale(2):
+			failures.append("import_ale failed with caravan present")
+		elif instance.market_ale_stock != 2 or instance.money != 100 - 6:
+			failures.append("import_ale did not update stock and money")
+		# export ale
+		instance.market_ale_stock = 3
+		instance.money = 0
+		if not instance.export_ale(2):
+			failures.append("export_ale failed")
+		elif instance.market_ale_stock != 1 or instance.money != 12:
+			failures.append("export_ale did not update stock and money")
+		# import food
+		instance.market_food_stock = 0
+		instance.money = 100
+		if not instance.import_food(1):
+			failures.append("import_food failed")
+		elif instance.market_food_stock != 1 or instance.money != 98:
+			failures.append("import_food did not update stock and money")
+		# export food
+		instance.market_food_stock = 2
+		instance.money = 0
+		if not instance.export_food(1):
+			failures.append("export_food failed")
+		elif instance.market_food_stock != 1 or instance.money != 5:
+			failures.append("export_food did not update stock and money")
+		# caravan presence expires
+		instance.caravan_present = true
+		instance.caravan_visit_timer = 0.1
+		instance.caravan_arrival_timer = 0.0
+		var ts3 = instance._get_time()
+		if ts3 != null:
+			ts3.paused = false
+			ts3.speed = 1.0
+		instance._process(0.2)
+		if instance.is_caravan_present():
+			failures.append("caravan presence did not expire")
+		# market day derived from day
+		if instance.has_method("is_market_day"):
+			var ts2 = instance._get_time()
+			if ts2 != null:
+				ts2.day = 7
+				ts2.hour = 8.0
+				ts2.paused = false
+				ts2.speed = 1.0
+				instance.last_market_day = 0
+				instance.market_day_active = false
+				instance._process(0.1)
+				if not instance.is_market_day():
+					failures.append("market day did not activate on day 7")
+				# stall fee collected
+				# spawn interval halved on market day
+				if instance.get_spawn_interval() > 2.6:
+					failures.append("market day did not halve spawn interval")
+				# day 8 clears market day
+				ts2.day = 8
+				instance._process(0.1)
+				if instance.is_market_day():
+					failures.append("market day did not clear on day 8")
+		# save/load external economy state
+		instance.caravan_present = true
+		instance.caravan_visit_timer = 7.5
+		instance.caravan_arrival_timer = 12.0
+		instance.market_day_active = true
+		instance.last_market_day = 7
+		if instance.save_game():
+			instance.caravan_present = false
+			instance.caravan_visit_timer = 0.0
+			instance.caravan_arrival_timer = 0.0
+			instance.market_day_active = false
+			instance.last_market_day = 0
+			if not instance.load_game():
+				failures.append("load_game failed for external economy check")
+			elif not instance.is_caravan_present() or absf(instance.caravan_visit_timer - 7.5) > 0.001 or absf(instance.caravan_arrival_timer - 12.0) > 0.001 or not instance.is_market_day() or instance.last_market_day != 7:
+				failures.append("external economy state did not persist across save/load")
+		else:
+			failures.append("save_game failed for external economy check")
+		# restore
+		instance.caravan_present = false
+		instance.market_day_active = false
+		instance.last_market_day = 0
+
 	if failures.size() > 0:
 		_fail(", ".join(failures))
 		return
