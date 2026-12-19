@@ -974,6 +974,7 @@ func save_game(slot: int = -1) -> bool:
 		"caravan_arrival_timer": caravan_arrival_timer,
 		"market_day_active": market_day_active,
 		"last_market_day": last_market_day,
+		"tutorial_step": tutorial_step,
 	}
 	var f := FileAccess.open(_save_path(slot), FileAccess.WRITE)
 	if f == null:
@@ -1033,6 +1034,8 @@ func load_game(slot: int = -1) -> bool:
 	caravan_arrival_timer = float(parsed.get("caravan_arrival_timer", caravan_arrival_timer))
 	market_day_active = bool(parsed.get("market_day_active", market_day_active))
 	last_market_day = int(parsed.get("last_market_day", last_market_day))
+	# Old saves without tutorial_step load at step 0.
+	tutorial_step = int(parsed.get("tutorial_step", 0))
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))
