@@ -18,6 +18,7 @@
 - Phase 6 session: omni-directional NPC movement (T-021, T-022, T-023). MINOR/PATCH. 8-direction movement capability; edge spawning added then reverted to main-road spawning; smoke checks.
 - Phase 7/10 session: courthouse (feat/courthouse). MINOR. Court sessions, crime, curfew law, save/load, smoke checks.
 - Phase 9 session: tech tree expansion (feat/tech-tree-expansion). MINOR. Full 20-tech tree with real effects on present features and goods; smoke checks.
+- Phase 12 session: art pass and 2.5D presentation (feat/art-pass-2-5d). MINOR. Pixel-art sprites, sprite lift/shadow, Q/E camera rotation; smoke checks.
 
 ## Next agenda
 - (none yet) Choose the next item from the Future agenda.
@@ -25,7 +26,6 @@
 ## Future agenda
 - Inn upgrade: more rooms/appeal for the inn. (Roadmap Phase 7.)
 - Inn rework: comprehensive inn changes. (future plan.)
-- Art pass: free assets or manual art; spike/art-assets branch. (future plan.)
 - Per-resident tracking and demographics. (Roadmap Phase 6 depth.)
 
 ## Open decisions
@@ -80,3 +80,4 @@
 - T-024 (housekeeping docs sync) accepted: ROADMAP Next Step, TODO agenda/proposals, state files updated; T-020 row restored; tech panel count fixed.
 - T-025 (courthouse v1) accepted: building (cost 150, key J), court sessions (fine 6, crime -5), curfew law (key U), crime tracking, save/load, UI label; smoke PASS.
 - T-026 (tech tree expansion) accepted: 20 techs across 5 groups; new effect getters for farm interval, housing/farm costs, restock, export prices, tavern/court income, research speed; smoke PASS.
+- T-027 (art pass and 2.5D presentation) accepted: 10 pixel-art sprites, grass background, 8 px sprite lift + shadow, camera 45-degree rotation with Q/E, fallback kept; Director approved art preview before push; smoke PASS.

@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: art pass and 2.5D presentation (T-027). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025), full tech tree (T-026). Next: inn upgrade or remaining Phase 12 items (tutorial, audio, performance, packaging).
+Current: none (T-027 accepted). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025), full tech tree (T-026), art pass and 2.5D presentation (T-027). Next: inn upgrade or remaining Phase 12 items (audio, tutorial, performance, packaging).
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -142,3 +142,7 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 - This session will NOT do: true isometric projection, sprite animation, music, tutorial, performance pass, Windows packaging.
 - Predicted semver bump: MINOR (feat). Branch: feat/art-pass-2-5d. Hold: artwork review by Director before push.
 - Review mode: same-context.
+
+## Carry-forward (written at session close)
+- T-027 accepted: 10 pixel-art sprites in game/assets/sprites/; grid grass tiles, sprite lift 8 px and shadow; camera rotates 45 degrees with Q/E; colored fallback kept. Director approved the art preview before push. Smoke PASS. Scene runs 12s without script errors.
+- Next: inn upgrade or remaining Phase 12 items (audio, tutorial, performance, packaging).

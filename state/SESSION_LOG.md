@@ -126,3 +126,8 @@
 | 122 | 2026-12-18T21:50:00Z | T-026 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without script errors. |
 | 123 | 2026-12-18T21:50:00Z | T-026 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 124 | 2026-12-18T21:50:00Z | T-026 | [8] | FINALIZE | Task accepted. Full 20-tech tree: 5 groups, 10 new techs, effect getters, smoke PASS. Retro: worked - reusing existing effect getter pattern kept wiring simple; friction - existing smoke asserted 10 techs and needed planned updates; proposal - none. |
+| 125 | 2026-12-18T22:00:00Z | - | [0] | AGENDA_ACCEPTED | Art pass and 2.5D presentation (Phase 12). T-027. MINOR. Branch feat/art-pass-2-5d. Hold: artwork review by Director before push. |
+| 126 | 2026-12-18T22:00:00Z | T-027 | [2] | CO_SIGN | Director co-signed contract T-027 v1 (direct instruction). Task active. |
+| 127 | 2026-12-18T22:10:00Z | T-027 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 12s without script errors. |
+| 128 | 2026-12-18T22:15:00Z | T-027 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. Director approved art preview before push. |
+| 129 | 2026-12-18T22:15:00Z | T-027 | [8] | FINALIZE | Task accepted. Art pass and 2.5D presentation: 10 pixel-art sprites, grass background, sprite lift/shadow, Q/E camera rotation, fallback kept; smoke PASS. Retro: worked - PIL preview sheet sped up art review; friction - sprite textures need Godot import before smoke loads them; proposal - none. |
