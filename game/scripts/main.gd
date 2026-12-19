@@ -47,6 +47,24 @@ const RESTOCK_AMOUNT := 5
 const SERVED_BONUS := 5
 const TAVERN_FARM_BONUS := 2
 
+# Town interconnection (T-030): one good registry and one capped town stock.
+const GOOD_STOCK_CAP := 40
+const GOODS := {
+	"grain": {"name": "Grain", "price": 1, "category": "food"},
+	"ale": {"name": "Ale", "price": 2, "category": "drink"},
+	"food": {"name": "Food", "price": 1, "category": "food"},
+	"ore": {"name": "Ore", "price": 3, "category": "material"},
+	"tools": {"name": "Tools", "price": 6, "category": "craft"},
+}
+const BREWERY_COST := 140
+const BREWERY_INTERVAL := 30.0
+const BREWERY_UPKEEP := 3
+# A business definition drives the generic tick. tech_boosted businesses keep their tech effects.
+const BUSINESS_DEFS := {
+	"farm": {"inputs": {}, "outputs": {"grain": FARM_AMOUNT}, "interval": FARM_INTERVAL, "upkeep": 0, "cost": FARM_COST, "tech_boosted": true},
+	"brewery": {"inputs": {"grain": 3}, "outputs": {"ale": 1}, "interval": BREWERY_INTERVAL, "upkeep": BREWERY_UPKEEP, "cost": BREWERY_COST, "tech_boosted": false},
+}
+
 # External economy (Phase 8, T-019): outside (caravan) prices.
 const OUTSIDE_BUY_PRICE_ALE := 3
 const OUTSIDE_BUY_PRICE_FOOD := 2
@@ -57,13 +75,11 @@ const CARAVAN_VISIT_DURATION := 15.0
 const MARKET_DAY_INTERVAL := 7
 const MARKET_DAY_STALL_FEE := 10
 
-var inn_ale_stock: int = 0
-var inn_food_stock: int = 0
+var town_goods: Dictionary = {"grain": 0, "ale": 0, "food": 0, "ore": 0, "tools": 0}
+var business_timers: Dictionary = {}  # Vector2i (business cell) -> float
 var market_ale_stock: int = 0
 var market_food_stock: int = 0
-var farm_stocks: Dictionary = {}  # Vector2i (farm cell) -> int
 var worker_assignments: Dictionary = {}  # Vector2i -> int (assigned workers per business building)
-var farm_timer: float = 0.0
 var tax_timer: float = 0.0
 var court_timer: float = 0.0
 var crime: float = 0.0
@@ -213,6 +229,8 @@ func get_building_cost(btype: String) -> int:
 			return COUNTING_HOUSE_COST
 		"courthouse":
 			return COURTHOUSE_COST
+		"brewery":
+			return BREWERY_COST
 		"housing":
 			return get_housing_cost()
 		"farm":
@@ -483,16 +501,98 @@ func get_farm_count() -> int:
 	return n
 
 func get_farm_stock_total() -> int:
-	var total: int = 0
-	for v in farm_stocks.values():
-		total += int(v)
-	return total
+	return get_good_stock("grain")
 
-func _farm_stocks_array() -> Array:
+# Town stock (T-030). One pool per good, capped, never below 0.
+func get_good_stock(good: String) -> int:
+	if not GOODS.has(good):
+		return 0
+	return int(town_goods.get(good, 0))
+
+func add_good(good: String, amount: int) -> int:
+	if not GOODS.has(good) or amount <= 0:
+		return 0
+	var cur: int = get_good_stock(good)
+	var moved: int = min(amount, GOOD_STOCK_CAP - cur)
+	if moved <= 0:
+		return 0
+	town_goods[good] = cur + moved
+	return moved
+
+func take_good(good: String, amount: int) -> int:
+	if not GOODS.has(good) or amount <= 0:
+		return 0
+	var cur: int = get_good_stock(good)
+	var moved: int = min(amount, cur)
+	if moved <= 0:
+		return 0
+	town_goods[good] = cur - moved
+	return moved
+
+func get_business_def(btype: String) -> Dictionary:
+	if not BUSINESS_DEFS.has(btype):
+		return {}
+	return BUSINESS_DEFS[btype]
+
+func _business_interval(def: Dictionary) -> float:
+	if bool(def.get("tech_boosted", false)):
+		return get_farm_interval()
+	return float(def.get("interval", 0.0))
+
+func _business_outputs(def: Dictionary) -> Dictionary:
+	if bool(def.get("tech_boosted", false)):
+		return {"grain": get_farm_amount()}
+	return def.get("outputs", {})
+
+func _business_timers_array() -> Array:
 	var arr: Array = []
-	for cell in farm_stocks:
-		arr.append({"x": cell.x, "y": cell.y, "count": int(farm_stocks[cell])})
+	for cell in business_timers:
+		arr.append({"x": cell.x, "y": cell.y, "t": float(business_timers[cell])})
 	return arr
+
+# Generic business tick (T-030): each building reads its definition.
+func _process_businesses(delta: float) -> void:
+	var g = _get_grid()
+	if g == null or not g.has_method("get_buildings"):
+		business_timers.clear()
+		return
+	var buildings: Dictionary = g.get_buildings()
+	var timers: Dictionary = {}
+	for cell in buildings:
+		var def: Dictionary = get_business_def(str(buildings[cell]))
+		if def.is_empty():
+			continue
+		var interval: float = _business_interval(def)
+		if interval <= 0.0:
+			continue
+		var t: float = float(business_timers.get(cell, 0.0)) + delta
+		if t >= interval:
+			t -= interval
+			if not _run_business_cycle(def):
+				t = 0.0
+		timers[cell] = t
+	business_timers = timers
+
+func _run_business_cycle(def: Dictionary) -> bool:
+	var inputs: Dictionary = def.get("inputs", {})
+	var outputs: Dictionary = _business_outputs(def)
+	for good in inputs:
+		if get_good_stock(good) < int(inputs[good]):
+			return false
+	for good in outputs:
+		if get_good_stock(good) + int(outputs[good]) > GOOD_STOCK_CAP:
+			return false
+	var upkeep: int = int(def.get("upkeep", 0))
+	if upkeep > 0:
+		if money < upkeep:
+			return false
+		money -= upkeep
+		total_expenses += upkeep
+	for good in inputs:
+		take_good(good, int(inputs[good]))
+	for good in outputs:
+		add_good(good, int(outputs[good]))
+	return true
 
 func get_farm_amount() -> int:
 	var amount: int = 5
@@ -537,7 +637,7 @@ func get_business_count() -> int:
 	var n: int = 0
 	for cell in buildings:
 		var b: String = str(buildings[cell])
-		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house" or b == "courthouse":
+		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house" or b == "courthouse" or b == "brewery":
 			n += 1
 	return n
 
@@ -555,7 +655,7 @@ func _business_cells_sorted() -> Array:
 	var cells: Array = []
 	for cell in buildings:
 		var b: String = str(buildings[cell])
-		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house" or b == "courthouse":
+		if b == "inn" or b == "tavern" or b == "market" or b == "farm" or b == "counting_house" or b == "courthouse" or b == "brewery":
 			cells.append(cell)
 	cells.sort()
 	return cells
@@ -598,27 +698,14 @@ func _run_consumption() -> void:
 	if residents <= 0:
 		return
 	var demand: int = max(1, residents / 4)
-	# Farms supply food: farm stocks count toward the food portion of demand.
-	var food_available: int = inn_food_stock + get_farm_stock_total()
-	var had_stock: bool = inn_ale_stock >= demand and food_available >= demand
+	# Ale and food come from the town stock; grain counts as food for residents.
+	var food_available: int = get_good_stock("food") + get_good_stock("grain")
+	var had_stock: bool = get_good_stock("ale") >= demand and food_available >= demand
 	if had_stock:
-		inn_ale_stock -= demand
-		var to_drain: int = demand
-		var from_inn: int = min(inn_food_stock, to_drain)
-		inn_food_stock -= from_inn
-		to_drain -= from_inn
-		# Drain from farm stocks.
-		var cells: Array = []
-		for c in farm_stocks.keys():
-			cells.append(c)
-		cells.sort()
-		for c in cells:
-			if to_drain <= 0:
-				break
-			var have: int = int(farm_stocks.get(c, 0))
-			var take: int = min(have, to_drain)
-			farm_stocks[c] = have - take
-			to_drain -= take
+		take_good("ale", demand)
+		var to_drain: int = demand - take_good("food", demand)
+		if to_drain > 0:
+			take_good("grain", to_drain)
 		happiness = min(happiness + 0.5, 100.0)
 	else:
 		happiness = max(happiness - 1.0, 0.0)
@@ -641,7 +728,7 @@ func buy_ale(n: int = 1) -> bool:
 	money -= cost
 	total_expenses += cost
 	market_ale_stock -= n
-	inn_ale_stock += n
+	add_good("ale", n)
 	return true
 
 func buy_food(n: int = 1) -> bool:
@@ -651,42 +738,32 @@ func buy_food(n: int = 1) -> bool:
 	money -= cost
 	total_expenses += cost
 	market_food_stock -= n
-	inn_food_stock += n
+	add_good("food", n)
 	return true
 
 func sell_ale(n: int = 1) -> bool:
-	if inn_ale_stock < n:
+	if n <= 0 or get_good_stock("ale") < n:
 		return false
-	inn_ale_stock -= n
+	take_good("ale", n)
 	market_ale_stock += n
 	money += n * MARKET_SELL_PRICE_ALE
 	total_income += n * MARKET_SELL_PRICE_ALE
 	return true
 
 func sell_food(n: int = 1) -> bool:
-	if inn_food_stock < n:
+	if n <= 0 or get_good_stock("food") < n:
 		return false
-	inn_food_stock -= n
+	take_good("food", n)
 	market_food_stock += n
 	money += n * MARKET_SELL_PRICE_FOOD
 	total_income += n * MARKET_SELL_PRICE_FOOD
 	return true
 
 func sell_produce(n: int = 1) -> bool:
-	if get_farm_stock_total() < n:
+	if n <= 0 or get_good_stock("grain") < n:
 		return false
-	var to_take: int = n
-	var cells: Array = []
-	for c in farm_stocks.keys():
-		cells.append(c)
-	cells.sort()
-	for c in cells:
-		if to_take <= 0:
-			break
-		var have: int = int(farm_stocks.get(c, 0))
-		var take: int = min(have, to_take)
-		farm_stocks[c] = have - take
-		to_take -= take
+	if take_good("grain", n) < n:
+		return false
 	market_food_stock += n
 	money += n * MARKET_SELL_PRICE_FOOD
 	total_income += n * MARKET_SELL_PRICE_FOOD
@@ -696,18 +773,18 @@ func on_tavern_visited() -> void:
 	var gain: int = get_tavern_income()
 	if get_farm_stock_total() > 0:
 		gain += TAVERN_FARM_BONUS
-	var had_both: bool = inn_ale_stock > 0 and inn_food_stock > 0
-	var had_one: bool = (inn_ale_stock > 0) != (inn_food_stock > 0)
-	var had_none: bool = inn_ale_stock <= 0 and inn_food_stock <= 0
+	var had_both: bool = get_good_stock("ale") > 0 and get_good_stock("food") > 0
+	var had_one: bool = (get_good_stock("ale") > 0) != (get_good_stock("food") > 0)
+	var had_none: bool = get_good_stock("ale") <= 0 and get_good_stock("food") <= 0
 	if had_both:
-		inn_ale_stock -= 1
-		inn_food_stock -= 1
+		take_good("ale", 1)
+		take_good("food", 1)
 		gain += TAVERN_STOCK_BONUS
 	elif had_one:
-		if inn_ale_stock > 0:
-			inn_ale_stock -= 1
+		if get_good_stock("ale") > 0:
+			take_good("ale", 1)
 		else:
-			inn_food_stock -= 1
+			take_good("food", 1)
 		gain += 4
 	if had_both:
 		happiness = min(happiness + 1.0, 100.0)
@@ -718,18 +795,18 @@ func on_tavern_visited() -> void:
 
 func on_passerby_visited() -> void:
 	var gain: int = get_income_per_visit()
-	var had_both: bool = inn_ale_stock > 0 and inn_food_stock > 0
-	var had_one: bool = (inn_ale_stock > 0) != (inn_food_stock > 0)
-	var had_none: bool = inn_ale_stock <= 0 and inn_food_stock <= 0
+	var had_both: bool = get_good_stock("ale") > 0 and get_good_stock("food") > 0
+	var had_one: bool = (get_good_stock("ale") > 0) != (get_good_stock("food") > 0)
+	var had_none: bool = get_good_stock("ale") <= 0 and get_good_stock("food") <= 0
 	if had_both:
-		inn_ale_stock -= 1
-		inn_food_stock -= 1
+		take_good("ale", 1)
+		take_good("food", 1)
 		gain += SERVED_BONUS
 	elif had_one:
-		if inn_ale_stock > 0:
-			inn_ale_stock -= 1
+		if get_good_stock("ale") > 0:
+			take_good("ale", 1)
 		else:
-			inn_food_stock -= 1
+			take_good("food", 1)
 		gain += 2
 	if had_both:
 		happiness = min(happiness + 1.0, 100.0)
@@ -749,8 +826,8 @@ func restock_inn() -> bool:
 	money -= RESTOCK_COST
 	total_expenses += RESTOCK_COST
 	var amount: int = get_restock_amount()
-	inn_ale_stock += amount
-	inn_food_stock += amount
+	add_good("ale", amount)
+	add_good("food", amount)
 	return true
 
 func get_restock_amount() -> int:
@@ -846,32 +923,8 @@ func _process(delta: float) -> void:
 		if consumption_timer >= CONSUMPTION_INTERVAL:
 			consumption_timer -= CONSUMPTION_INTERVAL
 			_run_consumption()
-		var _farm_interval: float = get_farm_interval()
-		farm_timer += delta * ts.speed
-		if farm_timer >= _farm_interval:
-			farm_timer -= _farm_interval
-			# Per-farm production.
-			var g = _get_grid()
-			if g != null and g.has_method("get_buildings"):
-				var buildings: Dictionary = g.get_buildings()
-				var amount: int = get_farm_amount()
-				for cell in buildings:
-					if str(buildings[cell]) == "farm":
-						var cur: int = int(farm_stocks.get(cell, 0))
-						farm_stocks[cell] = cur + amount
-			# Remove stale entries.
-			var to_remove: Array = []
-			for c in farm_stocks.keys():
-				var g2 = _get_grid()
-				var btype: String = ""
-				if g2 != null and g2.has_method("get_buildings"):
-					var bs: Dictionary = g2.get_buildings()
-					if bs.has(c):
-						btype = str(bs[c])
-				if btype != "farm":
-					to_remove.append(c)
-			for c in to_remove:
-				farm_stocks.erase(c)
+		# Generic business production (T-030): the farm, the brewery and future businesses.
+		_process_businesses(delta * ts.speed)
 		# Tax collection from counting houses (independent timer).
 		var _ch_count: int = 0
 		var g3 = _get_grid()
@@ -959,12 +1012,10 @@ func save_game(slot: int = -1) -> bool:
 		"zones": zones_arr,
 		"buildings": buildings_arr,
 		"worker_assignments": assignments_arr,
-		"inn_ale_stock": inn_ale_stock,
-		"inn_food_stock": inn_food_stock,
+		"town_goods": town_goods.duplicate(),
+		"business_timers": _business_timers_array(),
 		"market_ale_stock": market_ale_stock,
 		"market_food_stock": market_food_stock,
-		"farm_stocks": _farm_stocks_array(),
-		"farm_timer": farm_timer,
 		"tax_timer": tax_timer,
 		"court_timer": court_timer,
 		"crime": crime,
@@ -1012,19 +1063,30 @@ func load_game(slot: int = -1) -> bool:
 			var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
 			worker_assignments[cell] = int(e.get("count", 0))
 	_sync_worker_assignments()
-	inn_ale_stock = int(parsed.get("inn_ale_stock", inn_ale_stock))
-	inn_food_stock = int(parsed.get("inn_food_stock", inn_food_stock))
+	town_goods = {"grain": 0, "ale": 0, "food": 0, "ore": 0, "tools": 0}
+	if parsed.has("town_goods") and parsed["town_goods"] is Dictionary:
+		var saved_goods: Dictionary = parsed["town_goods"]
+		for good in GOODS:
+			town_goods[good] = clampi(int(saved_goods.get(good, 0)), 0, GOOD_STOCK_CAP)
+	else:
+		# Old saves without town_goods: the inn and farm stocks become town stock.
+		if parsed.has("inn_ale_stock"):
+			add_good("ale", int(parsed["inn_ale_stock"]))
+		if parsed.has("inn_food_stock"):
+			add_good("food", int(parsed["inn_food_stock"]))
+		if parsed.has("farm_stocks") and parsed["farm_stocks"] is Array:
+			var grain_total: int = 0
+			for e in parsed["farm_stocks"]:
+				if e is Dictionary:
+					grain_total += int(e.get("count", 0))
+			add_good("grain", grain_total)
+	business_timers.clear()
+	if parsed.has("business_timers") and parsed["business_timers"] is Array:
+		for e in parsed["business_timers"]:
+			var tcell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
+			business_timers[tcell] = float(e.get("t", 0.0))
 	market_ale_stock = int(parsed.get("market_ale_stock", market_ale_stock))
 	market_food_stock = int(parsed.get("market_food_stock", market_food_stock))
-	farm_stocks.clear()
-	if parsed.has("farm_stocks") and parsed["farm_stocks"] is Array:
-		for e in parsed["farm_stocks"]:
-			var cell := Vector2i(int(e.get("x", 0)), int(e.get("y", 0)))
-			farm_stocks[cell] = int(e.get("count", 0))
-	elif parsed.has("farm_stock"):
-		# Backward compat: aggregate into first farm? Just store as total in a synthetic key is not possible; skip.
-		pass
-	farm_timer = float(parsed.get("farm_timer", farm_timer))
 	tax_timer = float(parsed.get("tax_timer", tax_timer))
 	court_timer = float(parsed.get("court_timer", court_timer))
 	crime = float(parsed.get("crime", crime))

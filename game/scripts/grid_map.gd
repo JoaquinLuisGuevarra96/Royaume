@@ -106,6 +106,8 @@ func _draw() -> void:
 					bc = Color(0.6, 0.5, 0.2)
 				"courthouse":
 					bc = Color(0.45, 0.35, 0.55)
+				"brewery":
+					bc = Color(0.55, 0.35, 0.15)
 			draw_rect(r, bc)
 
 func place_tile(cell: Vector2i, color: Color = Color(0.6, 0.4, 0.2)) -> bool:

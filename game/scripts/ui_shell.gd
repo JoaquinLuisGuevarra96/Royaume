@@ -115,6 +115,7 @@ func _ready() -> void:
 		["Farm (G)", "farm", _main.FARM_COST],
 		["Counting House (L)", "counting_house", _main.COUNTING_HOUSE_COST],
 		["Courthouse (J)", "courthouse", _main.COURTHOUSE_COST],
+		["Brewery", "brewery", _main.BREWERY_COST],
 	]
 	for item in build_items:
 		var btn := Button.new()
@@ -279,7 +280,7 @@ func _process(_delta: float) -> void:
 	else:
 		lbl_zone.text = "Zone: none"
 	if _main != null:
-		lbl_stock.text = "Stock: %d/%d (farm %d)" % [_main.inn_ale_stock, _main.inn_food_stock, _main.get_farm_stock_total()]
+		lbl_stock.text = "Stock: ale %d, food %d, grain %d" % [_main.get_good_stock("ale"), _main.get_good_stock("food"), _main.get_good_stock("grain")]
 		var bm: String = _main.build_mode
 		lbl_build.text = "Build: %s" % (bm if bm != "" else "none")
 	lbl_pop.text = "Population: %d" % _main.population
@@ -329,7 +330,7 @@ func _process(_delta: float) -> void:
 			lbl_dash_pop.text = "Population: %d" % _main.population
 	if lbl_alerts != null and _main != null:
 		var alerts: Array = []
-		if _main.inn_food_stock <= 0:
+		if _main.get_good_stock("food") + _main.get_good_stock("grain") <= 0:
 			alerts.append("Low food")
 		if _main.money < 20:
 			alerts.append("Low money")
