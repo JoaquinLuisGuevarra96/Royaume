@@ -22,7 +22,7 @@
 - Phase 12 session: tutorial v2 guided objectives (feat/tutorial-objectives). MINOR. Five ordered objectives tracked by tutorial_step, hint label text, save/load, smoke checks.
 
 ## Next agenda
-- T-028 tutorial v2: guided objectives (feat/tutorial-objectives). MINOR. Accepted 2026-12-19; in progress.
+- Next session: plan future features (no building). Choose the next item from the Future agenda.
 
 ## Future agenda
 - Inn upgrade: more rooms/appeal for the inn. (Roadmap Phase 7.)
@@ -42,7 +42,7 @@
 - Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — delivered: T-020 (debug mode, dashboard, god mode).
 - Done (PR #15): Cover UI key handlers in the smoke test. The smoke test now sends real key events for B and T and presses a Research button. Closes F-007 and F-010.
 - Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows.
-- Onboarding / tutorial: deferred to a later, playable version. (future plan) Why: first-run hints help only once the core loop is playable; revisit after worker assignment, alerts, and resident growth land.
+- Onboarding / tutorial: deferred to a later, playable version. (future plan) Why: first-run hints help only once the core loop is playable; revisit after worker assignment, alerts, and resident growth land. — delivered: tutorial hints (T-018) and guided objectives (T-028).
 - Production chains (deferred): (a) farms can sell produce into market stock for caravans and merchants; (b) taverns get a small bonus when farm stock is above zero. (future plan) Why: connect farms to trade and taverns once production chains are designed; keep v1 aggregate stock simple.
 - Residency v2 (future): comprehensive residency process in a courthouse (or town hall), bound to historical research. Replaces the v1 inn-visit + fee process. (future plan) Why: more historically grounded and gives a dedicated building a role.
 - Economy note (future): farm-to-market/tavern exchanges should be net-zero or costed, not net-positive; consider whether sell_produce and tavern farm bonus create free money. (future plan) Why: avoid inflation and keep economic balance.
@@ -82,3 +82,5 @@
 - T-025 (courthouse v1) accepted: building (cost 150, key J), court sessions (fine 6, crime -5), curfew law (key U), crime tracking, save/load, UI label; smoke PASS.
 - T-026 (tech tree expansion) accepted: 20 techs across 5 groups; new effect getters for farm interval, housing/farm costs, restock, export prices, tavern/court income, research speed; smoke PASS.
 - T-027 (art pass and 2.5D presentation) accepted: 10 pixel-art sprites, grass background, 8 px sprite lift + shadow, camera 45-degree rotation with Q/E, fallback kept; Director approved art preview before push; smoke PASS.
+- T-028 (tutorial v2: guided objectives) accepted: five ordered objectives tracked by tutorial_step (place inn, earn income, build housing, employ residents, research a tech), auto-advance, TutorialHint label shows current objective text, tutorial_step saved/loaded (default 0 for old saves), no new keys; smoke PASS.
+- Retro: worked - goals map to existing methods (get_building_count, get_housing_count, get_employed_count, researched), so the diff stayed small; friction - smoke state had existing inns and housings and the grid height is 16, so the tutorial test removes and restores them on free cells below y=15; proposal - none.

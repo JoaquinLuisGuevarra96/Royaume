@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: T-028 tutorial v2: guided objectives (active). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025), full tech tree (T-026), art pass and 2.5D presentation (T-027). Next: remaining Phase 12 items (audio, performance, packaging).
+Current: none (T-028 accepted). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025), full tech tree (T-026), art pass and 2.5D presentation (T-027), tutorial v2 guided objectives (T-028). Next: plan future features (no building); remaining Phase 12 items are audio, performance pass, and Windows packaging.
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -165,3 +165,7 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 5. test(smoke): add tutorial objectives checks
 6. docs(systems): describe guided tutorial objectives
 7. docs(state): close T-028 session
+
+## Carry-forward (written at session close)
+- T-028 accepted: guided tutorial objectives. Five ordered objectives (place inn, earn income, build housing, employ residents, research tech) tracked by tutorial_step; auto-advance; TutorialHint label shows get_tutorial_text(); save/load with default 0 for old saves; no new keys. Smoke PASS.
+- Next: plan future features (no building). Remaining Phase 12: audio, performance pass, Windows packaging.
