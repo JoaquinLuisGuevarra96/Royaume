@@ -20,6 +20,7 @@
 - Phase 9 session: tech tree expansion (feat/tech-tree-expansion). MINOR. Full 20-tech tree with real effects on present features and goods; smoke checks.
 - Phase 12 session: art pass and 2.5D presentation (feat/art-pass-2-5d). MINOR. Pixel-art sprites, sprite lift/shadow, Q/E camera rotation; smoke checks.
 - Phase 12 session: tutorial v2 guided objectives (feat/tutorial-objectives). MINOR. Five ordered objectives tracked by tutorial_step, hint label text, save/load, smoke checks.
+- Phase 4/5 slice: town interconnection model (feat/town-interconnection). MINOR. One good registry, one capped town stock, one generic business tick, farm grain and a brewery (build menu, cost 140); inn and tavern serve from the town stock; save/load and migration.
 
 ## Next agenda
 - Next session: plan future features (no building). Choose the next item from the Future agenda.
@@ -41,7 +42,7 @@
 - 8-directional or omni-directional movement for NPCs. (user proposal, T-004 session) — delivered: T-021 (8-direction capability); spawning stays on the main road (T-023).
 - Developer features: debug mode, dashboard, god mode. (user proposal, T-004 session) — delivered: T-020 (debug mode, dashboard, god mode).
 - Done (PR #15): Cover UI key handlers in the smoke test. The smoke test now sends real key events for B and T and presses a Research button. Closes F-007 and F-010.
-- Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows.
+- Build menu for buildings: a left panel listing buildings (inn, tavern, zones) instead of single keys. (future plan) Why: easier placement as the building list grows. Director direction (2026-12-19): in a future UI pass the build menu becomes the main way to place buildings, zones and other actions, not keys. T-030 adds the brewery to the menu only; existing keys stay until that pass.
 - Onboarding / tutorial: deferred to a later, playable version. (future plan) Why: first-run hints help only once the core loop is playable; revisit after worker assignment, alerts, and resident growth land. — delivered: tutorial hints (T-018) and guided objectives (T-028).
 - Production chains (deferred): (a) farms can sell produce into market stock for caravans and merchants; (b) taverns get a small bonus when farm stock is above zero. (future plan) Why: connect farms to trade and taverns once production chains are designed; keep v1 aggregate stock simple.
 - Residency v2 (future): comprehensive residency process in a courthouse (or town hall), bound to historical research. Replaces the v1 inn-visit + fee process. (future plan) Why: more historically grounded and gives a dedicated building a role.

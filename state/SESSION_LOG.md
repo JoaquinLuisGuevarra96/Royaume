@@ -136,3 +136,5 @@
 | 132 | 2026-12-19T09:15:00Z | T-028 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without script errors. |
 | 133 | 2026-12-19T09:15:00Z | T-028 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
 | 134 | 2026-12-19T09:15:00Z | T-028 | [8] | FINALIZE | Task accepted. Tutorial v2 guided objectives: five ordered objectives, auto-advance, TutorialHint label text, save/load (default 0 for old saves); smoke PASS. Retro: worked - goals map to existing helper methods, small diff; friction - smoke state had existing inns/housings and the grid height is 16, so the test removes and restores them on free cells; proposal - none. |
+| 135 | 2026-12-19T15:00:00Z | - | [0] | AGENDA_ACCEPTED | Town interconnection model v1 (Phase 4/5). T-030. MINOR. Branch feat/town-interconnection. Build menu becomes the main placement way in a future UI pass (Director direction). |
+| 136 | 2026-12-19T15:00:00Z | T-030 | [2] | CO_SIGN | Director co-signed contract T-030 v1 (chat instruction). Task active. |
