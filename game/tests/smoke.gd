@@ -1267,6 +1267,34 @@ func _init():
 		if instance.toggle_curfew():
 			failures.append("toggle_curfew allowed without a courthouse")
 
+	# Behavior: art pass and 2.5D camera (T-027).
+	if grid != null:
+		if grid.get("tex_inn") == null:
+			failures.append("inn sprite not loaded")
+		if grid.get("tex_courthouse") == null:
+			failures.append("courthouse sprite not loaded")
+		if grid.get("tex_counting_house") == null:
+			failures.append("counting house sprite not loaded")
+		if grid.get("tex_grass") == null:
+			failures.append("grass sprite not loaded")
+	var cam = instance.get_node_or_null("Camera2D")
+	if cam != null and cam.has_method("_unhandled_input"):
+		var rot_before: float = cam.rotation
+		var key_q := InputEventKey.new()
+		key_q.keycode = KEY_Q
+		key_q.pressed = true
+		key_q.echo = false
+		cam._unhandled_input(key_q)
+		if absf(cam.rotation - (rot_before - PI / 4.0)) > 0.001:
+			failures.append("camera did not rotate with KEY_Q")
+		var key_e := InputEventKey.new()
+		key_e.keycode = KEY_E
+		key_e.pressed = true
+		key_e.echo = false
+		cam._unhandled_input(key_e)
+		if absf(cam.rotation - rot_before) > 0.001:
+			failures.append("camera did not rotate back with KEY_E")
+
 	# Behavior: omni-directional NPC movement (T-021) - 8 directions.
 	if passerbys != null and passerbys.has_method("spawn_one"):
 		var dp = passerbys.spawn_one()
