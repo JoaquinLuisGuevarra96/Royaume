@@ -1319,6 +1319,86 @@ func _init():
 				failures.append("main-road passerby direction is not East")
 			mp.queue_free()
 
+	# Behavior: tutorial v2 guided objectives (T-028).
+	if instance.has_method("check_tutorial_progress") and grid != null and grid.has_method("place_building"):
+		# Remove existing inns and housings so the five objectives start unmet.
+		var saved_buildings := {}
+		for c in grid.get_buildings().keys():
+			var bt: String = str(grid.get_buildings()[c])
+			if bt == "inn" or bt == "housing":
+				saved_buildings[c] = bt
+				grid.remove_building(c)
+		var saved_income: int = instance.total_income
+		var saved_pop: int = instance.population
+		var saved_researched: Array = instance.researched.duplicate()
+		instance.tutorial_step = 0
+		instance.total_income = 0
+		instance.population = 0
+		instance.researched = []
+		instance.check_tutorial_progress()
+		if instance.tutorial_step != 0:
+			failures.append("tutorial advanced before placing an inn")
+		if instance.is_tutorial_complete():
+			failures.append("tutorial complete at start")
+		if not instance.get_tutorial_text().contains("inn"):
+			failures.append("tutorial first objective text missing inn")
+		var t_inn := Vector2i(2, 15)
+		grid.remove_building(t_inn)
+		if not grid.place_building(t_inn, "inn"):
+			failures.append("tutorial check: inn placement failed")
+		instance.check_tutorial_progress()
+		if instance.tutorial_step != 1:
+			failures.append("tutorial did not advance to earn income (got %d)" % instance.tutorial_step)
+		instance.total_income = 10
+		instance.check_tutorial_progress()
+		if instance.tutorial_step != 2:
+			failures.append("tutorial did not advance to build housing (got %d)" % instance.tutorial_step)
+		var t_house := Vector2i(3, 15)
+		grid.remove_building(t_house)
+		grid.place_building(t_house, "housing")
+		instance.check_tutorial_progress()
+		if instance.tutorial_step != 3:
+			failures.append("tutorial did not advance to employ residents (got %d)" % instance.tutorial_step)
+		instance.population = 1
+		instance.check_tutorial_progress()
+		if instance.tutorial_step != 4:
+			failures.append("tutorial did not advance to research a tech (got %d)" % instance.tutorial_step)
+		instance.researched.append("heavy_plow")
+		instance.check_tutorial_progress()
+		if not instance.is_tutorial_complete():
+			failures.append("tutorial did not complete after research")
+		if not instance.get_tutorial_text().contains("complete"):
+			failures.append("tutorial complete text missing")
+		# Tutorial hint label shows the current objective text.
+		var ui_tut = instance.get_node_or_null("UI")
+		if ui_tut != null and ui_tut.get("lbl_hint") != null:
+			instance.tutorial_step = 0
+			instance.total_income = 0
+			instance.population = 0
+			instance.researched = []
+			ui_tut._process(0.0)
+			if ui_tut.get("lbl_hint").text != instance.get_tutorial_text():
+				failures.append("TutorialHint label does not show get_tutorial_text()")
+		# save/load
+		instance.tutorial_step = 3
+		if instance.save_game():
+			instance.tutorial_step = 0
+			if not instance.load_game():
+				failures.append("load_game failed for tutorial check")
+			elif instance.tutorial_step != 3:
+				failures.append("tutorial_step did not persist across save/load")
+		else:
+			failures.append("save_game failed for tutorial check")
+		# cleanup and restore earlier state
+		grid.remove_building(t_inn)
+		grid.remove_building(t_house)
+		for c in saved_buildings.keys():
+			grid.place_building(c, saved_buildings[c])
+		instance.tutorial_step = 0
+		instance.total_income = saved_income
+		instance.population = saved_pop
+		instance.researched = saved_researched
+
 	if failures.size() > 0:
 		_fail(", ".join(failures))
 		return
