@@ -115,6 +115,16 @@ var time_sys: Node
 var audio_enabled: bool = true
 var audio_player: AudioStreamPlayer
 
+# Tutorial v2 (Phase 12, T-028): ordered guided objectives.
+const TUTORIAL_OBJECTIVES := [
+	{"id": "place_inn", "text": "Tutorial: place an inn (I) to attract passerbys."},
+	{"id": "earn_income", "text": "Tutorial: wait for passerbys to visit and earn income."},
+	{"id": "build_housing", "text": "Tutorial: build housing (H) for new residents."},
+	{"id": "employ_residents", "text": "Tutorial: employ residents at your businesses."},
+	{"id": "research_tech", "text": "Tutorial: open the tech panel (T) and research a tech."},
+]
+var tutorial_step: int = 0
+
 func _ready() -> void:
 	grid = get_node_or_null("GridMap")
 	time_sys = get_node_or_null("TimeSystem")
@@ -756,6 +766,34 @@ func get_techs() -> Dictionary:
 
 func is_researched(tech_id: String) -> bool:
 	return researched.has(tech_id)
+
+func _is_tutorial_objective_done(step: int) -> bool:
+	match step:
+		0:
+			return get_building_count("inn") > 0
+		1:
+			return total_income > 0
+		2:
+			return get_housing_count() > 0
+		3:
+			return get_employed_count() > 0
+		4:
+			return researched.size() > 0
+	return false
+
+func check_tutorial_progress() -> int:
+	while tutorial_step < TUTORIAL_OBJECTIVES.size() and _is_tutorial_objective_done(tutorial_step):
+		tutorial_step += 1
+	return tutorial_step
+
+func is_tutorial_complete() -> bool:
+	return check_tutorial_progress() >= TUTORIAL_OBJECTIVES.size()
+
+func get_tutorial_text() -> String:
+	var step: int = check_tutorial_progress()
+	if step >= TUTORIAL_OBJECTIVES.size():
+		return "Tutorial complete: your town is running. Keep growing!"
+	return str(TUTORIAL_OBJECTIVES[step].get("text", ""))
 
 func start_research(tech_id: String) -> bool:
 	if not TECHS.has(tech_id) or researched.has(tech_id) or current_research != "":
