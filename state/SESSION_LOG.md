@@ -140,3 +140,5 @@
 | 136 | 2026-12-19T15:00:00Z | T-030 | [2] | CO_SIGN | Director co-signed contract T-030 v1 (chat instruction). Task active. |
 | 137 | 2026-12-19T16:00:00Z | - | [0] | AGENDA_ACCEPTED | Build-menu UI pass v1 (Phase 12). T-031. MINOR. Branch feat/build-menu-ui. Build menu becomes the main placement and action path; keys stay as shortcuts. |
 | 138 | 2026-12-19T16:00:00Z | T-031 | [2] | CO_SIGN | Director co-signed contract T-031 v1 (chat instruction). Task active. |
+| 139 | 2026-12-19T16:30:00Z | T-031 | [6] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without script errors. |
+| 140 | 2026-12-19T16:30:00Z | T-031 | [8] | FINALIZE | Task accepted. Build menu now primary path for buildings, zones and actions; keys remain shortcuts; smoke PASS. Retro: worked - reusing existing button pattern kept diff small; friction - menu grew tall (height 620) and may need scrolling later; proposal - none. |
