@@ -284,23 +284,9 @@ func _process(_delta: float) -> void:
 		lbl_build.text = "Build: %s" % (bm if bm != "" else "none")
 	lbl_pop.text = "Population: %d" % _main.population
 	lbl_happy.text = "Happiness: %d" % int(_main.happiness)
-	# Tutorial hint (playability slice 1).
-	if lbl_hint != null and _main != null:
-		var g = _main._get_grid()
-		var buildings: Dictionary = {}
-		if g != null and g.has_method("get_buildings"):
-			buildings = g.get_buildings()
-		var has_inn: bool = buildings.values().has("inn")
-		var hint := ""
-		if not has_inn:
-			hint = "Tutorial: place an inn (I) to attract passerbys."
-		elif _main.population <= 0:
-			hint = "Tutorial: wait for passerbys to visit and earn money."
-		elif _main.get_unemployed_count() > 0:
-			hint = "Tutorial: build housing (H) and businesses to employ residents."
-		else:
-			hint = "Tutorial: research techs (T), build farms (G) and markets (M)."
-		lbl_hint.text = hint
+	# Tutorial hint: guided objectives (Phase 12, T-028).
+	if lbl_hint != null and _main != null and _main.has_method("get_tutorial_text"):
+		lbl_hint.text = _main.get_tutorial_text()
 	if lbl_sound != null and _main != null:
 		lbl_sound.text = "Sound: %s (K)" % ("on" if _main.audio_enabled else "off")
 	if lbl_trade != null and _main != null:

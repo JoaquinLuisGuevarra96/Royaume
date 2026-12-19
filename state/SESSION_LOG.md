@@ -131,3 +131,8 @@
 | 127 | 2026-12-18T22:10:00Z | T-027 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 12s without script errors. |
 | 128 | 2026-12-18T22:15:00Z | T-027 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. Director approved art preview before push. |
 | 129 | 2026-12-18T22:15:00Z | T-027 | [8] | FINALIZE | Task accepted. Art pass and 2.5D presentation: 10 pixel-art sprites, grass background, sprite lift/shadow, Q/E camera rotation, fallback kept; smoke PASS. Retro: worked - PIL preview sheet sped up art review; friction - sprite textures need Godot import before smoke loads them; proposal - none. |
+| 130 | 2026-12-19T09:00:00Z | - | [0] | AGENDA_ACCEPTED | Tutorial v2: guided objectives (Phase 12). T-028. MINOR. Branch feat/tutorial-objectives. |
+| 131 | 2026-12-19T09:00:00Z | T-028 | [2] | CO_SIGN | Director co-signed contract T-028 v1 (chat instruction). Task active. |
+| 132 | 2026-12-19T09:15:00Z | T-028 | [4] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without script errors. |
+| 133 | 2026-12-19T09:15:00Z | T-028 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. |
+| 134 | 2026-12-19T09:15:00Z | T-028 | [8] | FINALIZE | Task accepted. Tutorial v2 guided objectives: five ordered objectives, auto-advance, TutorialHint label text, save/load (default 0 for old saves); smoke PASS. Retro: worked - goals map to existing helper methods, small diff; friction - smoke state had existing inns/housings and the grid height is 16, so the test removes and restores them on free cells; proposal - none. |
