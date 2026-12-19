@@ -21,6 +21,7 @@
 - Phase 12 session: art pass and 2.5D presentation (feat/art-pass-2-5d). MINOR. Pixel-art sprites, sprite lift/shadow, Q/E camera rotation; smoke checks.
 - Phase 12 session: tutorial v2 guided objectives (feat/tutorial-objectives). MINOR. Five ordered objectives tracked by tutorial_step, hint label text, save/load, smoke checks.
 - Phase 4/5 slice: town interconnection model (feat/town-interconnection). MINOR. One good registry, one capped town stock, one generic business tick, farm grain and a brewery (build menu, cost 140); inn and tavern serve from the town stock; save/load and migration.
+- Phase 12 slice: build-menu UI pass (feat/build-menu-ui). MINOR. Build menu becomes the main way to place buildings, zones and other actions; keys stay as shortcuts; smoke and docs.
 
 ## Next agenda
 - Next session: plan future features (no building). Choose the next item from the Future agenda.

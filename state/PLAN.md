@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: T-030 town interconnection model v1 (controlled, development, depends T-028). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025), full tech tree (T-026), art pass and 2.5D presentation (T-027), tutorial v2 guided objectives (T-028). Now: one good registry, one capped town stock, one generic business tick, farm grain and a brewery (build menu, cost 140).
+Current: T-031 build-menu UI pass v1 (controlled, development, depends T-030). Shipped: T-030 town interconnection model v1 (one good registry, one capped town stock, one generic business tick, farm grain, brewery). Now: make the build menu the main way to place buildings, paint zones and trigger actions; keys stay as shortcuts.
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
