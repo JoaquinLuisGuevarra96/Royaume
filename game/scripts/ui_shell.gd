@@ -103,11 +103,17 @@ func _ready() -> void:
 	build_menu.name = "BuildMenu"
 	build_menu.offset_left = 8.0
 	build_menu.offset_top = 40.0
-	build_menu.offset_right = 170.0
+	build_menu.offset_right = 214.0
 	build_menu.offset_bottom = 680.0
 	add_child(build_menu)
+	# The menu has more rows than the panel height, so it scrolls inside the panel.
+	var build_scroll := ScrollContainer.new()
+	build_scroll.name = "BuildScroll"
+	build_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	build_menu.add_child(build_scroll)
 	var build_box := VBoxContainer.new()
-	build_menu.add_child(build_box)
+	build_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	build_scroll.add_child(build_box)
 	build_box.add_child(_make_label("Build"))
 	var build_items := [
 		["Inn (I)", "inn", _main.INN_COST],
@@ -245,7 +251,8 @@ func _ready() -> void:
 	lbl_hint.anchor_bottom = 1.0
 	lbl_hint.offset_top = -64.0
 	lbl_hint.offset_bottom = -32.0
-	lbl_hint.offset_left = 8.0
+	# Keep the hint clear of the build menu on the left.
+	lbl_hint.offset_left = 224.0
 	lbl_hint.custom_minimum_size = Vector2(700, 0)
 	add_child(lbl_hint)
 
