@@ -26,6 +26,17 @@ var direction := Vector2.RIGHT
 var grid: Node = null
 var time_sys: Node = null
 var _visited := false
+var tex: Texture2D = null
+
+func _ready() -> void:
+	if ResourceLoader.exists("res://assets/sprites/passerby.png"):
+		tex = load("res://assets/sprites/passerby.png")
+
+func _draw() -> void:
+	if tex != null:
+		draw_texture_rect(tex, Rect2(-16, -16, 32, 32), false)
+	else:
+		draw_rect(Rect2(-8, -8, 16, 16), Color(0.2, 0.4, 0.8))
 
 func set_direction(dir: Vector2) -> void:
 	if dir == Vector2.ZERO:

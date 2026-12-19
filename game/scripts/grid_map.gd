@@ -1,6 +1,9 @@
 extends Node2D
 
 const CELL_SIZE := 64
+const GRID_W := 24
+const GRID_H := 16
+const SPRITE_LIFT := 8.0
 
 var tex_inn: Texture2D
 var tex_tavern: Texture2D
@@ -8,6 +11,9 @@ var tex_market: Texture2D
 var tex_housing: Texture2D
 var tex_farm: Texture2D
 var tex_road: Texture2D
+var tex_counting_house: Texture2D
+var tex_courthouse: Texture2D
+var tex_grass: Texture2D
 
 func _ready() -> void:
 	if ResourceLoader.exists("res://assets/sprites/inn.png"):
@@ -22,14 +28,22 @@ func _ready() -> void:
 		tex_farm = load("res://assets/sprites/farm.png")
 	if ResourceLoader.exists("res://assets/sprites/road.png"):
 		tex_road = load("res://assets/sprites/road.png")
-const GRID_W := 24
-const GRID_H := 16
+	if ResourceLoader.exists("res://assets/sprites/counting_house.png"):
+		tex_counting_house = load("res://assets/sprites/counting_house.png")
+	if ResourceLoader.exists("res://assets/sprites/courthouse.png"):
+		tex_courthouse = load("res://assets/sprites/courthouse.png")
+	if ResourceLoader.exists("res://assets/sprites/grass.png"):
+		tex_grass = load("res://assets/sprites/grass.png")
 
 var placed: Dictionary = {}  # Vector2i -> Color
 var buildings: Dictionary = {}  # Vector2i -> String (building type)
 var zones: Dictionary = {}  # Vector2i -> String (zone type)
 
 func _draw() -> void:
+	if tex_grass != null:
+		draw_texture_rect(tex_grass, Rect2(0, 0, GRID_W * CELL_SIZE, GRID_H * CELL_SIZE), true)
+	else:
+		draw_rect(Rect2(0, 0, GRID_W * CELL_SIZE, GRID_H * CELL_SIZE), Color(0.42, 0.62, 0.32))
 	for x in range(GRID_W + 1):
 		draw_line(Vector2(x * CELL_SIZE, 0), Vector2(x * CELL_SIZE, GRID_H * CELL_SIZE), Color(0.25, 0.25, 0.25), 1.0)
 	for y in range(GRID_H + 1):
@@ -53,7 +67,10 @@ func _draw() -> void:
 			draw_rect(r, c)
 	for cell in buildings:
 		var btype: String = buildings[cell]
-		var r := Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE, CELL_SIZE, CELL_SIZE)
+		# 2.5D presentation: small shadow and sprite lift.
+		var shadow := Rect2(cell.x * CELL_SIZE + 8.0, cell.y * CELL_SIZE + CELL_SIZE - 10.0, CELL_SIZE - 16.0, 10.0)
+		draw_rect(shadow, Color(0.0, 0.0, 0.0, 0.25))
+		var r := Rect2(cell.x * CELL_SIZE, cell.y * CELL_SIZE - SPRITE_LIFT, CELL_SIZE, CELL_SIZE)
 		var tex: Texture2D = null
 		match btype:
 			"inn":
@@ -66,6 +83,10 @@ func _draw() -> void:
 				tex = tex_housing
 			"farm":
 				tex = tex_farm
+			"counting_house":
+				tex = tex_counting_house
+			"courthouse":
+				tex = tex_courthouse
 		if tex != null:
 			draw_texture_rect(tex, r, false)
 		else:
