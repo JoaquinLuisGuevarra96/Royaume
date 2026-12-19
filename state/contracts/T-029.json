@@ -1,0 +1,131 @@
+{
+  "id": "T-029",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Inn upgrade v1 (Phase 7): a town-wide inn level from 1 to 3. Upgrades are triggered from the build menu Actions section (no new key). Costs: 100 money for level 2 and 250 money for level 3. The upgrade needs at least one inn; with no inn it does nothing. Each level above 1 adds +3 money on a served inn visit, and +0.5 happiness per level on a fully served visit (ale and food from the town stock, per T-030). An unserved visit gets no upgrade bonus. get_income_per_visit stays base 10, or 15 with hospitality. The level is saved and loaded with a default of 1 for old saves and is clamped to 1 to 3. A label shows the current level and the next upgrade cost, and the button shows the max state at level 3. Smoke checks and docs.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 7 and docs/SYSTEMS.md sections 3, 4, 6, 10)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "state/contracts/T-030.json",
+    "state/contracts/T-031.json",
+    "docs/ROADMAP.md#phase-7-micro-sims-batch-2",
+    "docs/SYSTEMS.md#3-goods-and-town-stock",
+    "docs/SYSTEMS.md#4-buildings-and-micro-sims",
+    "docs/SYSTEMS.md#6-buildings-micro-sims",
+    "docs/SYSTEMS.md#10-user-interface",
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies",
+    "no new assets, scenes, autoloads or sprites",
+    "no new key: upgrades are triggered from the build menu Actions section",
+    "the upgrade needs at least one inn",
+    "upgrade costs are 100 money for level 2 and 250 money for level 3",
+    "each level above 1 adds 3 money on a served visit and 0.5 happiness per level on a fully served visit",
+    "inn level is town-wide and aggregate, like inn stock",
+    "income and happiness bonuses apply only on served visits; an unserved visit gets no bonus",
+    "inn visits consume town goods (ale and food) per the T-030 town stock model",
+    "get_income_per_visit stays base 10 without a tech and 15 with hospitality",
+    "preserve existing smoke test checks",
+    "preserve all existing gameplay, save/load, and tech behavior",
+    "old saves without inn_level load with level 1; loaded level is clamped to 1 to 3"
+  ],
+  "artifact_paths": [
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/tests/smoke.gd",
+    "docs/SYSTEMS.md",
+    "docs/ROADMAP.md"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "main.gd defines INN_MAX_LEVEL, INN_UPGRADE_COSTS, var inn_level, get_inn_level, get_inn_upgrade_cost, and upgrade_inn.",
+      "verify": "grep -q \"INN_MAX_LEVEL\" game/scripts/main.gd && grep -q \"INN_UPGRADE_COSTS\" game/scripts/main.gd && grep -q \"var inn_level\" game/scripts/main.gd && grep -q \"func get_inn_level\" game/scripts/main.gd && grep -q \"func get_inn_upgrade_cost\" game/scripts/main.gd && grep -q \"func upgrade_inn\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-2",
+      "statement": "upgrade_inn returns false with no inn, with too little money, or at max level; it spends the cost and raises inn_level on success.",
+      "verify": "grep -q \"func upgrade_inn\" game/scripts/main.gd && grep -q \"get_building_count(\\\"inn\\\")\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "Each level above 1 adds INN_LEVEL_INCOME (3) money on a served inn visit and INN_LEVEL_APPEAL (0.5) happiness per level on a fully served visit; an unserved visit gets no upgrade bonus. get_income_per_visit keeps base 10 and hospitality 15.",
+      "verify": "grep -q \"INN_LEVEL_INCOME\" game/scripts/main.gd && grep -q \"INN_LEVEL_APPEAL\" game/scripts/main.gd && grep -q \"func get_income_per_visit\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "The build menu Actions section in ui_shell.gd triggers upgrade_inn (no new key).",
+      "verify": "grep -q \"upgrade_inn\" game/scripts/main.gd && grep -q \"upgrade_inn\" game/scripts/ui_shell.gd"
+    },
+    {
+      "id": "AC-5",
+      "statement": "inn_level is saved and loaded; old saves default to level 1; the loaded value is clamped to 1 to 3.",
+      "verify": "grep -q '\"inn_level\": inn_level' game/scripts/main.gd && grep -q 'parsed.get(\"inn_level\", 1)' game/scripts/main.gd"
+    },
+    {
+      "id": "AC-6",
+      "statement": "ui_shell.gd adds an InnLevel label that shows the inn level and the next upgrade cost, and the upgrade button shows the max state at level 3.",
+      "verify": "grep -q \"InnLevel\" game/scripts/ui_shell.gd && grep -q \"get_inn_upgrade_cost\" game/scripts/ui_shell.gd && grep -q \"get_inn_level\" game/scripts/ui_shell.gd"
+    },
+    {
+      "id": "AC-7",
+      "statement": "The smoke test covers: default 1, no-inn guard, cost gate, upgrade to 2 and 3, served income bonus, unserved no bonus, max-level cap, and save/load.",
+      "verify": "grep -q \"upgrade_inn\" game/tests/smoke.gd && grep -q \"get_inn_level\" game/tests/smoke.gd && grep -q \"get_inn_upgrade_cost\" game/tests/smoke.gd && grep -q \"inn_level\" game/tests/smoke.gd"
+    },
+    {
+      "id": "AC-8",
+      "statement": "The headless smoke test passes.",
+      "verify": "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-9",
+      "statement": "docs/SYSTEMS.md describes the inn upgrade.",
+      "verify": "grep -qi \"inn upgrade\" docs/SYSTEMS.md"
+    },
+    {
+      "id": "AC-10",
+      "statement": "docs/ROADMAP.md Next Step names the inn upgrade.",
+      "verify": "grep -qi \"inn upgrade\" docs/ROADMAP.md"
+    }
+  ],
+  "out_of_scope": [
+    "per-inn levels and per-inn upgrade costs",
+    "inn rooms, lodging capacity, and resident capacity changes",
+    "new inn sprites or art levels",
+    "tavern upgrades",
+    "audio and music",
+    "performance pass",
+    "Windows packaging",
+    "per-resident tracking and demographics",
+    "new buildings, goods, techs, or laws",
+    "new keys"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a new Godot plugin",
+    "needs a new asset, scene or autoload",
+    "breaks existing smoke test checks",
+    "changes base income or hospitality income without a level"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-19T18:00:00Z",
+      "digest": "sha256:18d53a1200b5699e6796226a1d27ad65f75eb5862a9cf0ab702336682400be52"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-19T18:00:00Z",
+      "digest": "sha256:18d53a1200b5699e6796226a1d27ad65f75eb5862a9cf0ab702336682400be52"
+    }
+  ]
+}

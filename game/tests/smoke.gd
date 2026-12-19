@@ -1519,6 +1519,111 @@ func _init():
 		instance.population = saved_pop
 		instance.researched = saved_researched
 
+	# Behavior: inn upgrade (T-029).
+	if instance.has_method("upgrade_inn") and grid != null and grid.has_method("place_building"):
+		var saved_inns := {}
+		for c in grid.get_buildings().keys():
+			if str(grid.get_buildings()[c]) == "inn":
+				saved_inns[c] = "inn"
+				grid.remove_building(c)
+		var saved_money: int = instance.money
+		var saved_level: int = instance.get_inn_level()
+		var saved_goods: Dictionary = instance.town_goods.duplicate()
+		var saved_pop: int = instance.population
+		if instance.inn_level != 1:
+			failures.append("inn level default is not 1")
+		if instance.get_inn_upgrade_cost() != 100:
+			failures.append("inn upgrade cost at level 1 is not 100")
+		# no-inn guard
+		instance.money = 1000
+		if instance.upgrade_inn():
+			failures.append("inn upgraded with no inn")
+		if instance.get_inn_level() != 1:
+			failures.append("inn level changed with no inn")
+		var ucell := Vector2i(5, 15)
+		grid.remove_building(ucell)
+		if not grid.place_building(ucell, "inn"):
+			failures.append("inn upgrade check: inn placement failed")
+		else:
+			# cost gate
+			instance.money = 50
+			if instance.upgrade_inn():
+				failures.append("inn upgraded without enough money")
+			if instance.get_inn_level() != 1:
+				failures.append("inn level changed without enough money")
+			instance.money = 1000
+			var money_before: int = instance.money
+			if not instance.upgrade_inn():
+				failures.append("inn upgrade to level 2 failed")
+			elif instance.get_inn_level() != 2:
+				failures.append("inn level is not 2 after upgrade")
+			elif instance.money != money_before - 100:
+				failures.append("inn upgrade did not spend 100")
+			elif instance.get_inn_upgrade_cost() != 250:
+				failures.append("inn upgrade cost at level 2 is not 250")
+			if not instance.upgrade_inn():
+				failures.append("inn upgrade to level 3 failed")
+			elif instance.get_inn_level() != 3:
+				failures.append("inn level is not 3 after upgrade")
+			elif instance.money != money_before - 350:
+				failures.append("inn upgrades did not spend 350 in total")
+			elif instance.upgrade_inn():
+				failures.append("inn upgraded past max level")
+			# served visit at level 3: 10 base + 5 served bonus + 2 * 3 level bonus
+			instance.town_goods["ale"] = 5
+			instance.town_goods["food"] = 5
+			instance.population = instance.get_resident_capacity()
+			var mv_before: int = instance.money
+			var hv_before: float = instance.happiness
+			instance.on_passerby_visited()
+			if instance.money != mv_before + 21:
+				failures.append("served visit at level 3 paid %d, expected 21" % (instance.money - mv_before))
+			if not is_equal_approx(instance.happiness, min(hv_before + 2.0, 100.0)):
+				failures.append("fully served visit at level 3 did not add 2.0 happiness")
+			# unserved visit at level 3 gets base income only, no level bonus
+			instance.town_goods["ale"] = 0
+			instance.town_goods["food"] = 0
+			instance.town_goods["grain"] = 0
+			mv_before = instance.money
+			hv_before = instance.happiness
+			instance.on_passerby_visited()
+			if instance.money != mv_before + 10:
+				failures.append("unserved visit at level 3 paid extra")
+			if not is_equal_approx(instance.happiness, max(hv_before - 1.0, 0.0)):
+				failures.append("unserved visit at level 3 added happiness")
+			# UI: label shows the level; the button shows the max state at level 3
+			var ui_inn = instance.get_node_or_null("UI")
+			if ui_inn != null:
+				ui_inn._process(0.0)
+				var lbl_inn = ui_inn.find_child("InnLevel", true, false)
+				var btn_inn = ui_inn.find_child("InnUpgrade", true, false)
+				if lbl_inn == null or btn_inn == null:
+					failures.append("inn level label or upgrade button missing")
+				else:
+					if not lbl_inn.text.contains("3"):
+						failures.append("inn level label does not show level 3")
+					if btn_inn.text.find("max") < 0:
+						failures.append("inn upgrade button does not show max level")
+					if not btn_inn.disabled:
+						failures.append("inn upgrade button is not disabled at max level")
+			# save/load with the level
+			if instance.save_game():
+				instance.inn_level = 1
+				if not instance.load_game():
+					failures.append("load_game failed for inn level check")
+				elif instance.get_inn_level() != 3:
+					failures.append("inn level did not persist across save/load")
+			else:
+				failures.append("save_game failed for inn level check")
+		# cleanup and restore earlier state
+		grid.remove_building(ucell)
+		for c in saved_inns.keys():
+			grid.place_building(c, saved_inns[c])
+		instance.inn_level = saved_level
+		instance.money = saved_money
+		instance.town_goods = saved_goods
+		instance.population = saved_pop
+
 	if failures.size() > 0:
 		_fail(", ".join(failures))
 		return

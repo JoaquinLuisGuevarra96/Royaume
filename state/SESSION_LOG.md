@@ -142,3 +142,9 @@
 | 138 | 2026-12-19T16:00:00Z | T-031 | [2] | CO_SIGN | Director co-signed contract T-031 v1 (chat instruction). Task active. |
 | 139 | 2026-12-19T16:30:00Z | T-031 | [6] | TEST_PASS | All ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without script errors. |
 | 140 | 2026-12-19T16:30:00Z | T-031 | [8] | FINALIZE | Task accepted. Build menu now primary path for buildings, zones and actions; keys remain shortcuts; smoke PASS. Retro: worked - reusing existing button pattern kept diff small; friction - menu grew tall (height 620) and may need scrolling later; proposal - none. |
+| 141 | 2026-12-19T17:00:00Z | - | [0] | AGENDA_ACCEPTED | Inn upgrade v1 (Phase 7). T-029. MINOR. Branch feat/inn-upgrade. Town-wide inn level 1 to 3 from the build menu Actions section; costs 100 and 250; +3 money per level on a served visit; +0.5 happiness per level on a fully served visit. |
+| 142 | 2026-12-19T18:00:00Z | T-029 | [2] | CO_SIGN | Director co-signed contract T-029 v1 (digest sha256:18d53a1200b5699e6796226a1d27ad65f75eb5862a9cf0ab702336682400be52). Task active. |
+| 143 | 2026-12-19T19:00:00Z | T-029 | [4] | TEST_PASS | All 10 ACs pass; smoke SMOKE PASS exit 0; scene runs 8s without script errors. F-011 low note (menu height). |
+| 144 | 2026-12-19T19:00:00Z | T-029 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. F-011 note only. |
+| 145 | 2026-12-19T19:00:00Z | T-029 | [8] | FINALIZE | Task accepted. Inn upgrade v1: town-wide level 1 to 3, costs 100 and 250, served-visit bonus, build-menu label and button, level saved and clamped; smoke PASS. Retro: worked - the level bonus slotted into the existing served/unserved branches of on_passerby_visited; friction - the first smoke run used a wrong expected total (26 instead of 21) because the base visit is 10, not 15; proposal - none. |
+| 146 | 2026-12-19T19:00:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |

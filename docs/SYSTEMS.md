@@ -116,6 +116,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 
 ### v1 active buildings
 - Starting Inn: draws passerbys, sells ale and food, generates income. The first building.
+- Inn upgrade (T-029): the inn has one town-wide level, from 1 to 3. The build menu Actions section upgrades it for 100 money (level 2) and 250 money (level 3). Each level adds 3 money on a served visit and 0.5 happiness per level on a fully served visit (ale and food). An unserved visit gets no bonus. Base income stays 10, or 15 with hospitality. The upgrade needs at least one inn. The level is saved and clamped to 1 to 3.
 - Market: stalls for selling goods. Shows prices. Generates stall fees.
 - Farm: grows grain, raises livestock. Needs workers and land.
 - Tavern: sells ale and food. Higher appeal than inn. Needs ale supply.
@@ -186,6 +187,7 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Bottom: alerts and messages. Alert bar shows low food, low money, and unhappy residents.
 - Tutorial hint: short hints at the bottom guide the first run. Tutorial v2 (T-028) adds guided objectives: five ordered objectives (place an inn, earn income, build housing, employ residents, research a tech) tracked by tutorial_step in main.gd. The step auto-advances when the current objective is met, and when all five are done the hint says the tutorial is complete. The TutorialHint label shows the current objective text. tutorial_step is saved and loaded; old saves start at step 0. No new keys; objectives never block player actions.
 - Build menu: left panel is the primary way to place buildings, paint zones and trigger actions. It has Buildings, Zones and Actions sections; selecting an item sets build_mode or triggers the action. Keys stay as shortcuts. The brewery has no key.
+- Inn level (T-029): the Actions section has an InnLevel label (current level and the next upgrade cost) and an upgrade button. At level 3 the button shows the max state and is disabled.
 - Sound: toggle with K; simple SFX on building placement.
 - Art (art pass, T-027): pixel-art sprites in assets/sprites/ for inn, tavern, market, housing, farm, counting house, courthouse, road, grass, and passerbys; buildings draw with a small lift and shadow; colored-rectangle fallback stays when a sprite file is absent.
 - Minimap (maybe later).
