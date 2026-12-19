@@ -58,15 +58,13 @@ func _init():
 		if bm != null:
 			var zone_found: bool = false
 			var action_found: bool = false
-			for child in bm.get_children():
-				if child is VBoxContainer:
-					for c in child.get_children():
-						if c is Button:
-							var t: String = c.text
-							if t.find("zone_") >= 0 or t.find("Residential") >= 0 or t.find("Commercial") >= 0 or t.find("Farming") >= 0 or t.find("Clear") >= 0:
-								zone_found = true
-							if t.find("Restock") >= 0 or t.find("Sell") >= 0 or t.find("Curfew") >= 0 or t.find("Budget") >= 0 or t.find("Tech") >= 0:
-								action_found = true
+			# The rows sit inside a ScrollContainer, so walk the buttons recursively.
+			for c in bm.find_children("*", "Button", true, false):
+				var t: String = c.text
+				if t.find("zone_") >= 0 or t.find("Residential") >= 0 or t.find("Commercial") >= 0 or t.find("Farming") >= 0 or t.find("Clear") >= 0:
+					zone_found = true
+				if t.find("Restock") >= 0 or t.find("Sell") >= 0 or t.find("Curfew") >= 0 or t.find("Budget") >= 0 or t.find("Tech") >= 0:
+					action_found = true
 			if not zone_found:
 				failures.append("build menu missing zone entries")
 			if not action_found:
