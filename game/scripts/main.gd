@@ -9,6 +9,7 @@ var autosave_timer: float = 0.0
 var money: int = 100
 var population: int = 0
 var happiness: float = 50.0
+var inn_level: int = 1
 
 var build_mode: String = ""
 var total_income: int = 0
@@ -46,6 +47,12 @@ const RESTOCK_COST := 20
 const RESTOCK_AMOUNT := 5
 const SERVED_BONUS := 5
 const TAVERN_FARM_BONUS := 2
+
+# Inn upgrade (T-029): one town-wide inn level, 1 to 3.
+const INN_MAX_LEVEL := 3
+const INN_UPGRADE_COSTS := {2: 100, 3: 250}
+const INN_LEVEL_INCOME := 3
+const INN_LEVEL_APPEAL := 0.5
 
 # Town interconnection (T-030): one good registry and one capped town stock.
 const GOOD_STOCK_CAP := 40
@@ -297,6 +304,28 @@ func get_income_per_visit() -> int:
 	if is_researched("hospitality"):
 		return 15
 	return 10
+
+# Inn upgrade (T-029). The upgrade needs at least one inn in the town.
+func get_inn_level() -> int:
+	return inn_level
+
+func get_inn_upgrade_cost() -> int:
+	return int(INN_UPGRADE_COSTS.get(inn_level + 1, 0))
+
+func upgrade_inn() -> bool:
+	if get_building_count("inn") == 0:
+		return false
+	if inn_level >= INN_MAX_LEVEL:
+		return false
+	var cost: int = get_inn_upgrade_cost()
+	if not god_mode:
+		if money < cost:
+			return false
+		money -= cost
+		total_expenses += cost
+	inn_level += 1
+	play_sfx("build")
+	return true
 
 func get_inn_cost() -> int:
 	if is_researched("frugal_construction"):
@@ -805,6 +834,8 @@ func on_tavern_visited() -> void:
 
 func on_passerby_visited() -> void:
 	var gain: int = get_income_per_visit()
+	# The inn level bonus applies only to a served visit (ale or food).
+	var level_bonus: int = (inn_level - 1) * INN_LEVEL_INCOME
 	var had_both: bool = get_good_stock("ale") > 0 and get_good_stock("food") > 0
 	var had_one: bool = (get_good_stock("ale") > 0) != (get_good_stock("food") > 0)
 	var had_none: bool = get_good_stock("ale") <= 0 and get_good_stock("food") <= 0
@@ -812,14 +843,16 @@ func on_passerby_visited() -> void:
 		take_good("ale", 1)
 		take_good("food", 1)
 		gain += SERVED_BONUS
+		gain += level_bonus
 	elif had_one:
 		if get_good_stock("ale") > 0:
 			take_good("ale", 1)
 		else:
 			take_good("food", 1)
 		gain += 2
+		gain += level_bonus
 	if had_both:
-		happiness = min(happiness + 1.0, 100.0)
+		happiness = min(happiness + 1.0 + (inn_level - 1) * INN_LEVEL_APPEAL, 100.0)
 	elif had_none:
 		happiness = max(happiness - 1.0, 0.0)
 	money += gain
@@ -1036,6 +1069,7 @@ func save_game(slot: int = -1) -> bool:
 		"market_day_active": market_day_active,
 		"last_market_day": last_market_day,
 		"tutorial_step": tutorial_step,
+		"inn_level": inn_level,
 	}
 	var f := FileAccess.open(_save_path(slot), FileAccess.WRITE)
 	if f == null:
@@ -1108,6 +1142,8 @@ func load_game(slot: int = -1) -> bool:
 	last_market_day = int(parsed.get("last_market_day", last_market_day))
 	# Old saves without tutorial_step load at step 0.
 	tutorial_step = int(parsed.get("tutorial_step", 0))
+	# Old saves without inn_level load at level 1; the loaded level is clamped.
+	inn_level = clampi(int(parsed.get("inn_level", 1)), 1, INN_MAX_LEVEL)
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))
