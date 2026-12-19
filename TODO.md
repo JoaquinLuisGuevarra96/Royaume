@@ -25,10 +25,10 @@
 - Phase 7 slice: inn upgrade (feat/inn-upgrade). MINOR. Town-wide inn level 1 to 3; upgrade from build menu Actions (costs 100 and 250); +3 money per level on a served visit; +0.5 happiness per level on a fully served visit; level saved and clamped 1 to 3.
 
 ## Next agenda
-- Next session: art pass and 2.5D is done; remaining Phase 12 items are audio, performance pass and Windows packaging. Choose the next item after the inn upgrade.
+- Next session: choose the next item from the Future agenda. Remaining Phase 12 items are audio, performance pass and Windows packaging.
 
 ## Future agenda
-- Inn upgrade: more rooms/appeal for the inn. (Roadmap Phase 7.)
+- Inn rework v2: more rooms, lodging capacity, and appeal details for the inn. (Roadmap Phase 7; the level upgrade shipped as T-029.)
 - Inn rework: comprehensive inn changes. (future plan.)
 - Per-resident tracking and demographics. (Roadmap Phase 6 depth.)
 
@@ -87,3 +87,5 @@
 - T-027 (art pass and 2.5D presentation) accepted: 10 pixel-art sprites, grass background, 8 px sprite lift + shadow, camera 45-degree rotation with Q/E, fallback kept; Director approved art preview before push; smoke PASS.
 - T-028 (tutorial v2: guided objectives) accepted: five ordered objectives tracked by tutorial_step (place inn, earn income, build housing, employ residents, research a tech), auto-advance, TutorialHint label shows current objective text, tutorial_step saved/loaded (default 0 for old saves), no new keys; smoke PASS.
 - Retro: worked - goals map to existing methods (get_building_count, get_housing_count, get_employed_count, researched), so the diff stayed small; friction - smoke state had existing inns and housings and the grid height is 16, so the tutorial test removes and restores them on free cells below y=15; proposal - none.
+- T-029 (inn upgrade v1) accepted: town-wide inn level 1 to 3 from the build menu Actions section; costs 100 and 250; +3 money per level on a served visit; +0.5 happiness per level on a fully served visit; base income stays 10 or 15 with hospitality; level saved, default 1, clamped to 1 to 3; smoke PASS. Low finding F-011 noted (menu height).
+- Retro: worked - the level bonus slotted into the existing served and unserved branches of the visit handler; friction - the first smoke run expected 26 money for a fully served visit at level 3 and got 21, because the base visit is 10, not 15; the test, not the code, was wrong; proposal - none.

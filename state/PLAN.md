@@ -189,3 +189,8 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 6. test(smoke): add inn upgrade checks
 7. docs(systems): describe the inn upgrade
 8. docs(state): close T-029 session
+
+## Carry-forward (written at session close)
+- T-029 accepted: inn upgrade v1. Town-wide inn level 1 to 3; upgrade from the build menu Actions section, costs 100 (level 2) and 250 (level 3), needs at least one inn; +3 money per level on a served visit; +0.5 happiness per level on a fully served visit; unserved visit gets no bonus; base income stays 10, or 15 with hospitality; level saved with default 1 and clamped to 1 to 3. Smoke PASS.
+- Open tasks: none. Blockers: none.
+- Next smallest step: choose the next item from the TODO.md Future agenda. Remaining Phase 12 items: audio, performance pass, Windows packaging.

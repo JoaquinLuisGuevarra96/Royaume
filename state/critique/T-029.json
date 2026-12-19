@@ -1,0 +1,19 @@
+{
+  "task_id": "T-029",
+  "contract_digest": "sha256:18d53a1200b5699e6796226a1d27ad65f75eb5862a9cf0ab702336682400be52",
+  "reviewer": {"agent": "reviewer-session", "authored": [], "fresh_context": false},
+  "attempts": [
+    {"target": "AC-8", "method": "run headless smoke", "result": "SMOKE PASS, exit 0"},
+    {"target": "AC-3", "method": "read on_passerby_visited and compute a fully served visit at level 3 by hand", "result": "10 base + 5 served + 2*3 = 21 money, +1.0 + 1.0 happiness; matches the smoke expectation"},
+    {"target": "AC-5", "method": "read the load path", "result": "parsed.get(\"inn_level\", 1) then clampi(1, 3); old saves load level 1"},
+    {"target": "AC-6", "method": "run the scene for 8s and read _process text updates", "result": "no script errors at exit"}
+  ],
+  "findings": [
+    {
+      "id": "F-011",
+      "severity": "low",
+      "statement": "The Actions section is taller now (menu ends at 680 px). A small window or a large font scale could push the last buttons below the panel edge.",
+      "adjudication": "note only; the viewport is 720 px and the menu fits. A scrolling container is a future UI task."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "task_id": "T-029",
+  "contract_version": 1,
+  "contract_digest": "sha256:18d53a1200b5699e6796226a1d27ad65f75eb5862a9cf0ab702336682400be52",
+  "builder": {"agent": "builder-session", "fresh_context": false},
+  "artifacts_changed": [
+    {"path": "game/scripts/main.gd", "digest": "sha256:268bf827b3b1cf3a57fd1fa4f26d3549afb8e6774ddc9a577813741a8326d2c8", "lines": "+37/-1"},
+    {"path": "game/scripts/ui_shell.gd", "digest": "sha256:7334c7c0322f9d701b17029141ea9d1b88ec43c63775eebf1607b712a9d0e5fc", "lines": "+27/-1"},
+    {"path": "game/tests/smoke.gd", "digest": "sha256:02fe55935d6e1edd26e83f851903c6ee2be0ed58f3830832d8be3d480518f9a5", "lines": "+105/-0"},
+    {"path": "docs/SYSTEMS.md", "digest": "sha256:ea00cffebc4f57982bef994f9d59e037922a3d6466bb5bbc41bde468b4b5a47d", "lines": "+2/-0"},
+    {"path": "docs/ROADMAP.md", "digest": "sha256:cbc99aa4624c523fe95cd31fd82341714f4b9da1e78391ff9606f3f5bcba94c2", "lines": "+1/-1"}
+  ],
+  "criteria_results": [
+    {"id": "AC-1", "status": "pass", "evidence": "grep INN_MAX_LEVEL, INN_UPGRADE_COSTS, var inn_level, get_inn_level, get_inn_upgrade_cost, upgrade_inn in main.gd: present"},
+    {"id": "AC-2", "status": "pass", "evidence": "upgrade_inn returns false with no inn, at max level and below cost; spends the cost and raises the level on success; smoke checks all three gates"},
+    {"id": "AC-3", "status": "pass", "evidence": "smoke: served visit at level 3 pays 21 (10 base + 5 served + 2*3 level); fully served visit adds 2.0 happiness; unserved visit at level 3 pays 10 and loses 1.0 happiness; get_income_per_visit stays 10/15"},
+    {"id": "AC-4", "status": "pass", "evidence": "ui_shell.gd Actions section calls _main.upgrade_inn(); grep upgrade_inn in both files"},
+    {"id": "AC-5", "status": "pass", "evidence": "smoke: inn_level 3 saved, set to 1, loaded back as 3; load uses parsed.get(\"inn_level\", 1) and clampi(1, INN_MAX_LEVEL)"},
+    {"id": "AC-6", "status": "pass", "evidence": "smoke finds label InnLevel showing level 3 and button InnUpgrade reading a max state and disabled"},
+    {"id": "AC-7", "status": "pass", "evidence": "smoke covers default, no-inn guard, cost gate, levels 2 and 3, max cap, served and unserved visits, max button and save/load"},
+    {"id": "AC-8", "status": "pass", "evidence": "headless smoke: SMOKE PASS, exit 0"},
+    {"id": "AC-9", "status": "pass", "evidence": "SYSTEMS.md section 6 describes the inn upgrade; section 10 describes the label and button"},
+    {"id": "AC-10", "status": "pass", "evidence": "ROADMAP.md Next Step names the inn upgrade"}
+  ],
+  "deviations": [
+    "the upgrade button is disabled when money is below the cost; the contract only asks for the max state at level 3",
+    "god mode makes the upgrade free, the same as building placement"
+  ],
+  "gaps": [],
+  "risks": ["review ran same-context", "the label and button were checked by text only; no one looked at the game window"],
+  "stop_condition_hit": null,
+  "confidence": "high"
+}
