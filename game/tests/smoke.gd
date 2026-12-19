@@ -196,7 +196,7 @@ func _init():
 	# Behavior: resource alerts show in the alert bar.
 	var ui_node = instance.get_node_or_null("UI")
 	if ui_node != null and ui_node.has_method("get_alert_text"):
-		instance.inn_food_stock = 0
+		instance.town_goods = {"grain": 0, "ale": 0, "food": 0, "ore": 0, "tools": 0}
 		instance.money = 5
 		instance.happiness = 20.0
 		await process_frame
@@ -208,16 +208,16 @@ func _init():
 		if not atext.contains("Unhappy residents"):
 			failures.append("unhappy alert missing")
 		# resolved state clears alerts
-		instance.inn_food_stock = 5
+		instance.town_goods["food"] = 5
 		instance.money = 100
 		instance.happiness = 80.0
-		instance.inn_ale_stock = 0
+		instance.town_goods["ale"] = 0
 		await process_frame
 		var atext2: String = ui_node.get_alert_text()
 		if not atext2.contains("none"):
 			failures.append("alerts did not clear (got: %s)" % atext2)
 		# restore defaults so later checks are unaffected
-		instance.inn_food_stock = 0
+		instance.town_goods["food"] = 0
 
 	# Behavior: time advances (direct _process, deterministic).
 	if ts != null:
@@ -524,14 +524,14 @@ func _init():
 	# Behavior: inn goods and stock (T-012).
 	if instance.has_method("restock_inn"):
 		instance.money = 500
-		instance.inn_ale_stock = 0
-		instance.inn_food_stock = 0
+		instance.town_goods["ale"] = 0
+		instance.town_goods["food"] = 0
 		var stock_pre_money: int = instance.money
 		if not instance.restock_inn():
 			failures.append("restock_inn failed with enough money")
 		elif instance.money != stock_pre_money - 20:
 			failures.append("restock cost not deducted (20)")
-		elif instance.inn_ale_stock != 5 or instance.inn_food_stock != 5:
+		elif instance.get_good_stock("ale") != 5 or instance.get_good_stock("food") != 5:
 			failures.append("restock did not add 5 to each stock")
 		instance.money = 0
 		if instance.restock_inn():
@@ -541,8 +541,8 @@ func _init():
 		if grid != null and grid.has_method("place_building"):
 			var scell := Vector2i(20, 8)
 			grid.place_building(scell, "inn")
-			instance.inn_ale_stock = 1
-			instance.inn_food_stock = 1
+			instance.town_goods["ale"] = 1
+			instance.town_goods["food"] = 1
 			var m_before: int = instance.money
 			var pb = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
 			if pb != null:
@@ -553,11 +553,11 @@ func _init():
 				var expected: int = instance.get_income_per_visit() + 5
 				if instance.money != m_before + expected:
 					failures.append("stocked visit did not grant bonus (expected %d)" % expected)
-				if instance.inn_ale_stock != 0 or instance.inn_food_stock != 0:
+				if instance.get_good_stock("ale") != 0 or instance.get_good_stock("food") != 0:
 					failures.append("stock not consumed on visit")
 		# visit without stock grants base only
-		instance.inn_ale_stock = 0
-		instance.inn_food_stock = 0
+		instance.town_goods["ale"] = 0
+		instance.town_goods["food"] = 0
 		var m_before2: int = instance.money
 		if grid != null:
 			var scell2 := Vector2i(21, 8)
@@ -571,19 +571,19 @@ func _init():
 				if instance.money != m_before2 + instance.get_income_per_visit():
 					failures.append("unstocked visit did not grant base income only")
 		# save/load stock
-		instance.inn_ale_stock = 3
-		instance.inn_food_stock = 4
+		instance.town_goods["ale"] = 3
+		instance.town_goods["food"] = 4
 		if instance.save_game():
-			instance.inn_ale_stock = 0
-			instance.inn_food_stock = 0
+			instance.town_goods["ale"] = 0
+			instance.town_goods["food"] = 0
 			if not instance.load_game():
 				failures.append("load_game failed for stock check")
-			elif instance.inn_ale_stock != 3 or instance.inn_food_stock != 4:
+			elif instance.get_good_stock("ale") != 3 or instance.get_good_stock("food") != 4:
 				failures.append("stock did not persist across save/load")
 		else:
 			failures.append("save_game failed for stock check")
-		instance.inn_ale_stock = 0
-		instance.inn_food_stock = 0
+		instance.town_goods["ale"] = 0
+		instance.town_goods["food"] = 0
 	else:
 		failures.append("restock_inn missing")
 
@@ -596,8 +596,8 @@ func _init():
 			if not grid.is_tavern_at(tcell):
 				failures.append("tavern not tracked")
 			instance.money = 500
-			instance.inn_ale_stock = 0
-			instance.inn_food_stock = 0
+			instance.town_goods["ale"] = 0
+			instance.town_goods["food"] = 0
 			var tm_before: int = instance.money
 			var tp = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
 			if tp != null:
@@ -609,8 +609,8 @@ func _init():
 				if instance.money != tm_before + expected_t:
 					failures.append("tavern visit did not grant income (expected %d)" % expected_t)
 			# stocked tavern visit grants bonus
-			instance.inn_ale_stock = 1
-			instance.inn_food_stock = 1
+			instance.town_goods["ale"] = 1
+			instance.town_goods["food"] = 1
 			var tm_before2: int = instance.money
 			var tp2 = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
 			if tp2 != null:
@@ -649,20 +649,20 @@ func _init():
 					failures.append("market visit did not grant income")
 		# buy/sell methods
 		instance.market_ale_stock = 3
-		instance.inn_ale_stock = 0
+		instance.town_goods["ale"] = 0
 		instance.money = 100
 		if not instance.buy_ale(1):
 			failures.append("buy_ale failed")
 		else:
-			if instance.inn_ale_stock != 1 or instance.market_ale_stock != 2:
+			if instance.get_good_stock("ale") != 1 or instance.market_ale_stock != 2:
 				failures.append("buy_ale did not move stock")
-		instance.inn_ale_stock = 1
+		instance.town_goods["ale"] = 1
 		instance.market_ale_stock = 0
 		instance.money = 0
 		if not instance.sell_ale(1):
 			failures.append("sell_ale failed")
 		else:
-			if instance.inn_ale_stock != 0 or instance.market_ale_stock != 1:
+			if instance.get_good_stock("ale") != 0 or instance.market_ale_stock != 1:
 				failures.append("sell_ale did not move stock")
 		# caravan supply: advance timer
 		instance.market_ale_stock = 0
@@ -698,8 +698,8 @@ func _init():
 			failures.append("unemployed count wrong (expected 0)")
 		# consumption timer
 		instance.population = 4
-		instance.inn_ale_stock = 10
-		instance.inn_food_stock = 10
+		instance.town_goods["ale"] = 10
+		instance.town_goods["food"] = 10
 		instance.happiness = 50.0
 		instance.money = 0
 		instance.consumption_timer = 59.0
@@ -708,7 +708,7 @@ func _init():
 			time_sys.paused = false
 			time_sys.speed = 1.0
 		instance._process(2.0)
-		if instance.inn_ale_stock >= 10 or instance.inn_food_stock >= 10:
+		if instance.get_good_stock("ale") >= 10 or instance.get_good_stock("food") >= 10:
 			failures.append("consumption did not drain stock")
 
 	# Behavior: farm building (T-017).
@@ -734,28 +734,133 @@ func _init():
 			var fcell3 := Vector2i(24, 8)
 			if instance.try_place_building(fcell3, "farm"):
 				failures.append("farm placed without money")
-		# production timer
-		instance.farm_stocks.clear()
-		instance.farm_timer = 59.0
+		# production timer: the farm now runs on the generic business tick.
+		instance.town_goods["grain"] = 0
+		instance.population = 0
+		instance.consumption_timer = 0.0
+		instance.business_timers.clear()
+		instance.business_timers[fcell] = instance.get_farm_interval() - 1.0
+		instance.business_timers[Vector2i(17, 8)] = instance.get_farm_interval() - 1.0
 		var time_sys = instance._get_time() if instance.has_method("_get_time") else null
 		if time_sys != null:
 			time_sys.paused = false
 			time_sys.speed = 1.0
 		instance._process(2.0)
 		if instance.get_farm_stock_total() < 5:
-			failures.append("farm did not produce stock (expected >=5)")
-		# save/load farm_stocks
-		instance.farm_stocks.clear()
-		instance.farm_stocks[Vector2i(15, 8)] = 7
+			failures.append("farm did not produce grain through the generic tick")
+		# save/load grain into town_goods
+		instance.town_goods["grain"] = 7
 		if instance.save_game():
-			instance.farm_stocks.clear()
+			instance.town_goods["grain"] = 0
 			if not instance.load_game():
 				failures.append("load_game failed for farm stock check")
 			elif instance.get_farm_stock_total() != 7:
-				failures.append("farm_stock did not persist across save/load")
+				failures.append("grain did not persist across save/load")
 		else:
 			failures.append("save_game failed for farm stock check")
-		instance.farm_stocks.clear()
+		instance.town_goods["grain"] = 0
+
+	# Behavior: town interconnection model (T-030): registry, cap, generic tick, brewery, save/load.
+	if instance.has_method("get_good_stock") and instance.has_method("add_good") and instance.has_method("take_good"):
+		for good in ["grain", "ale", "food", "ore", "tools"]:
+			if not instance.GOODS.has(good):
+				failures.append("goods registry missing %s" % good)
+		if not instance.GOODS["grain"].has("name") or not instance.GOODS["grain"].has("price") or not instance.GOODS["grain"].has("category"):
+			failures.append("good definition incomplete")
+		instance.town_goods["grain"] = 0
+		if instance.add_good("grain", 5) != 5 or instance.get_good_stock("grain") != 5:
+			failures.append("add_good did not add 5 grain")
+		if instance.add_good("grain", 100) != instance.GOOD_STOCK_CAP - 5:
+			failures.append("add_good did not stop at the stock cap")
+		if instance.get_good_stock("grain") != instance.GOOD_STOCK_CAP:
+			failures.append("good stock above the cap")
+		if instance.take_good("grain", 100) != instance.GOOD_STOCK_CAP or instance.get_good_stock("grain") != 0:
+			failures.append("take_good did not stop at 0")
+		if instance.take_good("grain", 1) != 0 or instance.get_good_stock("grain") != 0:
+			failures.append("take_good moved stock below 0")
+		if instance.get_business_def("farm").is_empty() or instance.get_business_def("brewery").is_empty():
+			failures.append("business defs missing farm or brewery")
+		if not instance.get_business_def("inn").is_empty():
+			failures.append("undefined business type returned a definition")
+		var bcell := Vector2i(10, 10)
+		var gcell_b := Vector2i(11, 10)
+		grid.remove_building(bcell)
+		grid.remove_building(gcell_b)
+		if grid.place_building(bcell, "brewery"):
+			instance.population = 0
+			instance.consumption_timer = 0.0
+			instance.town_goods["grain"] = 3
+			instance.town_goods["ale"] = 0
+			instance.money = 100
+			instance.business_timers.clear()
+			instance.business_timers[bcell] = instance.BREWERY_INTERVAL - 1.0
+			var bexp_before: int = instance.total_expenses
+			var time_sys_b = instance._get_time()
+			if time_sys_b != null:
+				time_sys_b.set_paused(false)
+				time_sys_b.set_speed(1.0)
+			instance._process(2.0)
+			if instance.get_good_stock("ale") != 1:
+				failures.append("brewery did not turn 3 grain into 1 ale (got %d)" % instance.get_good_stock("ale"))
+			if instance.get_good_stock("grain") != 0:
+				failures.append("brewery did not take 3 grain")
+			if instance.money != 100 - instance.BREWERY_UPKEEP:
+				failures.append("brewery did not pay upkeep")
+			if instance.total_expenses != bexp_before + instance.BREWERY_UPKEEP:
+				failures.append("brewery upkeep not booked as an expense")
+			# No grain: no ale, no upkeep.
+			var ale_before: int = instance.get_good_stock("ale")
+			var money_before_b: int = instance.money
+			instance.business_timers[bcell] = instance.BREWERY_INTERVAL - 1.0
+			instance._process(2.0)
+			if instance.get_good_stock("ale") != ale_before:
+				failures.append("brewery produced without grain")
+			if instance.money != money_before_b:
+				failures.append("brewery paid upkeep without grain")
+			# Output cap blocks production and keeps the grain.
+			instance.town_goods["grain"] = 3
+			instance.town_goods["ale"] = instance.GOOD_STOCK_CAP
+			instance.business_timers[bcell] = instance.BREWERY_INTERVAL - 1.0
+			instance._process(2.0)
+			if instance.get_good_stock("grain") != 3:
+				failures.append("brewery consumed grain with the ale stock full")
+			if instance.get_good_stock("ale") != instance.GOOD_STOCK_CAP:
+				failures.append("ale stock above the cap")
+			# Pause stops the business tick.
+			instance.town_goods["grain"] = 3
+			instance.town_goods["ale"] = 0
+			instance.business_timers[bcell] = instance.BREWERY_INTERVAL - 1.0
+			if time_sys_b != null:
+				time_sys_b.set_paused(true)
+			instance._process(10.0)
+			if instance.get_good_stock("ale") != 0:
+				failures.append("brewery produced while paused")
+			if time_sys_b != null:
+				time_sys_b.set_paused(false)
+			# Save/load town goods and business timers.
+			instance.town_goods["grain"] = 7
+			instance.town_goods["ale"] = 2
+			instance.business_timers[bcell] = 12.5
+			if instance.save_game():
+				instance.town_goods["grain"] = 0
+				instance.town_goods["ale"] = 0
+				instance.business_timers.clear()
+				if not instance.load_game():
+					failures.append("load_game failed for town goods check")
+				elif instance.get_good_stock("grain") != 7 or instance.get_good_stock("ale") != 2:
+					failures.append("town goods did not persist across save/load")
+				elif absf(float(instance.business_timers.get(bcell, 0.0)) - 12.5) > 0.001:
+					failures.append("business timers did not persist across save/load")
+			else:
+				failures.append("save_game failed for town goods check")
+			grid.remove_building(bcell)
+			instance.business_timers.clear()
+			instance.town_goods["grain"] = 0
+			instance.town_goods["ale"] = 0
+		else:
+			failures.append("brewery placement failed")
+	else:
+		failures.append("town goods API missing")
 
 	# Behavior: counting house (feat/counting-house).
 	if instance.has_method("get_building_count") and grid != null and grid.has_method("place_building"):
@@ -805,8 +910,8 @@ func _init():
 	# Behavior: needs and wants (T-014): partial bonus and happiness.
 	if instance.has_method("on_passerby_visited"):
 		instance.population = instance.get_resident_capacity()
-		instance.inn_ale_stock = 1
-		instance.inn_food_stock = 0
+		instance.town_goods["ale"] = 1
+		instance.town_goods["food"] = 0
 		instance.happiness = 50.0
 		var pm_before: int = instance.money
 		var pp = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
@@ -823,8 +928,8 @@ func _init():
 		if absf(instance.happiness - 50.0) > 0.001:
 			failures.append("happiness changed on partial visit")
 		# no stock: base only, happiness down
-		instance.inn_ale_stock = 0
-		instance.inn_food_stock = 0
+		instance.town_goods["ale"] = 0
+		instance.town_goods["food"] = 0
 		instance.happiness = 50.0
 		var pm_before2: int = instance.money
 		var pp2 = passerbys.spawn_one() if passerbys != null and passerbys.has_method("spawn_one") else null
@@ -842,8 +947,7 @@ func _init():
 
 	# Behavior: production chains (farm -> market, farm -> tavern bonus).
 	if instance.has_method("sell_produce"):
-		instance.farm_stocks.clear()
-		instance.farm_stocks[Vector2i(99, 99)] = 5
+		instance.town_goods["grain"] = 5
 		instance.market_food_stock = 0
 		instance.money = 0
 		if instance.sell_produce(2):
@@ -855,15 +959,14 @@ func _init():
 				failures.append("sell_produce did not grant money")
 		else:
 			failures.append("sell_produce failed")
-		instance.farm_stocks.clear()
+		instance.town_goods["grain"] = 0
 		instance.market_food_stock = 0
 	if instance.has_method("on_tavern_visited") and passerbys != null and passerbys.has_method("spawn_one") and grid != null:
 		var tcell := Vector2i(22, 8)
 		grid.place_building(tcell, "tavern")
-		instance.farm_stocks.clear()
-		instance.farm_stocks[Vector2i(99, 99)] = 5
-		instance.inn_ale_stock = 0
-		instance.inn_food_stock = 0
+		instance.town_goods["grain"] = 5
+		instance.town_goods["ale"] = 0
+		instance.town_goods["food"] = 0
 		var tm_before: int = instance.money
 		var tp = passerbys.spawn_one()
 		if tp != null:
@@ -875,7 +978,7 @@ func _init():
 			if instance.money != tm_before + expected_tavern:
 				failures.append("tavern farm bonus wrong")
 		grid.remove_building(tcell)
-		instance.farm_stocks.clear()
+		instance.town_goods["grain"] = 0
 
 	# Behavior: save slots and autosave.
 	if instance.has_method("save_game") and instance.has_method("load_game"):
@@ -1220,7 +1323,6 @@ func _init():
 		instance.crime = 10.0
 		instance.court_timer = 59.0
 		instance.consumption_timer = 0.0
-		instance.farm_timer = 0.0
 		instance.tax_timer = 0.0
 		instance.autosave_timer = 0.0
 		instance.caravan_timer = 0.0
