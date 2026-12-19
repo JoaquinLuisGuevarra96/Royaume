@@ -1,0 +1,34 @@
+{
+  "task_id": "T-030",
+  "contract_version": 1,
+  "contract_digest": "sha256:a042dc8e9a5c5b0c94b6aca4df126655af6ae139a072c879f2738e662261fddb",
+  "builder": {"agent": "builder-session", "fresh_context": false},
+  "artifacts_changed": [
+    {"path": "game/scripts/main.gd", "digest": "sha256:c70f61e777ae55268221b6c7d9d044e92a3950b7637666b5a8f3bc8e299c1047", "lines": "+136/-103"},
+    {"path": "game/scripts/grid_map.gd", "digest": "sha256:9c734e5204dfd6c5a340dbe648da7bf7ed3e62a36d2d1ef03eb0ef44c9db8823", "lines": "+2/-0"},
+    {"path": "game/scripts/ui_shell.gd", "digest": "sha256:a71cb90a822d18a3e9468c6744e18af0f53d46609f4a8be3c5b03b9e239d4ddb", "lines": "+3/-3"},
+    {"path": "game/tests/smoke.gd", "digest": "sha256:9a97da8a8f413d9762902f6bc13710da38425062fc24c354079c720d4cb8550e", "lines": "+82/-24"},
+    {"path": "docs/SYSTEMS.md", "digest": "sha256:def00eace9f2932ddd2f41e64752ffafcb2de7aa51e29e0063e40554274e0845", "lines": "+34/-6"},
+    {"path": "docs/ROADMAP.md", "digest": "sha256:44fc9caca99de2e54851ad056fc473296eed64ab9b75fc9b200446595596f561", "lines": "+1/-1"}
+  ],
+  "criteria_results": [
+    {"id": "AC-1", "status": "pass", "evidence": "grep const GOODS, GOOD_STOCK_CAP, var town_goods, funcs present: exit 0"},
+    {"id": "AC-2", "status": "pass", "evidence": "add_good caps at GOOD_STOCK_CAP; take_good floors at 0; both return moved amount (smoke cap test)"},
+    {"id": "AC-3", "status": "pass", "evidence": "const BUSINESS_DEFS with farm and brewery; get_business_def present"},
+    {"id": "AC-4", "status": "pass", "evidence": "func _process_businesses, business_timers, total_expenses += upkeep present"},
+    {"id": "AC-5", "status": "pass", "evidence": "get_farm_stock_total returns grain stock; no var farm_stocks or var farm_timer; get_farm_amount present"},
+    {"id": "AC-6", "status": "pass", "evidence": "grid_map.gd brewery fallback color; BREWERY_COST 140 in main.gd; try_place accepts brewery via get_building_cost"},
+    {"id": "AC-7", "status": "pass", "evidence": "ui_shell.gd Build menu lists Brewery with cost and places in build_mode"},
+    {"id": "AC-8", "status": "pass", "evidence": "take_good in main.gd; no var inn_ale_stock or var inn_food_stock; restock_inn present"},
+    {"id": "AC-9", "status": "pass", "evidence": "town_goods and business_timers saved/loaded; parsed.has(\"inn_ale_stock\") migration present"},
+    {"id": "AC-10", "status": "pass", "evidence": "smoke covers registry, cap, farm grain, brewery chain, output cap, pause, save/load"},
+    {"id": "AC-11", "status": "pass", "evidence": "headless smoke: SMOKE PASS, exit 0"},
+    {"id": "AC-12", "status": "pass", "evidence": "SYSTEMS.md has generic business tick and brewery sections"},
+    {"id": "AC-13", "status": "pass", "evidence": "ROADMAP.md Next Step names the town interconnection model"}
+  ],
+  "deviations": ["farm_stocks and farm_timer removed; grain and timers now live in town_goods and business_timers", "farm production runs on the generic business tick instead of a single farm_timer", "old saves migrate inn_ale_stock and inn_food_stock into town_goods; farm_stocks aggregate into grain"],
+  "gaps": ["no sprite for the brewery (fallback rectangle only, per contract)", "ore and tools stay registry-only (no producer or buyer yet)"],
+  "risks": ["review ran same-context (no cold instance available)"],
+  "stop_condition_hit": null,
+  "confidence": "high"
+}
