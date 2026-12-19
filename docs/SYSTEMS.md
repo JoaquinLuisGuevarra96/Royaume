@@ -8,7 +8,7 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 - The town starts next to a main road. Passerbys travel along the road.
 - Buildings snap to the grid. Roads connect buildings to the main road.
 - Zones: tiles can be painted residential, commercial or farming (v1: display and storage only; no gameplay effects yet).
-- Camera: 2.5D isometric view. Pan, zoom, rotate in 8 directions.
+- Camera: 2.5D view. Pan, zoom, and rotate in 8 directions (45-degree steps with Q/E). 2.5D presentation (T-027): building sprites are drawn with a small lift and shadow over a grass grid; world logic stays grid-aligned (no true isometric projection yet).
 
 ## 2. Time System
 
@@ -177,12 +177,12 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Left panel: build menu.
 - Right panel: selected building or person details.
 - Budget view: total income, total expenses and net; toggle with key B.
-- Tech panel: 10 techs with group, cost, time and status; toggle with key T.
+- Tech panel: 20 techs with group, cost, time and status; toggle with key T.
 - Bottom: alerts and messages. Alert bar shows low food, low money, and unhappy residents.
 - Tutorial hint: short hints at the bottom guide the first run.
 - Build menu: left panel lists buildings with keys and costs.
 - Sound: toggle with K; simple SFX on building placement.
-- Art: buildings and roads fall back to colored rectangles when sprite files are absent (assets/sprites/).
+- Art (art pass, T-027): pixel-art sprites in assets/sprites/ for inn, tavern, market, housing, farm, counting house, courthouse, road, grass, and passerbys; buildings draw with a small lift and shadow; colored-rectangle fallback stays when a sprite file is absent.
 - Minimap (maybe later).
 
 ## 12. Developer Tools

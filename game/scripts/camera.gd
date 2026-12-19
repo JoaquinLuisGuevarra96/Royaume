@@ -4,6 +4,7 @@ const PAN_SPEED := 400.0
 const ZOOM_STEP := 0.1
 const ZOOM_MIN := 0.5
 const ZOOM_MAX := 2.0
+const ROTATE_STEP := PI / 4.0  # 45 degrees; 8 directions.
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
@@ -16,6 +17,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_zoom_by(ZOOM_STEP)
 		elif event.keycode == KEY_MINUS:
 			_zoom_by(-ZOOM_STEP)
+		elif event.keycode == KEY_Q:
+			rotation -= ROTATE_STEP
+		elif event.keycode == KEY_E:
+			rotation += ROTATE_STEP
 
 func _zoom_by(delta: float) -> void:
 	var s := clampf(zoom.x + delta, ZOOM_MIN, ZOOM_MAX)
