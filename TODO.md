@@ -22,9 +22,10 @@
 - Phase 12 session: tutorial v2 guided objectives (feat/tutorial-objectives). MINOR. Five ordered objectives tracked by tutorial_step, hint label text, save/load, smoke checks.
 - Phase 4/5 slice: town interconnection model (feat/town-interconnection). MINOR. One good registry, one capped town stock, one generic business tick, farm grain and a brewery (build menu, cost 140); inn and tavern serve from the town stock; save/load and migration.
 - Phase 12 slice: build-menu UI pass (feat/build-menu-ui). MINOR. Build menu becomes the main way to place buildings, zones and other actions; keys stay as shortcuts; smoke and docs.
+- Phase 7 slice: inn upgrade (feat/inn-upgrade). MINOR. Town-wide inn level 1 to 3; upgrade from build menu Actions (costs 100 and 250); +3 money per level on a served visit; +0.5 happiness per level on a fully served visit; level saved and clamped 1 to 3.
 
 ## Next agenda
-- Next session: plan future features (no building). Choose the next item from the Future agenda.
+- Next session: art pass and 2.5D is done; remaining Phase 12 items are audio, performance pass and Windows packaging. Choose the next item after the inn upgrade.
 
 ## Future agenda
 - Inn upgrade: more rooms/appeal for the inn. (Roadmap Phase 7.)

@@ -169,3 +169,23 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 ## Carry-forward (written at session close)
 - T-028 accepted: guided tutorial objectives. Five ordered objectives (place inn, earn income, build housing, employ residents, research tech) tracked by tutorial_step; auto-advance; TutorialHint label shows get_tutorial_text(); save/load with default 0 for old saves; no new keys. Smoke PASS.
 - Next: plan future features (no building). Remaining Phase 12: audio, performance pass, Windows packaging.
+
+## Agenda (step [0], accepted 2026-12-19)
+- Ready tasks: T-029 inn upgrade v1 (controlled, development, depends T-030 and T-031).
+- Blocked tasks: none.
+- Deferred tasks: per-inn levels, inn rooms and capacity, tavern upgrades, art levels, audio, performance pass, Windows packaging.
+- Open decisions: none blocking.
+- Accepted option: town-wide inn level 1 to 3; upgrade from the build menu Actions section (no new key); costs 100 (level 2) and 250 (level 3); +3 money per level on a served visit; +0.5 happiness per level on a fully served visit; level saved and clamped to 1 to 3.
+- This session will NOT do: per-inn levels, inn rooms or capacity rules, tavern upgrades, new keys, art, audio, performance pass, Windows packaging.
+- Predicted semver bump: MINOR (feat). Branch: feat/inn-upgrade. Hold: none.
+- Review mode: same-context.
+
+## Commit outline
+1. docs(state): accept T-029 plan and co-signed contract
+2. feat(main): add town-wide inn level and upgrade
+3. feat(main): add inn level bonus on served visits
+4. feat(main): save and load inn level
+5. feat(ui): add inn upgrade to build menu actions
+6. test(smoke): add inn upgrade checks
+7. docs(systems): describe the inn upgrade
+8. docs(state): close T-029 session
