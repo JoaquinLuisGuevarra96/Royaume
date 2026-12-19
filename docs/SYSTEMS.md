@@ -19,6 +19,10 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 
 ## 3. Resources
 
+- v1 good registry (T-030): five goods are data in main.gd (GOODS): grain, ale, food, ore and tools. Each good has a name, a base price and a category.
+- The town keeps one stock per good in `town_goods`, capped at 40 per good (GOOD_STOCK_CAP). get_good_stock, add_good and take_good read and move stock. Stock never goes below 0 and never above the cap.
+- Ore and tools are registry-only in v1: no building makes or buys them yet. Tools need the blacksmith and a buyer, both deferred.
+
 ### Raw (goods, not living things)
 - Grain (wheat, barley, oats)
 - Wood
@@ -115,6 +119,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 - Market: stalls for selling goods. Shows prices. Generates stall fees.
 - Farm: grows grain, raises livestock. Needs workers and land.
 - Tavern: sells ale and food. Higher appeal than inn. Needs ale supply.
+- Brewery: turns grain into ale for the inn and the tavern. Cost 140, build menu only (no key), colored-rectangle fallback.
 - Counting House: collects a small tax (8 money every 60s). Cost 120, key L. Unlocks finance tech.
 - Courthouse: handles disputes, crime, laws. Unlocks politics later.
 - Town Hall: handles residency applications, council, records.
@@ -180,7 +185,8 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Tech panel: 20 techs with group, cost, time and status; toggle with key T.
 - Bottom: alerts and messages. Alert bar shows low food, low money, and unhappy residents.
 - Tutorial hint: short hints at the bottom guide the first run. Tutorial v2 (T-028) adds guided objectives: five ordered objectives (place an inn, earn income, build housing, employ residents, research a tech) tracked by tutorial_step in main.gd. The step auto-advances when the current objective is met, and when all five are done the hint says the tutorial is complete. The TutorialHint label shows the current objective text. tutorial_step is saved and loaded; old saves start at step 0. No new keys; objectives never block player actions.
-- Build menu: left panel lists buildings with keys and costs.
+- Build menu: left panel lists buildings with keys and costs. The brewery has no key.
+- Build menu direction (Director, 2026-12-19): a future UI pass makes the build menu the main way to place buildings, zones and other actions, not keys. T-030 adds the brewery to the menu only; existing keys stay until that pass.
 - Sound: toggle with K; simple SFX on building placement.
 - Art (art pass, T-027): pixel-art sprites in assets/sprites/ for inn, tavern, market, housing, farm, counting house, courthouse, road, grass, and passerbys; buildings draw with a small lift and shadow; colored-rectangle fallback stays when a sprite file is absent.
 - Minimap (maybe later).
@@ -287,7 +293,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 
 - Market building (cost 150). Grants a small fee per passerby visit.
 - Internal prices: buy ale 4, buy food 3, sell ale 2, sell food 1 (money per unit).
-- Market stock pool (aggregate ale and food) separate from inn stock.
+- Market stock pool (aggregate ale and food) separate from the town stock.
 - Caravans supply the market: every 30 seconds of game time, 5 ale and 5 food are added.
 - Buy and sell methods move stock between market and inn and adjust money.
 - Prices are fixed in v1; supply and demand adjustment is deferred.
@@ -295,12 +301,26 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 ## Farm (v1)
 
 - Farm building (cost 70). Key G places a farm.
-- Farm stock is tracked per farm building (`farm_stocks`: cell -> count); total via get_farm_stock_total().
-- Production: every 60 seconds of game time, each farm adds 5 to farm_stock.
-- Farm stock counts as food in consumption: residents draw food from inn stock first, then farm stock. Farms thus affect happiness and reduce market dependence.
-- Farm stock is aggregate in v1; per-building stock is deferred.
+- The farm runs on the generic business tick (see below). Every 60 seconds of game time each farm adds 5 grain to the town stock. The agriculture techs raise the amount and shorten the interval.
+- Grain counts as food in consumption: residents draw ale and food from the town stock and use grain when food runs out. Farms thus affect happiness and reduce market dependence.
+- Grain is one town stock in v1; per-building stock is deferred.
 - Farms count as businesses for employment (4 residents per farm).
 - Production chains (v1): farms can sell produce into market food stock (sell_produce) for money; tavern visits grant a small bonus when farm stock is above zero.
+
+## Generic business tick (v1, T-030)
+
+- BUSINESS_DEFS in main.gd is the one place that defines a business: its inputs, outputs, interval, upkeep and cost. get_business_def() reads it.
+- _process_businesses() is the one production tick. It runs with game time, so a paused game or a missing TimeSystem stops it. Each building with a definition keeps its own timer in `business_timers` (cell -> seconds).
+- A cycle needs every input and room for every output in the town stock before it starts. Then it pays upkeep from money into total_expenses, takes the inputs and adds the outputs. A building type with no definition does not tick.
+- v1 definitions: farm (no input, 5 grain every 60s, no upkeep) and brewery (3 grain to 1 ale every 30s, upkeep 3).
+- A new business is one entry in BUSINESS_DEFS, a cost, a grid look and a build menu row. The tick does not change.
+
+## Brewery (v1, T-030)
+
+- Brewery building (cost 140). No key: place it from the Build menu.
+- Every 30 seconds of game time it turns 3 grain into 1 ale and pays 3 money upkeep.
+- It stops when grain is short, when the ale stock is full, or when money is below the upkeep.
+- Brewery ale feeds the inn and the tavern from the same town stock.
 
 ## Courthouse (v1, T-025)
 
@@ -315,5 +335,5 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Housing building (cost 80). Each house holds 4 residents.
 - Resident count = housing count * 4 (aggregate).
 - Housing provides capacity (4 per house). Residents are admitted from passerbys at an inn when capacity is available, for a residency fee. Residents are employed at existing businesses; each business holds 4 workers. Workers auto-assign to open slots; unemployed residents lower happiness.
-- Consumption: every 60 seconds of game time, residents consume 1 ale and 1 food per 4 residents from inn stock. Rent of 1 money per employed resident is collected. Happiness rises on sufficient stock, falls on shortage.
+- Consumption: every 60 seconds of game time, residents consume 1 ale and 1 food per 4 residents from the town stock; grain counts as food. Rent of 1 money per employed resident is collected. Happiness rises on sufficient stock, falls on shortage.
 - Residents are aggregate in v1; per-resident tracking deferred.
