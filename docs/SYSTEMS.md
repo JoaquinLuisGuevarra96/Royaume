@@ -185,8 +185,7 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Tech panel: 20 techs with group, cost, time and status; toggle with key T.
 - Bottom: alerts and messages. Alert bar shows low food, low money, and unhappy residents.
 - Tutorial hint: short hints at the bottom guide the first run. Tutorial v2 (T-028) adds guided objectives: five ordered objectives (place an inn, earn income, build housing, employ residents, research a tech) tracked by tutorial_step in main.gd. The step auto-advances when the current objective is met, and when all five are done the hint says the tutorial is complete. The TutorialHint label shows the current objective text. tutorial_step is saved and loaded; old saves start at step 0. No new keys; objectives never block player actions.
-- Build menu: left panel lists buildings with keys and costs. The brewery has no key.
-- Build menu direction (Director, 2026-12-19): a future UI pass makes the build menu the main way to place buildings, zones and other actions, not keys. T-030 adds the brewery to the menu only; existing keys stay until that pass.
+- Build menu: left panel is the primary way to place buildings, paint zones and trigger actions. It has Buildings, Zones and Actions sections; selecting an item sets build_mode or triggers the action. Keys stay as shortcuts. The brewery has no key.
 - Sound: toggle with K; simple SFX on building placement.
 - Art (art pass, T-027): pixel-art sprites in assets/sprites/ for inn, tavern, market, housing, farm, counting house, courthouse, road, grass, and passerbys; buildings draw with a small lift and shadow; colored-rectangle fallback stays when a sprite file is absent.
 - Minimap (maybe later).

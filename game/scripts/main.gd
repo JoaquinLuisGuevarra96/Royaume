@@ -388,6 +388,16 @@ func get_crime() -> float:
 func is_curfew_active() -> bool:
 	return curfew_active
 
+func toggle_pause() -> void:
+	var ts = _get_time()
+	if ts != null and ts.has_method("set_paused"):
+		ts.set_paused(not ts.paused)
+
+func set_game_speed(s: float) -> void:
+	var ts = _get_time()
+	if ts != null and ts.has_method("set_speed"):
+		ts.set_speed(s)
+
 func toggle_curfew() -> bool:
 	if get_courthouse_count() <= 0:
 		return false

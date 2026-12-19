@@ -1,0 +1,10 @@
+{
+  "task_id": "T-031",
+  "contract_digest": "sha256:c75b4b4282c2c83759c7ff30bcb7c6154676315cdb9c7f82c04c55652dc75dcf",
+  "reviewer": {"agent": "reviewer-session", "authored": [], "fresh_context": false},
+  "attempts": [
+    {"target": "AC-5", "method": "run headless smoke", "result": "SMOKE PASS, exit 0"},
+    {"target": "AC-4", "method": "smoke checks BuildMenu zones and actions", "result": "pass"}
+  ],
+  "findings": []
+}

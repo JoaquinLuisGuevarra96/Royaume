@@ -102,7 +102,7 @@ func _ready() -> void:
 	build_menu.offset_left = 8.0
 	build_menu.offset_top = 40.0
 	build_menu.offset_right = 170.0
-	build_menu.offset_bottom = 230.0
+	build_menu.offset_bottom = 620.0
 	add_child(build_menu)
 	var build_box := VBoxContainer.new()
 	build_menu.add_child(build_box)
@@ -126,6 +126,103 @@ func _ready() -> void:
 				_main.build_mode = btype
 		)
 		build_box.add_child(btn)
+
+	# Zones section: paint tiles as zones (primary path, keys stay as shortcuts).
+	build_box.add_child(_make_label("Zones"))
+	var zone_items := [
+		["Residential (R)", "zone_residential"],
+		["Commercial (C)", "zone_commercial"],
+		["Farming (F)", "zone_farming"],
+		["Clear (X)", "zone_clear"],
+	]
+	for item in zone_items:
+		var btn := Button.new()
+		btn.text = item[0]
+		var ztype: String = item[1]
+		btn.pressed.connect(func():
+			if _main != null:
+				_main.build_mode = ztype
+		)
+		build_box.add_child(btn)
+
+	# Actions section: trigger other actions from the menu (keys stay as shortcuts).
+	build_box.add_child(_make_label("Actions"))
+	var btn_restock := Button.new()
+	btn_restock.text = "Restock Inn (O)"
+	btn_restock.pressed.connect(func():
+		if _main != null and _main.has_method("restock_inn"):
+			_main.restock_inn()
+	)
+	build_box.add_child(btn_restock)
+	var btn_sell := Button.new()
+	btn_sell.text = "Sell Produce (S)"
+	btn_sell.pressed.connect(func():
+		if _main != null and _main.has_method("sell_produce"):
+			_main.sell_produce(1)
+	)
+	build_box.add_child(btn_sell)
+	var btn_curfew := Button.new()
+	btn_curfew.text = "Toggle Curfew (U)"
+	btn_curfew.pressed.connect(func():
+		if _main != null and _main.has_method("toggle_curfew"):
+			_main.toggle_curfew()
+	)
+	build_box.add_child(btn_curfew)
+	var btn_pause := Button.new()
+	btn_pause.text = "Pause (P)"
+	btn_pause.pressed.connect(func():
+		if _main != null and _main.has_method("toggle_pause"):
+			_main.toggle_pause()
+	)
+	build_box.add_child(btn_pause)
+	for spd in [1.0, 2.0, 4.0]:
+		var btn_spd := Button.new()
+		btn_spd.text = "Speed %s" % str(int(spd))
+		var s: float = spd
+		btn_spd.pressed.connect(func():
+			if _main != null and _main.has_method("set_game_speed"):
+				_main.set_game_speed(s)
+		)
+		build_box.add_child(btn_spd)
+	var btn_sound := Button.new()
+	btn_sound.text = "Sound (K)"
+	btn_sound.pressed.connect(func():
+		if _main != null and _main.has_method("toggle_audio"):
+			_main.toggle_audio()
+			if lbl_sound != null:
+				lbl_sound.text = "Sound: %s (K)" % ("on" if _main.audio_enabled else "off")
+	)
+	build_box.add_child(btn_sound)
+	var btn_budget := Button.new()
+	btn_budget.text = "Budget (B)"
+	btn_budget.pressed.connect(func():
+		toggle_budget()
+	)
+	build_box.add_child(btn_budget)
+	var btn_tech := Button.new()
+	btn_tech.text = "Tech (T)"
+	btn_tech.pressed.connect(func():
+		toggle_tech()
+	)
+	build_box.add_child(btn_tech)
+	var btn_debug := Button.new()
+	btn_debug.text = "Debug (F1)"
+	btn_debug.pressed.connect(func():
+		toggle_debug()
+	)
+	build_box.add_child(btn_debug)
+	var btn_dash := Button.new()
+	btn_dash.text = "Dashboard (F2)"
+	btn_dash.pressed.connect(func():
+		toggle_dashboard()
+	)
+	build_box.add_child(btn_dash)
+	var btn_god := Button.new()
+	btn_god.text = "God Mode (F3)"
+	btn_god.pressed.connect(func():
+		toggle_god()
+	)
+	build_box.add_child(btn_god)
 
 	# Tutorial hint above alerts.
 	lbl_hint = _make_label("Tutorial: place an inn (I) to attract passerbys.")
