@@ -3,14 +3,18 @@
   "version": 1,
   "route": "controlled",
   "phase": "development",
-  "objective": "Inn upgrade v1 (Phase 7): a town-wide inn level from 1 to 3. Key Y upgrades the inn level for 60 money (level 2) and 120 money (level 3). Each level above 1 adds +5 money per inn visit and +0.5 happiness on a served visit (appeal). The level is saved and loaded with a default of 1 for old saves. A top-bar label shows the current level and the next upgrade cost. Smoke checks and docs.",
+  "objective": "Inn upgrade v1 (Phase 7): a town-wide inn level from 1 to 3. Upgrades are triggered from the build menu (not a key). Key costs: 60 money for level 2 and 120 money for level 3. Each level above 1 adds +5 money per inn visit and +0.5 happiness on a served visit (appeal). Visits still consume town goods (ale and food) per the T-030 town stock model. The level is saved and loaded with a default of 1 for old saves. A label shows the current level and the next upgrade cost. Smoke checks and docs.",
   "refs": [
-    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 7 and docs/SYSTEMS.md sections 6, 10)"
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 7 and docs/SYSTEMS.md sections 3, 4, 6, 10)"
   ],
   "context_refs": [
     "state/PLAN.md",
+    "state/contracts/T-030.json",
     "docs/ROADMAP.md#phase-7-micro-sims-batch-2",
+    "docs/SYSTEMS.md#3-goods-and-town-stock",
+    "docs/SYSTEMS.md#4-buildings-and-micro-sims",
     "docs/SYSTEMS.md#6-buildings-micro-sims",
+    "docs/SYSTEMS.md#10-user-interface",
     "game/scripts/main.gd",
     "game/scripts/ui_shell.gd",
     "game/tests/smoke.gd"
@@ -19,8 +23,9 @@
     "GDScript only",
     "no new dependencies",
     "no new assets, scenes, autoloads or sprites",
-    "one new key only: Y",
+    "no new key: upgrades are triggered from the build menu",
     "inn level is town-wide and aggregate, like inn stock",
+    "inn visits consume town goods (ale and food) per the T-030 town stock model",
     "base income stays 10 without a tech and 15 with hospitality",
     "preserve existing smoke test checks",
     "preserve all existing gameplay, save/load, and tech behavior",
@@ -46,8 +51,8 @@
     },
     {
       "id": "AC-3",
-      "statement": "Key Y calls upgrade_inn.",
-      "verify": "grep -q \"KEY_Y\" game/scripts/main.gd && grep -q \"upgrade_inn()\" game/scripts/main.gd"
+      "statement": "The build menu in ui_shell.gd triggers upgrade_inn (no new key).",
+      "verify": "grep -q \"upgrade_inn\" game/scripts/main.gd && grep -q \"upgrade_inn\" game/scripts/ui_shell.gd"
     },
     {
       "id": "AC-4",
@@ -89,7 +94,7 @@
     "Windows packaging",
     "per-resident tracking and demographics",
     "new buildings, goods, techs, or laws",
-    "any key other than Y"
+    "new keys"
   ],
   "stop_conditions": [
     "needs a new dependency",
@@ -102,14 +107,14 @@
     {
       "role": "planner",
       "agent": "planner-session",
-      "at": "2026-12-19T12:00:00Z",
-      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      "at": "2026-12-19T15:30:00Z",
+      "digest": "sha256:c91b755bf3dcefa0d5ff49fdba440628439e8e375f99f0a348c2b99d2f582a01"
     },
     {
       "role": "director",
       "agent": "director",
-      "at": "2026-12-19T12:00:00Z",
-      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      "at": "2026-12-19T15:30:00Z",
+      "digest": "sha256:c91b755bf3dcefa0d5ff49fdba440628439e8e375f99f0a348c2b99d2f582a01"
     }
   ]
 }
