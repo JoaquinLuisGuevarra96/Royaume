@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: none (T-027 accepted). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025), full tech tree (T-026), art pass and 2.5D presentation (T-027). Next: inn upgrade or remaining Phase 12 items (audio, tutorial, performance, packaging).
+Current: T-028 tutorial v2: guided objectives (active). Shipped: Phases 1-3, external economy v1 (T-019), developer tools v1 (T-020), 8-direction passerby movement with main-road spawning (T-021/T-023), housekeeping docs sync (T-024), courthouse v1 (T-025), full tech tree (T-026), art pass and 2.5D presentation (T-027). Next: remaining Phase 12 items (audio, performance, packaging).
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -146,3 +146,22 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 ## Carry-forward (written at session close)
 - T-027 accepted: 10 pixel-art sprites in game/assets/sprites/; grid grass tiles, sprite lift 8 px and shadow; camera rotates 45 degrees with Q/E; colored fallback kept. Director approved the art preview before push. Smoke PASS. Scene runs 12s without script errors.
 - Next: inn upgrade or remaining Phase 12 items (audio, tutorial, performance, packaging).
+
+## Agenda (step [0], accepted 2026-12-19)
+- Ready tasks: T-028 tutorial v2: guided objectives (controlled, development, depends T-027).
+- Blocked tasks: none.
+- Deferred tasks: audio, performance pass, Windows packaging (Phase 12); inn upgrade (Phase 7).
+- Open decisions: none blocking.
+- Accepted option: Tutorial v2: guided objectives - Option A.
+- This session will NOT do: new tutorial keys, tutorial popups or a tutorial panel, blocking player actions, audio and music, performance pass, Windows packaging, new buildings or gameplay rules.
+- Predicted semver bump: MINOR (feat). Branch: feat/tutorial-objectives. Hold: none.
+- Review mode: same-context.
+
+## Commit outline
+1. docs(state): accept T-028 plan and co-signed contract
+2. feat(main): add guided tutorial objectives
+3. feat(main): persist tutorial step in save/load
+4. feat(ui): show tutorial objectives via get_tutorial_text
+5. test(smoke): add tutorial objectives checks
+6. docs(systems): describe guided tutorial objectives
+7. docs(state): close T-028 session

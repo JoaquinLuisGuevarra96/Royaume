@@ -19,9 +19,10 @@
 - Phase 7/10 session: courthouse (feat/courthouse). MINOR. Court sessions, crime, curfew law, save/load, smoke checks.
 - Phase 9 session: tech tree expansion (feat/tech-tree-expansion). MINOR. Full 20-tech tree with real effects on present features and goods; smoke checks.
 - Phase 12 session: art pass and 2.5D presentation (feat/art-pass-2-5d). MINOR. Pixel-art sprites, sprite lift/shadow, Q/E camera rotation; smoke checks.
+- Phase 12 session: tutorial v2 guided objectives (feat/tutorial-objectives). MINOR. Five ordered objectives tracked by tutorial_step, hint label text, save/load, smoke checks.
 
 ## Next agenda
-- (none yet) Choose the next item from the Future agenda.
+- T-028 tutorial v2: guided objectives (feat/tutorial-objectives). MINOR. Accepted 2026-12-19; in progress.
 
 ## Future agenda
 - Inn upgrade: more rooms/appeal for the inn. (Roadmap Phase 7.)
