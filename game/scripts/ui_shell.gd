@@ -32,6 +32,8 @@ var lbl_dash_money: Label
 var lbl_dash_income: Label
 var lbl_dash_passerbys: Label
 var lbl_dash_pop: Label
+var lbl_inn_level: Label
+var btn_inn_upgrade: Button
 
 func _ready() -> void:
 	_main = get_parent()
@@ -102,7 +104,7 @@ func _ready() -> void:
 	build_menu.offset_left = 8.0
 	build_menu.offset_top = 40.0
 	build_menu.offset_right = 170.0
-	build_menu.offset_bottom = 620.0
+	build_menu.offset_bottom = 680.0
 	add_child(build_menu)
 	var build_box := VBoxContainer.new()
 	build_menu.add_child(build_box)
@@ -154,6 +156,18 @@ func _ready() -> void:
 			_main.restock_inn()
 	)
 	build_box.add_child(btn_restock)
+	# Inn upgrade (T-029): town-wide level from the Actions section.
+	lbl_inn_level = _make_label("Inn level: 1")
+	lbl_inn_level.name = "InnLevel"
+	build_box.add_child(lbl_inn_level)
+	btn_inn_upgrade = Button.new()
+	btn_inn_upgrade.name = "InnUpgrade"
+	btn_inn_upgrade.text = "Upgrade Inn - 100"
+	btn_inn_upgrade.pressed.connect(func():
+		if _main != null and _main.has_method("upgrade_inn"):
+			_main.upgrade_inn()
+	)
+	build_box.add_child(btn_inn_upgrade)
 	var btn_sell := Button.new()
 	btn_sell.text = "Sell Produce (S)"
 	btn_sell.pressed.connect(func():
@@ -385,6 +399,18 @@ func _process(_delta: float) -> void:
 	# Tutorial hint: guided objectives (Phase 12, T-028).
 	if lbl_hint != null and _main != null and _main.has_method("get_tutorial_text"):
 		lbl_hint.text = _main.get_tutorial_text()
+	# Inn level label and upgrade button (T-029).
+	if lbl_inn_level != null and _main != null and _main.has_method("get_inn_level"):
+		var ilvl: int = _main.get_inn_level()
+		lbl_inn_level.text = "Inn level: %d/%d" % [ilvl, _main.INN_MAX_LEVEL]
+		if btn_inn_upgrade != null:
+			if ilvl >= _main.INN_MAX_LEVEL:
+				btn_inn_upgrade.text = "Inn max level"
+				btn_inn_upgrade.disabled = true
+			else:
+				var icost: int = _main.get_inn_upgrade_cost()
+				btn_inn_upgrade.text = "Upgrade Inn - %d" % icost
+				btn_inn_upgrade.disabled = _main.money < icost
 	if lbl_sound != null and _main != null:
 		lbl_sound.text = "Sound: %s (K)" % ("on" if _main.audio_enabled else "off")
 	if lbl_trade != null and _main != null:
