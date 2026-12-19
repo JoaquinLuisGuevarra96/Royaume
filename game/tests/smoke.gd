@@ -53,6 +53,24 @@ func _init():
 		failures.append("toggle_audio() method missing")
 	if ui != null and ui.get_node_or_null("BuildMenu") == null:
 		failures.append("build menu (BuildMenu) missing")
+	if ui != null:
+		var bm = ui.get_node_or_null("BuildMenu")
+		if bm != null:
+			var zone_found: bool = false
+			var action_found: bool = false
+			for child in bm.get_children():
+				if child is VBoxContainer:
+					for c in child.get_children():
+						if c is Button:
+							var t: String = c.text
+							if t.find("zone_") >= 0 or t.find("Residential") >= 0 or t.find("Commercial") >= 0 or t.find("Farming") >= 0 or t.find("Clear") >= 0:
+								zone_found = true
+							if t.find("Restock") >= 0 or t.find("Sell") >= 0 or t.find("Curfew") >= 0 or t.find("Budget") >= 0 or t.find("Tech") >= 0:
+								action_found = true
+			if not zone_found:
+				failures.append("build menu missing zone entries")
+			if not action_found:
+				failures.append("build menu missing action entries")
 
 	if failures.size() > 0:
 		_fail(", ".join(failures))
