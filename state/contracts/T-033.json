@@ -1,0 +1,109 @@
+{
+  "id": "T-033",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Performance pass v1: cut measured per-frame hot-loop cost with no behavior change. Add game/tests/perf.gd, a fixed headless benchmark (20 buildings, 40 passerbys, 300 iterations of main update, HUD update and passerby update). Run it 3 times on unmodified main code to record the baseline avg_ms, then optimize: HUD labels are set only when their text changes; main.gd caches counting-house and courthouse counts and updates business timers in place; passerby.gd caches its normalized direction and grid method checks; passerby_spawner.gd caches node references. Run the benchmark again 3 times and record baseline_avg_ms and after_avg_ms in the report. Smoke checks still pass. Docs updated.",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 12 and docs/SYSTEMS.md section 10)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "docs/ROADMAP.md",
+    "docs/SYSTEMS.md",
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/scripts/passerby.gd",
+    "game/scripts/passerby_spawner.gd",
+    "game/tests/smoke.gd"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies, scenes, autoloads or sprites",
+    "no behavior change: same gameplay, save/load, tech, audio and UI layout",
+    "perf.gd must be written and run on unmodified main code before any optimization",
+    "all existing smoke test checks stay green",
+    "performance numbers are averages over the fixed perf.gd workload, 3 runs each; report records hardware and Godot version"
+  ],
+  "artifact_paths": [
+    "game/scripts/main.gd",
+    "game/scripts/ui_shell.gd",
+    "game/scripts/passerby.gd",
+    "game/scripts/passerby_spawner.gd",
+    "game/tests/perf.gd",
+    "game/tests/smoke.gd",
+    "docs/SYSTEMS.md",
+    "docs/ROADMAP.md"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "ui_shell.gd has a _set_text(label, text) helper that skips the assignment when the text is unchanged, and uses it for at least 8 HUD labels.",
+      "verify": "grep -q \"func _set_text\" game/scripts/ui_shell.gd && test \"$(grep -c '_set_text(' game/scripts/ui_shell.gd)\" -ge 9"
+    },
+    {
+      "id": "AC-2",
+      "statement": "main.gd caches counting-house and courthouse counts (cached_counting_houses, cached_courthouses, BUILDING_COUNT_REFRESH) and refreshes them at most every 0.5 s instead of scanning all buildings every frame.",
+      "verify": "grep -q \"cached_counting_houses\" game/scripts/main.gd && grep -q \"cached_courthouses\" game/scripts/main.gd && grep -q \"BUILDING_COUNT_REFRESH\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "_process_businesses updates business_timers in place and does not allocate a new timers Dictionary each frame.",
+      "verify": "grep -q \"business_timers\\[cell\\] = t\" game/scripts/main.gd && ! grep -q \"var timers\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "passerby.gd does not normalize direction or call has_method every frame (caches a unit direction and grid method availability); passerby_spawner.gd caches node refs and has no get_node_or_null inside _process.",
+      "verify": "! grep -q \"direction.normalized() \\* SPEED\" game/scripts/passerby.gd && grep -q \"unit_direction\" game/scripts/passerby.gd && grep -q \"var main_node\" game/scripts/passerby_spawner.gd && ! grep -q \"get_node_or_null\" game/scripts/passerby_spawner.gd"
+    },
+    {
+      "id": "AC-5",
+      "statement": "game/tests/perf.gd runs headless on the fixed workload, prints PERF avg_ms and PERF PASS, and exits 0 under 5.0 ms; it exits 1 above the limit.",
+      "verify": "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/perf.gd"
+    },
+    {
+      "id": "AC-6",
+      "statement": "state/reports/T-033.json records baseline_avg_ms (3 runs on unmodified main code) and after_avg_ms (3 runs after the optimizations), each with hardware and Godot version.",
+      "verify": "grep -q \"baseline_avg_ms\" state/reports/T-033.json && grep -q \"after_avg_ms\" state/reports/T-033.json && grep -q \"runs\" state/reports/T-033.json"
+    },
+    {
+      "id": "AC-7",
+      "statement": "The headless smoke test passes with all existing checks green.",
+      "verify": "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-8",
+      "statement": "docs/SYSTEMS.md section 10 describes the performance pass and the perf.gd command; docs/ROADMAP.md Next Step names the performance pass and leaves Windows packaging as remaining Phase 12 work.",
+      "verify": "grep -qi \"performance pass\" docs/SYSTEMS.md && grep -qi \"perf.gd\" docs/SYSTEMS.md && grep -qi \"performance pass\" docs/ROADMAP.md && grep -qi \"Windows packaging\" docs/ROADMAP.md"
+    }
+  ],
+  "out_of_scope": [
+    "rendering, batching or draw-call changes",
+    "new gameplay, buildings, goods, techs or laws",
+    "save/load, audio, art or UI layout changes",
+    "new dependencies, scenes, autoloads or sprites",
+    "Windows packaging",
+    "new keys or new UI panels"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a new Godot plugin",
+    "needs an asset, scene or autoload",
+    "breaks existing smoke test checks",
+    "changes gameplay rules, save/load, audio, or tech behavior"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-20T10:05:00Z",
+      "digest": "sha256:e451c337c62763c30d4fd81fba88a6707bb4cee1d0e3b7f6f541ad6f654441cf"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-20T10:10:00Z",
+      "digest": "sha256:e451c337c62763c30d4fd81fba88a6707bb4cee1d0e3b7f6f541ad6f654441cf"
+    }
+  ]
+}

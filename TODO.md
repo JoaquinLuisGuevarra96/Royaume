@@ -26,6 +26,7 @@
 
 ## Next agenda
 - Next session: choose the next item from the Future agenda. Remaining Phase 12 items are performance pass and Windows packaging.
+- 2026-12-20: performance pass v1 (Phase 12) — T-033, agenda accepted with Director amendment (baseline first). PATCH bump, branch perf/performance-pass.
 
 ## Session log
 - 2026-12-20: audio pass v1 (music and sound effects) — T-032, accepted. MINOR bump, branch feat/audio-pass. Smoke PASS.

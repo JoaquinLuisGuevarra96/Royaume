@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: T-032 audio pass v1 (controlled, development). Theme: named sound effects and looping background music. Ship Phase 12 audio. Shipped: T-031 build-menu UI pass v1, T-030 town interconnection model v1, T-029 inn upgrade v1.
+Current: T-033 performance pass v1 (controlled, development). Theme: cut per-frame hot-loop cost with a headless benchmark and measured before/after numbers. Shipped: T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1, T-029 inn upgrade v1.
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -17,6 +17,32 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 
 ## Open questions
 - None blocking.
+
+## Agenda (step [0], accepted 2026-12-20, amended by Director)
+- Ready tasks: none before this session (T-001 to T-032 accepted). New task T-033 performance pass v1 (controlled, development).
+- Blocked tasks: none.
+- Deferred tasks: Windows packaging (Phase 12); inn rework v2, per-resident tracking, residency v2, production chains, environmental events (Future agenda).
+- Open decisions: final v1 building list (does not block performance); event trigger TBD (future).
+- Open proposal fitting the session: 'Make the game playable'.
+- Accepted option: Option A, measured hot-loop fixes plus headless benchmark. PATCH bump. Branch perf/performance-pass.
+- Director amendment: add game/tests/perf.gd and record baseline avg_ms over 3 runs on current code before any optimization, then optimize and run again.
+- This session will NOT do: gameplay, save/load, tech, audio or art changes; rendering/batching; new dependencies; packaging; new keys; UI layout changes.
+- Predicted semver bump: PATCH (perf). Branch: perf/performance-pass. Hold: none.
+- Review mode: same-context (review: "same-context", fresh_context: false).
+
+## Scope (T-033 performance pass v1)
+In: ui_shell.gd label text diffing; main.gd cached building counts and in-place business timers; passerby.gd cached direction and method checks; passerby_spawner.gd cached node refs; game/tests/perf.gd headless benchmark; smoke checks; docs.
+Out: rendering/batching, new gameplay or UI layout, packaging, new dependencies.
+
+## Commit outline (T-033)
+1. docs(state): accept T-033 plan and co-signed contract
+2. test(perf): add headless performance benchmark
+3. perf(ui): update HUD labels only when text changes
+4. perf(main): cache building counts and reuse business timers
+5. perf(passerby): cache movement state and spawner node refs
+6. test(smoke): add performance pass checks
+7. docs(systems): describe the performance pass
+8. docs(state): close T-033 session
 
 ## Agenda (step [0], accepted 2026-12-20)
 - Ready tasks: none before this session (T-001 to T-031 accepted). New task T-032 audio pass v1 (controlled, development).
