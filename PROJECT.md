@@ -20,21 +20,21 @@ Medieval town management simulation game (codename: royaume).
 - Merges and pull requests carry the predicted semver bump in their title or body, per docs/ORCHESTRATION.md section 6.1 (A1.8).
 - Tagging and deploying are not authorized by a session plan; they happen through the release-please release PR.
 
-## Version file
+## Version File
 - VERSION (repository root). Managed by release-please (release-type: simple).
 
-## ID formats
+## ID Formats
 - Tasks: T-### (monotonic, never reused)
 - Decisions: D-###
 - Acceptance criteria: AC-# (scoped to its contract)
 - Findings: F-###
 
-## Domain invariants
+## Domain Invariants
 - Setting: generic medieval Europe, High Middle Ages (about 1000 to 1300), optional post-Black Death late-game.
 - Systems must match or try to match real medieval data (see docs/REQUIREMENTS.md §3, research/historical.md).
 - Engine: Godot 4, GDScript for v1.
 
-## Authorized files
+## Authorized Files
 - Planning docs: docs/REQUIREMENTS.md, docs/SYSTEMS.md, docs/ROADMAP.md, docs/ORCHESTRATION.md
 - Research: research/*.md
 - Game: game/**
