@@ -1,7 +1,18 @@
 # Plan
 
 ## Goal
-Current: population depth v1 (T-034 per-resident tracking + T-035 needs/wants depth, Phase 6). Shipped: T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+Current: values system v1 (T-036, hexagonal, Phase 6 depth). Shipped: T-035 needs/wants depth v1, T-034 per-resident tracking v1, T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+
+## Agenda (step [0], accepted 2026-12-20T12:00:00Z)
+- Ready tasks: T-036 values system v1 (controlled, development, depends T-035). Not yet in TASKS.md; will be added at [1].
+- Blocked tasks: none.
+- Deferred tasks: T-037 resident movement as entities; T-038 residency v2 via town hall; Windows packaging (later version, when playable/satisfying); inn rework v2; production chains and economy note; environmental events; seasons; politics; content buildings; perf in CI; audio volume; remaining Phase 6 depth (demographics, alignment, virtues, expectations).
+- Open decisions: final v1 building list; Great Sickness trigger (future).
+- Open proposals fitting the session: 'Make the game playable' (partial); production chains/economy note; residency v2; inn rework v2; perf in CI; audio volume.
+- Accepted option: T-036 values system v1 (hexagonal). MINOR bump. Branch feat/values-system. Store six value scores (Military, Wealth, Science, Culture, Nature, Faith) per resident with hex relations: complements boost, opposites threshold-gated penalty. Getters, save/load, smoke checks, docs.
+- This session will NOT do: resident movement entities, residency v2, economy/price changes, new goods, art/audio, packaging, content buildings, demographics/alignment/virtues/expectations depth beyond values.
+- Predicted semver bump: MINOR (feat). Branch: feat/values-system. Hold: none.
+- Review mode: same-context (review: "same-context", fresh_context: false).
 
 ## Agenda (step [0], accepted 2026-12-20T11:00:00Z, amended 2026-12-20T11:10:00Z)
 - Ready tasks: T-034 per-resident tracking v1 (controlled, development, depends T-033); T-035 needs and wants depth v1 (controlled, development, depends T-034).
@@ -280,3 +291,9 @@ Out: external audio asset files, volume sliders, dynamic music, audio settings s
 - T-035 accepted: needs and wants depth v1. Resident needs (food, drink) tracked via get_resident_needs; consumption reacts to shortages and surpluses. Smoke PASS.
 - Deferred to next session: T-036 values system, T-037 resident movement, T-038 residency v2 via town hall.
 - Next: values system (hexagonal) or residency v2 via town hall.
+
+## Carry-forward (written at session close)
+- T-036 accepted: values system v1 (hexagonal). Six town-level value scores (Military, Wealth, Science, Culture, Nature, Faith) with hex relation tables (complements boost, opposites threshold-gated penalty). Getters get_values, get_value, set_value, get_value_complements, get_value_opposite, get_value_harmony, get_value_happiness_bonus. Persisted across save/load (default 0). Smoke PASS.
+- Open tasks: none. Blockers: none.
+- Deferred to next session: T-037 resident movement as entities, T-038 residency v2 via town hall, Windows packaging (until playable/satisfying), inn rework v2, production chains/economy note, environmental events, seasons, politics, content buildings, perf in CI, audio volume, remaining Phase 6 depth (demographics, alignment, virtues, expectations).
+- Next: T-037 resident movement as entities or T-038 residency v2 via town hall.

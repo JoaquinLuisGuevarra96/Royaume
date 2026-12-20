@@ -1,0 +1,87 @@
+{
+  "id": "T-036",
+  "version": 1,
+  "route": "controlled",
+  "phase": "development",
+  "objective": "Values system v1 (hexagonal): store six value scores (Military, Wealth, Science, Culture, Nature, Faith) as town-level state in main.gd, with hex relation tables (complements boost, opposites threshold-gated penalty). Expose get_values, get_value, set_value, get_value_complements, get_value_opposite and get_value_harmony. Persist the six scores across save/load (default 0 for old saves). Smoke checks and docs (SYSTEMS.md section 5 and 13).",
+  "refs": [
+    "none (REQUIREMENTS.md has no FR IDs; see docs/ROADMAP.md Phase 6 and docs/SYSTEMS.md sections 5, 13)"
+  ],
+  "context_refs": [
+    "state/PLAN.md",
+    "docs/ROADMAP.md",
+    "docs/SYSTEMS.md",
+    "game/scripts/main.gd",
+    "game/tests/smoke.gd"
+  ],
+  "constraints": [
+    "GDScript only",
+    "no new dependencies, scenes, autoloads or sprites",
+    "preserve aggregate population economy: population, consumption, rent and workers stay unchanged",
+    "save/load backward compatible: old saves load with default values (0)",
+    "all existing smoke test checks stay green",
+    "values are town-level in v1; per-resident value assignment is deferred"
+  ],
+  "artifact_paths": [
+    "game/scripts/main.gd",
+    "game/tests/smoke.gd",
+    "docs/SYSTEMS.md"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "main.gd declares six value score state variables.",
+      "verify": "grep -qw \"value_military\" game/scripts/main.gd && grep -qw \"value_wealth\" game/scripts/main.gd && grep -qw \"value_science\" game/scripts/main.gd && grep -qw \"value_culture\" game/scripts/main.gd && grep -qw \"value_nature\" game/scripts/main.gd && grep -qw \"value_faith\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-2",
+      "statement": "main.gd exposes get_values, get_value, set_value, get_value_complements, get_value_opposite and get_value_harmony.",
+      "verify": "grep -qw \"get_values\" game/scripts/main.gd && grep -qw \"get_value\" game/scripts/main.gd && grep -qw \"set_value\" game/scripts/main.gd && grep -qw \"get_value_complements\" game/scripts/main.gd && grep -qw \"get_value_opposite\" game/scripts/main.gd && grep -qw \"get_value_harmony\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-3",
+      "statement": "main.gd defines hex relation tables (complements and opposites) for all six values.",
+      "verify": "grep -q \"VALUE_COMPLEMENTS\" game/scripts/main.gd && grep -q \"VALUE_OPPOSITES\" game/scripts/main.gd"
+    },
+    {
+      "id": "AC-4",
+      "statement": "The headless smoke test passes with all existing and new checks green.",
+      "verify": "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd"
+    },
+    {
+      "id": "AC-5",
+      "statement": "docs/SYSTEMS.md mentions values system v1.",
+      "verify": "grep -q \"values system v1\" docs/SYSTEMS.md"
+    }
+  ],
+  "out_of_scope": [
+    "resident movement as entities",
+    "residency v2 (town hall process)",
+    "per-resident value assignment",
+    "demographics, alignment, virtues and expectations depth",
+    "economy, price or tax changes",
+    "new goods",
+    "art, audio or UI changes",
+    "Windows packaging"
+  ],
+  "stop_conditions": [
+    "needs a new dependency",
+    "needs a schema change beyond additive fields",
+    "breaks existing smoke test checks",
+    "changes gameplay rules beyond values tracking"
+  ],
+  "signatures": [
+    {
+      "role": "planner",
+      "agent": "planner-session",
+      "at": "2026-12-20T12:05:00Z",
+      "digest": "sha256:6637fbdf5506d40f07072d03eb07f320e291f82c3be99726a64c15cd4e879cd3"
+    },
+    {
+      "role": "director",
+      "agent": "director",
+      "at": "2026-12-20T12:10:00Z",
+      "digest": "sha256:6637fbdf5506d40f07072d03eb07f320e291f82c3be99726a64c15cd4e879cd3"
+    }
+  ]
+}

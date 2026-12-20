@@ -1,0 +1,20 @@
+{
+  "task_id": "T-036",
+  "contract_version": 1,
+  "gate": {
+    "rerun": true,
+    "commands": [
+      "grep -qw \"value_military\" game/scripts/main.gd && grep -qw \"value_wealth\" game/scripts/main.gd && grep -qw \"value_science\" game/scripts/main.gd && grep -qw \"value_culture\" game/scripts/main.gd && grep -qw \"value_nature\" game/scripts/main.gd && grep -qw \"value_faith\" game/scripts/main.gd",
+      "grep -qw \"get_values\" game/scripts/main.gd && grep -qw \"get_value\" game/scripts/main.gd && grep -qw \"set_value\" game/scripts/main.gd && grep -qw \"get_value_complements\" game/scripts/main.gd && grep -qw \"get_value_opposite\" game/scripts/main.gd && grep -qw \"get_value_harmony\" game/scripts/main.gd",
+      "grep -q \"VALUE_COMPLEMENTS\" game/scripts/main.gd && grep -q \"VALUE_OPPOSITES\" game/scripts/main.gd",
+      "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd",
+      "grep -q \"values system v1\" docs/SYSTEMS.md"
+    ],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "All ACs pass. Smoke SMOKE PASS, exit 0. Six value scores with hex relation tables, getters/setter, harmony, save/load backward compatible."
+}
