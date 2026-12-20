@@ -40,6 +40,12 @@ You are the town leader. You found the town from scratch on empty land next to a
 - Smoke test: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/smoke.gd` (prints `SMOKE PASS`).
 - Performance benchmark: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/perf.gd` (prints `PERF PASS`).
 
+## Development
+
+- Smoke test: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/smoke.gd` (prints `SMOKE PASS`).
+- Performance benchmark: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/perf.gd` (prints `PERF PASS` below 5.0 ms).
+- Run the game: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game res://scenes/main.tscn`.
+
 ## Controls
 
 - Mouse: place buildings, pan the camera.

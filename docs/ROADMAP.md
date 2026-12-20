@@ -100,6 +100,20 @@
 - Exit check: TBD.
 - Note: planned for a future distant version (D-009). Not part of Phase 3.
 
+## Scope Limits (v1)
+
+The following are out of scope for v1. They are deferred or rejected.
+
+- No multiplayer.
+- No web version.
+- No modding support.
+- No politics beyond the courthouse (Phase 10 deferred).
+- No weather and no seasons ("The Seasons' Giving" update).
+- No environmental events (Phase 14, future distant version).
+- No per-resident tracking beyond aggregate counts and v1 records.
+- No production chains beyond farm grain and brewery.
+- No Windows packaging until export templates are installed.
+
 ## Dependencies
 
 - Phase 4 depends on Phase 3 (economy needs macro view).
