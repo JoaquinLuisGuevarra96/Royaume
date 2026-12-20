@@ -38,4 +38,4 @@ Medieval town management simulation game (codename: royaume).
 - Planning docs: docs/REQUIREMENTS.md, docs/SYSTEMS.md, docs/ROADMAP.md, docs/ORCHESTRATION.md
 - Research: research/*.md
 - Game: game/**
-- State: TODO.md (state/ removed for a clean agent start)
+- State: TODO.md, HANDOFF.md, backlog/, inbox/, done/ (state/ removed for a clean agent start)
