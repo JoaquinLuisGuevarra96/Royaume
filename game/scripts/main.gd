@@ -19,11 +19,40 @@ var next_resident_id: int = 1
 var resident_needs_food: int = 0
 var resident_needs_drink: int = 0
 
+# Values system (T-036, hexagonal). Town-level scores (0..100) for six axes.
+var value_military: float = 0.0
+var value_wealth: float = 0.0
+var value_science: float = 0.0
+var value_culture: float = 0.0
+var value_nature: float = 0.0
+var value_faith: float = 0.0
+
 var build_mode: String = ""
 var total_income: int = 0
 var total_expenses: int = 0
 
 const INCOME_PER_VISIT := 10
+
+# Values system (T-036, hexagonal). Complement pairs (adjacent, mutual boosters) and
+# opposite pairs (across the hex, threshold-gated inverses).
+const VALUE_COMPLEMENTS := {
+	"military": ["wealth", "faith"],
+	"wealth": ["military", "science"],
+	"science": ["wealth", "culture"],
+	"culture": ["science", "nature"],
+	"nature": ["culture", "faith"],
+	"faith": ["nature", "military"],
+}
+const VALUE_OPPOSITES := {
+	"military": "culture",
+	"wealth": "nature",
+	"science": "faith",
+	"culture": "military",
+	"nature": "wealth",
+	"faith": "science",
+}
+const VALUE_NAMES := ["military", "wealth", "science", "culture", "nature", "faith"]
+const VALUE_OPPOSITE_PAIRS := [["military", "culture"], ["wealth", "nature"], ["science", "faith"]]
 const INN_COST := 50
 const TAVERN_COST := 100
 const TAVERN_INCOME := 20
@@ -813,6 +842,85 @@ func assign_resident_job(rid: int, building: String) -> bool:
 func get_resident_needs() -> Dictionary:
 	return {"food": resident_needs_food, "drink": resident_needs_drink}
 
+# Values system (T-036, hexagonal).
+func get_values() -> Dictionary:
+	return {
+		"military": value_military,
+		"wealth": value_wealth,
+		"science": value_science,
+		"culture": value_culture,
+		"nature": value_nature,
+		"faith": value_faith,
+	}
+
+func get_value(name: String) -> float:
+	match name:
+		"military":
+			return value_military
+		"wealth":
+			return value_wealth
+		"science":
+			return value_science
+		"culture":
+			return value_culture
+		"nature":
+			return value_nature
+		"faith":
+			return value_faith
+		_:
+			return 0.0
+
+func set_value(name: String, amount: float) -> void:
+	var v: float = clamp(amount, 0.0, 100.0)
+	match name:
+		"military":
+			value_military = v
+		"wealth":
+			value_wealth = v
+		"science":
+			value_science = v
+		"culture":
+			value_culture = v
+		"nature":
+			value_nature = v
+		"faith":
+			value_faith = v
+
+func get_value_complements(name: String) -> Array:
+	if VALUE_COMPLEMENTS.has(name):
+		return (VALUE_COMPLEMENTS[name] as Array).duplicate()
+	return []
+
+func get_value_opposite(name: String) -> String:
+	return str(VALUE_OPPOSITES.get(name, ""))
+
+func get_value_harmony() -> float:
+	# Base contribution from each score (scaled down).
+	var harmony: float = 0.0
+	for n in VALUE_NAMES:
+		harmony += get_value(n) * 0.1
+	# Complement boost: both members of a pair at or above 50.
+	var complement_boost: float = 0.0
+	for n in VALUE_NAMES:
+		for c in get_value_complements(n):
+			if get_value(n) >= 50.0 and get_value(c) >= 50.0:
+				complement_boost += 5.0
+	complement_boost = complement_boost / 2.0
+	harmony += complement_boost
+	# Opposite penalty: threshold-gated inverse when the gap exceeds 30.
+	var opposite_penalty: float = 0.0
+	for pair in VALUE_OPPOSITE_PAIRS:
+		var a: String = str(pair[0])
+		var b: String = str(pair[1])
+		var gap: float = absf(get_value(a) - get_value(b))
+		if gap > 30.0:
+			opposite_penalty += (gap - 30.0) * 0.5
+	harmony -= opposite_penalty
+	return harmony
+
+func get_value_happiness_bonus() -> float:
+	return clamp(get_value_harmony() * 0.05, -5.0, 5.0)
+
 func _business_cells_sorted() -> Array:
 	var g = _get_grid()
 	if g == null or not g.has_method("get_buildings"):
@@ -1211,6 +1319,12 @@ func save_game(slot: int = -1) -> bool:
 		"next_resident_id": next_resident_id,
 		"resident_needs_food": resident_needs_food,
 		"resident_needs_drink": resident_needs_drink,
+		"value_military": value_military,
+		"value_wealth": value_wealth,
+		"value_science": value_science,
+		"value_culture": value_culture,
+		"value_nature": value_nature,
+		"value_faith": value_faith,
 	}
 	var f := FileAccess.open(_save_path(slot), FileAccess.WRITE)
 	if f == null:
@@ -1297,6 +1411,13 @@ func load_game(slot: int = -1) -> bool:
 	# Resident needs (T-035): old saves default to 0.
 	resident_needs_food = int(parsed.get("resident_needs_food", 0))
 	resident_needs_drink = int(parsed.get("resident_needs_drink", 0))
+	# Values system (T-036): old saves default to 0.
+	value_military = float(parsed.get("value_military", 0.0))
+	value_wealth = float(parsed.get("value_wealth", 0.0))
+	value_science = float(parsed.get("value_science", 0.0))
+	value_culture = float(parsed.get("value_culture", 0.0))
+	value_nature = float(parsed.get("value_nature", 0.0))
+	value_faith = float(parsed.get("value_faith", 0.0))
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))

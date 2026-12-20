@@ -216,6 +216,50 @@ func _init():
 		if not (instance.get_resident_needs() is Dictionary):
 			failures.append("get_resident_needs did not return a Dictionary")
 
+	# Behavior: values system (T-036, hexagonal).
+	if instance.has_method("get_values"):
+		var vals: Dictionary = instance.get_values()
+		if vals.size() != 6:
+			failures.append("get_values did not return 6 values")
+		for vn in ["military", "wealth", "science", "culture", "nature", "faith"]:
+			if not vals.has(vn):
+				failures.append("get_values missing " + vn)
+	if instance.has_method("get_value_complements"):
+		if instance.get_value_complements("military").size() != 2:
+			failures.append("get_value_complements wrong count")
+	if instance.has_method("get_value_opposite"):
+		if str(instance.get_value_opposite("military")) != "culture":
+			failures.append("get_value_opposite wrong")
+	if instance.has_method("set_value") and instance.has_method("get_value"):
+		instance.set_value("military", 75.0)
+		if absf(instance.get_value("military") - 75.0) > 0.001:
+			failures.append("set_value/get_value roundtrip failed")
+		instance.set_value("military", 200.0)
+		if absf(instance.get_value("military") - 100.0) > 0.001:
+			failures.append("set_value did not clamp high")
+		instance.set_value("military", 0.0)
+	if instance.has_method("get_value_harmony"):
+		instance.set_value("military", 80.0)
+		instance.set_value("culture", 80.0)
+		var h_before: float = instance.get_value_harmony()
+		instance.set_value("culture", 10.0)
+		if instance.get_value_harmony() >= h_before:
+			failures.append("opposite penalty did not reduce harmony")
+		instance.set_value("military", 0.0)
+		instance.set_value("culture", 0.0)
+	# persistence of values
+	if instance.has_method("set_value"):
+		instance.set_value("wealth", 42.0)
+		if instance.save_game():
+			instance.value_wealth = 0.0
+			if instance.load_game():
+				if absf(instance.get_value("wealth") - 42.0) > 0.001:
+					failures.append("value_wealth did not persist across save/load")
+			else:
+				failures.append("load_game failed for values check")
+		else:
+			failures.append("save_game failed for values check")
+
 	# Behavior: tech effects (heavy_plow, three_field, stone_buildings, water_mill, scales_ledgers).
 	if instance.has_method("get_farm_amount") and instance.has_method("get_residents_per_house"):
 		instance.researched = []
