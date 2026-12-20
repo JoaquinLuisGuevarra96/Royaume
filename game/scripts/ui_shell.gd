@@ -34,6 +34,8 @@ var lbl_dash_passerbys: Label
 var lbl_dash_pop: Label
 var lbl_inn_level: Label
 var btn_inn_upgrade: Button
+# Performance pass (T-033): skip work for hidden panels.
+var _tech_sig: String = ""
 
 func _ready() -> void:
 	_main = get_parent()
@@ -381,6 +383,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			if _main != null and _main.has_method("grant_money") and _main.is_god_mode():
 				_main.grant_money(1000)
 
+# Performance pass (T-033): skip Label.text writes when the text is unchanged,
+# so the HUD does not trigger layout work every frame.
+func _set_text(label: Label, text: String) -> void:
+	if label != null and label.text != text:
+		label.text = text
+
 func _process(_delta: float) -> void:
 	if _main == null:
 		_main = get_parent()
@@ -389,27 +397,27 @@ func _process(_delta: float) -> void:
 	if _ts == null or not is_instance_valid(_ts):
 		_ts = _main.get_node_or_null("TimeSystem")
 	if _ts != null:
-		lbl_date.text = "Day %d, %02d:%02d" % [_ts.day, int(_ts.hour), int((_ts.hour - int(_ts.hour)) * 60)]
-		lbl_speed.text = "Speed: %dx%s" % [int(_ts.speed), " (paused)" if _ts.paused else ""]
-	lbl_money.text = "Money: %d" % _main.money
+		_set_text(lbl_date, "Day %d, %02d:%02d" % [_ts.day, int(_ts.hour), int((_ts.hour - int(_ts.hour)) * 60)])
+		_set_text(lbl_speed, "Speed: %dx%s" % [int(_ts.speed), " (paused)" if _ts.paused else ""])
+	_set_text(lbl_money, "Money: %d" % _main.money)
 	var zm: String = _main.build_mode if _main != null else ""
 	if zm.begins_with("zone_"):
-		lbl_zone.text = "Zone: %s" % zm.substr(5)
+		_set_text(lbl_zone, "Zone: %s" % zm.substr(5))
 	else:
-		lbl_zone.text = "Zone: none"
+		_set_text(lbl_zone, "Zone: none")
 	if _main != null:
-		lbl_stock.text = "Stock: ale %d, food %d, grain %d" % [_main.get_good_stock("ale"), _main.get_good_stock("food"), _main.get_good_stock("grain")]
+		_set_text(lbl_stock, "Stock: ale %d, food %d, grain %d" % [_main.get_good_stock("ale"), _main.get_good_stock("food"), _main.get_good_stock("grain")])
 		var bm: String = _main.build_mode
-		lbl_build.text = "Build: %s" % (bm if bm != "" else "none")
-	lbl_pop.text = "Population: %d" % _main.population
-	lbl_happy.text = "Happiness: %d" % int(_main.happiness)
+		_set_text(lbl_build, "Build: %s" % (bm if bm != "" else "none"))
+	_set_text(lbl_pop, "Population: %d" % _main.population)
+	_set_text(lbl_happy, "Happiness: %d" % int(_main.happiness))
 	# Tutorial hint: guided objectives (Phase 12, T-028).
 	if lbl_hint != null and _main != null and _main.has_method("get_tutorial_text"):
-		lbl_hint.text = _main.get_tutorial_text()
+		_set_text(lbl_hint, _main.get_tutorial_text())
 	# Inn level label and upgrade button (T-029).
 	if lbl_inn_level != null and _main != null and _main.has_method("get_inn_level"):
 		var ilvl: int = _main.get_inn_level()
-		lbl_inn_level.text = "Inn level: %d/%d" % [ilvl, _main.INN_MAX_LEVEL]
+		_set_text(lbl_inn_level, "Inn level: %d/%d" % [ilvl, _main.INN_MAX_LEVEL])
 		if btn_inn_upgrade != null:
 			if ilvl >= _main.INN_MAX_LEVEL:
 				btn_inn_upgrade.text = "Inn max level"
@@ -419,7 +427,7 @@ func _process(_delta: float) -> void:
 				btn_inn_upgrade.text = "Upgrade Inn - %d" % icost
 				btn_inn_upgrade.disabled = _main.money < icost
 	if lbl_sound != null and _main != null:
-		lbl_sound.text = "Sound: %s (K)" % ("on" if _main.audio_enabled else "off")
+		_set_text(lbl_sound, "Sound: %s (K)" % ("on" if _main.audio_enabled else "off"))
 	if lbl_trade != null and _main != null:
 		var cp: bool = false
 		if _main.has_method("is_caravan_present"):
@@ -427,10 +435,12 @@ func _process(_delta: float) -> void:
 		var md: bool = false
 		if _main.has_method("is_market_day"):
 			md = _main.is_market_day()
-		lbl_trade.text = "Trade: %s%s" % ["caravan here" if cp else "caravan away", " (market day)" if md else ""]
+		_set_text(lbl_trade, "Trade: %s%s" % ["caravan here" if cp else "caravan away", " (market day)" if md else ""])
 	if lbl_court != null and _main != null:
 		var cc: int = 0
-		if _main.has_method("get_courthouse_count"):
+		if "cached_courthouses" in _main:
+			cc = _main.cached_courthouses
+		elif _main.has_method("get_courthouse_count"):
 			cc = _main.get_courthouse_count()
 		var cr: float = 0.0
 		if _main.has_method("get_crime"):
@@ -438,26 +448,25 @@ func _process(_delta: float) -> void:
 		var law: bool = false
 		if _main.has_method("is_curfew_active"):
 			law = _main.is_curfew_active()
-		lbl_court.text = "Court: %d, crime %d, curfew %s (U)" % [cc, int(cr), "on" if law else "off"]
+		_set_text(lbl_court, "Court: %d, crime %d, curfew %s (U)" % [cc, int(cr), "on" if law else "off"])
 	# Debug overlay (developer tools, T-020).
 	if debug_overlay != null and _main != null:
 		var dm: bool = false
 		if _main.has_method("is_debug_mode"):
 			dm = _main.is_debug_mode()
-		debug_overlay.visible = dm
+		if debug_overlay.visible != dm:
+			debug_overlay.visible = dm
 		if dm and _main.has_method("get_debug_overlay_text"):
 			debug_overlay.text = _main.get_debug_overlay_text()
 	# Dashboard (developer tools, T-020).
 	if dashboard_panel != null and _main != null and dashboard_open:
-		if lbl_dash_money != null:
-			lbl_dash_money.text = "Money: %d" % _main.money
+		_set_text(lbl_dash_money, "Money: %d" % _main.money)
 		if lbl_dash_income != null and _main.has_method("get_budget"):
 			var b: Dictionary = _main.get_budget()
-			lbl_dash_income.text = "Income: %d" % int(b.get("income", 0))
+			_set_text(lbl_dash_income, "Income: %d" % int(b.get("income", 0)))
 		if lbl_dash_passerbys != null and _main.has_method("get_passerby_count"):
-			lbl_dash_passerbys.text = "Passerbys: %d" % _main.get_passerby_count()
-		if lbl_dash_pop != null:
-			lbl_dash_pop.text = "Population: %d" % _main.population
+			_set_text(lbl_dash_passerbys, "Passerbys: %d" % _main.get_passerby_count())
+		_set_text(lbl_dash_pop, "Population: %d" % _main.population)
 	if lbl_alerts != null and _main != null:
 		var alerts: Array = []
 		if _main.get_good_stock("food") + _main.get_good_stock("grain") <= 0:
@@ -467,22 +476,27 @@ func _process(_delta: float) -> void:
 		if _main.happiness < 40.0 or (_main.has_method("get_unemployed_count") and _main.get_unemployed_count() > 0):
 			alerts.append("Unhappy residents")
 		if alerts.is_empty():
-			lbl_alerts.text = "Alerts: none"
+			_set_text(lbl_alerts, "Alerts: none")
 		else:
-			lbl_alerts.text = "Alerts: " + ", ".join(alerts)
-	var budget: Dictionary = {"income": 0, "expenses": 0, "net": 0}
-	if _main.has_method("get_budget"):
-		budget = _main.get_budget()
-	lbl_budget_income.text = "Income: %d" % int(budget.get("income", 0))
-	lbl_budget_expenses.text = "Expenses: %d" % int(budget.get("expenses", 0))
-	lbl_budget_net.text = "Net: %d" % int(budget.get("net", 0))
-	var techs: Dictionary = _main.get_techs() if _main.has_method("get_techs") else {}
-	for tech_id in lbl_techs:
-		if not techs.has(tech_id):
-			continue
-		var tech: Dictionary = techs[tech_id]
-		var status := _tech_status(tech_id, tech)
-		var label: Label = lbl_techs[tech_id]
-		label.text = "%s (%s) - %d money, %d h - unlocks: %s [%s]" % [tech["name"], tech["group"], int(tech["cost"]), int(tech["hours"]), tech["unlocks"], status]
-		var btn: Button = btn_techs[tech_id]
-		btn.disabled = status != "Available"
+			_set_text(lbl_alerts, "Alerts: " + ", ".join(alerts))
+	if budget_open and lbl_budget_income != null:
+		var budget: Dictionary = {"income": 0, "expenses": 0, "net": 0}
+		if _main.has_method("get_budget"):
+			budget = _main.get_budget()
+		_set_text(lbl_budget_income, "Income: %d" % int(budget.get("income", 0)))
+		_set_text(lbl_budget_expenses, "Expenses: %d" % int(budget.get("expenses", 0)))
+		_set_text(lbl_budget_net, "Net: %d" % int(budget.get("net", 0)))
+	if tech_open and lbl_techs.size() > 0:
+		var tech_sig: String = "%s|%s|%d|%.1f" % [str(_main.researched), str(_main.current_research), _main.money, _main.research_hours_left]
+		if tech_sig != _tech_sig:
+			_tech_sig = tech_sig
+			var techs: Dictionary = _main.get_techs() if _main.has_method("get_techs") else {}
+			for tech_id in lbl_techs:
+				if not techs.has(tech_id):
+					continue
+				var tech: Dictionary = techs[tech_id]
+				var status := _tech_status(tech_id, tech)
+				var label: Label = lbl_techs[tech_id]
+				_set_text(label, "%s (%s) - %d money, %d h - unlocks: %s [%s]" % [tech["name"], tech["group"], int(tech["cost"]), int(tech["hours"]), tech["unlocks"], status])
+				var btn: Button = btn_techs[tech_id]
+				btn.disabled = status != "Available"
