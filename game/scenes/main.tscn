@@ -28,3 +28,5 @@ script = ExtResource("5_ui")
 
 [node name="Passerbys" type="Node2D" parent="."]
 script = ExtResource("6_spawner")
+
+[node name="Residents" type="Node2D" parent="."]
