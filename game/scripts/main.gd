@@ -11,6 +11,14 @@ var population: int = 0
 var happiness: float = 50.0
 var inn_level: int = 1
 
+# Per-resident tracking (T-034). Economy still uses the aggregate `population`.
+var residents: Array = []
+var next_resident_id: int = 1
+
+# Resident needs (T-035). Aggregate needs per 4 residents: food and drink units demanded.
+var resident_needs_food: int = 0
+var resident_needs_drink: int = 0
+
 var build_mode: String = ""
 var total_income: int = 0
 var total_expenses: int = 0
@@ -773,6 +781,38 @@ func get_resident_count() -> int:
 func get_resident_capacity() -> int:
 	return get_housing_count() * get_residents_per_house()
 
+func add_resident(origin: String = "passerby") -> int:
+	var rid: int = next_resident_id
+	next_resident_id += 1
+	residents.append({"id": rid, "origin": origin, "housing_cell": Vector2i(-1, -1), "employed_building": ""})
+	return rid
+
+func get_resident_record_count() -> int:
+	return residents.size()
+
+func get_resident_by_id(rid: int) -> Dictionary:
+	for r in residents:
+		if int(r.get("id", -1)) == rid:
+			return r.duplicate()
+	return {}
+
+func assign_resident_housing(rid: int, cell: Vector2i) -> bool:
+	for r in residents:
+		if int(r.get("id", -1)) == rid:
+			r["housing_cell"] = cell
+			return true
+	return false
+
+func assign_resident_job(rid: int, building: String) -> bool:
+	for r in residents:
+		if int(r.get("id", -1)) == rid:
+			r["employed_building"] = building
+			return true
+	return false
+
+func get_resident_needs() -> Dictionary:
+	return {"food": resident_needs_food, "drink": resident_needs_drink}
+
 func _business_cells_sorted() -> Array:
 	var g = _get_grid()
 	if g == null or not g.has_method("get_buildings"):
@@ -822,8 +862,12 @@ func get_unemployed_count() -> int:
 func _run_consumption() -> void:
 	var residents: int = get_resident_count()
 	if residents <= 0:
+		resident_needs_food = 0
+		resident_needs_drink = 0
 		return
 	var demand: int = max(1, residents / 4)
+	resident_needs_drink = demand
+	resident_needs_food = demand
 	# Ale and food come from the town stock; grain counts as food for residents.
 	var food_available: int = get_good_stock("food") + get_good_stock("grain")
 	var had_stock: bool = get_good_stock("ale") >= demand and food_available >= demand
@@ -951,6 +995,7 @@ func on_passerby_visited() -> void:
 		population += 1
 		money += RESIDENCY_FEE
 		total_income += RESIDENCY_FEE
+		add_resident("passerby")
 
 func restock_inn() -> bool:
 	if money < RESTOCK_COST:
@@ -1162,6 +1207,10 @@ func save_game(slot: int = -1) -> bool:
 		"last_market_day": last_market_day,
 		"tutorial_step": tutorial_step,
 		"inn_level": inn_level,
+		"residents": residents.duplicate(),
+		"next_resident_id": next_resident_id,
+		"resident_needs_food": resident_needs_food,
+		"resident_needs_drink": resident_needs_drink,
 	}
 	var f := FileAccess.open(_save_path(slot), FileAccess.WRITE)
 	if f == null:
@@ -1236,6 +1285,18 @@ func load_game(slot: int = -1) -> bool:
 	tutorial_step = int(parsed.get("tutorial_step", 0))
 	# Old saves without inn_level load at level 1; the loaded level is clamped.
 	inn_level = clampi(int(parsed.get("inn_level", 1)), 1, INN_MAX_LEVEL)
+	# Per-resident tracking (T-034): old saves load with an empty array.
+	residents = []
+	if parsed.has("residents") and parsed["residents"] is Array:
+		for e in parsed["residents"]:
+			if e is Dictionary:
+				residents.append(e.duplicate())
+	next_resident_id = int(parsed.get("next_resident_id", 1))
+	if next_resident_id < 1:
+		next_resident_id = 1
+	# Resident needs (T-035): old saves default to 0.
+	resident_needs_food = int(parsed.get("resident_needs_food", 0))
+	resident_needs_drink = int(parsed.get("resident_needs_drink", 0))
 	var ts = _get_time()
 	if ts != null:
 		ts.hour = float(parsed.get("time_hour", 8.0))

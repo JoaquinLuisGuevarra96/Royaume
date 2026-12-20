@@ -338,4 +338,5 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Resident count = housing count * 4 (aggregate).
 - Housing provides capacity (4 per house). Residents are admitted from passerbys at an inn when capacity is available, for a residency fee. Residents are employed at existing businesses; each business holds 4 workers. Workers auto-assign to open slots; unemployed residents lower happiness.
 - Consumption: every 60 seconds of game time, residents consume 1 ale and 1 food per 4 residents from the town stock; grain counts as food. Rent of 1 money per employed resident is collected. Happiness rises on sufficient stock, falls on shortage.
-- Residents are aggregate in v1; per-resident tracking deferred.
+- Residents are aggregate in v1 for economy (count, consumption, rent, workers). Per-resident tracking v1 (T-034) stores individual records (id, origin, housing cell, employed building) without changing the aggregate economy. add_resident is called when a passerby is admitted. Records persist across save/load (old saves load empty).
+- Needs and wants depth v1 (T-035): resident needs for food and drink are tracked (get_resident_needs). Consumption reacts to shortages (happiness falls) and surpluses (happiness rises).

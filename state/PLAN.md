@@ -1,7 +1,29 @@
 # Plan
 
 ## Goal
-Current: none (T-033 performance pass v1 accepted). Shipped: T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+Current: population depth v1 (T-034 per-resident tracking + T-035 needs/wants depth, Phase 6). Shipped: T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+
+## Agenda (step [0], accepted 2026-12-20T11:00:00Z, amended 2026-12-20T11:10:00Z)
+- Ready tasks: T-034 per-resident tracking v1 (controlled, development, depends T-033); T-035 needs and wants depth v1 (controlled, development, depends T-034).
+- Blocked tasks: none.
+- Deferred tasks: T-036 values system; T-037 resident movement; T-038 residency v2 via town hall; Windows packaging (later version, when playable/satisfying); inn rework v2; production chains and economy note; environmental events; seasons; politics; content buildings; perf in CI; audio volume.
+- Open decisions: final v1 building list; Great Sickness trigger (future).
+- Accepted option: T-034 + T-035 in one session. MINOR bump. Branch feat/population-depth. T-034 amendment: call add_resident when a passerby is admitted in on_passerby_visited.
+- This session will NOT do: values system, resident movement entities, residency v2, economy/price changes, new goods, art/audio, packaging, content buildings.
+- Predicted semver bump: MINOR (feat). Branch: feat/population-depth. Hold: none.
+- Review mode: same-context (review: "same-context", fresh_context: false).
+
+## Scope (T-034 + T-035)
+In: residents array and next_resident_id in main.gd; add_resident (also called on passerby admission), get_resident_record_count, get_resident_by_id, assign_resident_housing, assign_resident_job; resident needs tracking (get_resident_needs) and consumption/happiness reaction; save/load persistence (backward compatible); smoke checks; docs (SYSTEMS.md section 5).
+Out: values system, resident movement, residency v2, economy/price changes, new goods, art/audio, packaging, content buildings.
+
+## Commit outline (T-034 + T-035)
+1. docs(state): accept T-034/T-035 plan and co-signed contracts
+2. feat(main): add per-resident tracking records
+3. feat(main): add resident needs and wants depth
+4. test(smoke): add per-resident tracking and needs checks
+5. docs(systems): describe per-resident tracking and needs v1
+6. docs(state): close session
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
