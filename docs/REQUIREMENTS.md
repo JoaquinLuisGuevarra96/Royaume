@@ -81,3 +81,9 @@ The systems should match or try to match real medieval data. Key facts to build 
 - Exact name of the game (codename "royaume" for now).
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Whether to include the post-Black Death event as a late-game scenario.
+
+## 10. Verification and Evidence
+
+- Smoke test (observed): `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/smoke.gd` prints `SMOKE PASS`.
+- Performance benchmark (observed): `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/perf.gd` prints `PERF PASS` below 5.0 ms.
+- Evidence labels: observed (run on this machine), documented (in this file), designed (planned, not yet run), tested (covered by smoke/perf).
