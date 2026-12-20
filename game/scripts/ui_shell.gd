@@ -125,6 +125,7 @@ func _ready() -> void:
 		["Farm (G)", "farm", _main.FARM_COST],
 		["Counting House (L)", "counting_house", _main.COUNTING_HOUSE_COST],
 		["Courthouse (J)", "courthouse", _main.COURTHOUSE_COST],
+		["Town Hall", "town_hall", _main.TOWN_HALL_COST],
 		["Brewery", "brewery", _main.BREWERY_COST],
 	]
 	for item in build_items:
