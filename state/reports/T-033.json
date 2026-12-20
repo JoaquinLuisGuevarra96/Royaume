@@ -1,0 +1,47 @@
+{
+  "task_id": "T-033",
+  "contract_version": 1,
+  "contract_digest": "sha256:e451c337c62763c30d4fd81fba88a6707bb4cee1d0e3b7f6f541ad6f654441cf",
+  "builder": {"agent": "builder-session", "fresh_context": false},
+  "artifacts_changed": [
+    {"path": "game/scripts/main.gd", "digest": "sha256:0ddb6439fcf19165a3590ddee51d3ec9bd760604bb755165b8b380f400d5b734", "lines": "+56/-19"},
+    {"path": "game/scripts/ui_shell.gd", "digest": "sha256:6ab0594bbd4e5bfa2c0d741fe64f30df360e87c776575c32531c13c0d922c9de", "lines": "+95/-72"},
+    {"path": "game/scripts/passerby.gd", "digest": "sha256:96e3475d80a68880f9a5a2a2aa6373c97a6c326d1d783f506cab1689e52dfa95", "lines": "+28/-12"},
+    {"path": "game/scripts/passerby_spawner.gd", "digest": "sha256:26db9ddb71f06af56b722207d350de19d4608c02b821fbbee9df50f44ea8ea67", "lines": "+32/-18"},
+    {"path": "game/tests/perf.gd", "digest": "sha256:b5dcb2bf4adae5ea6af5c43a9a36024de1d2d284507ea4a40f27f4e2e1a74e2c", "lines": "+101/-0"},
+    {"path": "game/tests/smoke.gd", "digest": "sha256:b4022d09d221ed8827979c2dfed60db0935195f483264cf01e344320ebcc3d23", "lines": "+17/-0"},
+    {"path": "docs/SYSTEMS.md", "digest": "sha256:8b560031c260cc0dee481bfc691b29d1a3cd15932129ab23fce5dd2b809a2a40", "lines": "+1/-0"},
+    {"path": "docs/ROADMAP.md", "digest": "sha256:3b7e6ce07f267adf4579a6b0bc71e668e2d07e735d27d291121b1e5f2c872ce8", "lines": "+1/-1"}
+  ],
+  "performance": {
+    "benchmark": "game/tests/perf.gd",
+    "command": "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/perf.gd",
+    "workload": "20 buildings, 40 passerbys, 300 iterations of main._process(1/60) + ui._process(1/60) + passerby._process(1/60); warm-up 10 iterations; avg_ms is total wall time / 300",
+    "hardware": "Intel(R) Core(TM) i7-4710MQ CPU @ 2.50GHz, Windows 10 Home Single Language",
+    "godot_version": "4.8.stable.official.6b1d9928d",
+    "runs": {
+      "baseline": [3.6079, 3.3974, 3.1616],
+      "after": [1.8925, 1.9569, 1.8763]
+    },
+    "baseline_avg_ms": 3.3890,
+    "after_avg_ms": 1.9086,
+    "change": "-43.7% (about 1.78x faster on this workload)",
+    "extra_check_run_ms": 1.4643,
+    "notes": "Baseline runs 3.6079 / 3.3974 / 3.1616 ms were measured on unmodified main code (commit 1740578) with perf.gd added. A first optimization round (label text diffing, cached counts, in-place timers, cached passerby state) gave 4.2122 / 3.1778 / 3.2092 ms (mean 3.5330 ms), inside run noise. The second round (read the grid buildings dictionary without copying it; skip hidden budget/tech panel work; cache tech list by state signature) gave the after numbers above. Variation across runs is about 0.5 ms on this machine."
+  },
+  "criteria_results": [
+    {"id": "AC-1", "status": "pass", "evidence": "grep func _set_text and count >= 9 in ui_shell.gd: exit 0"},
+    {"id": "AC-2", "status": "pass", "evidence": "grep cached_counting_houses, cached_courthouses, BUILDING_COUNT_REFRESH in main.gd: exit 0"},
+    {"id": "AC-3", "status": "pass", "evidence": "business_timers[cell] = t present and no var timers in main.gd: exit 0"},
+    {"id": "AC-4", "status": "pass", "evidence": "no direction.normalized() * SPEED, unit_direction present, var main_node present, no get_node_or_null in spawner: exit 0"},
+    {"id": "AC-5", "status": "pass", "evidence": "perf.gd: PERF avg_ms=1.4643 PERF PASS, exit 0 (below 5.0 ms)"},
+    {"id": "AC-6", "status": "pass", "evidence": "report records baseline_avg_ms, after_avg_ms, 3 runs each, hardware and Godot version"},
+    {"id": "AC-7", "status": "pass", "evidence": "headless smoke: SMOKE PASS, exit 0"},
+    {"id": "AC-8", "status": "pass", "evidence": "SYSTEMS.md has performance pass and perf.gd; ROADMAP.md has performance pass and Windows packaging: exit 0"}
+  ],
+  "deviations": ["second optimization round added hidden-panel skips and grid dictionary reuse after the first round showed no gain beyond noise; scope and behavior unchanged"],
+  "gaps": ["benchmark is headless and measures script update loops only; rendering and real frame pacing were not measured"],
+  "risks": ["run-to-run variance on this laptop is about 0.5 ms; the 3-run means differ by 1.48 ms"],
+  "stop_condition_hit": null,
+  "confidence": "medium"
+}

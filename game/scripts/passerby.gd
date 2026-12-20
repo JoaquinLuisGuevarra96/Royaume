@@ -23,6 +23,12 @@ const DIRECTIONS_8 := [
 ]
 
 var direction := Vector2.RIGHT
+# Performance pass (T-033): cache the unit direction and grid method support.
+var unit_direction := Vector2.RIGHT
+var _grid_checked := false
+var _has_inn_at := false
+var _has_tavern_at := false
+var _has_market_at := false
 var grid: Node = null
 var time_sys: Node = null
 var _visited := false
@@ -50,12 +56,14 @@ func set_direction(dir: Vector2) -> void:
 		if dotv > best_dot:
 			best_dot = dotv
 			best_idx = i
-	direction = DIRECTIONS_8[best_idx].normalized()
+			direction = DIRECTIONS_8[best_idx].normalized()
+		unit_direction = direction
 
 func set_direction_8(index: int) -> void:
 	if index < 0 or index >= DIRECTIONS_8.size():
 		return
 	direction = DIRECTIONS_8[index].normalized()
+	unit_direction = direction
 
 func get_direction_index() -> int:
 	for i in range(DIRECTIONS_8.size()):
@@ -66,22 +74,27 @@ func get_direction_index() -> int:
 func _process(delta: float) -> void:
 	if time_sys != null and time_sys.paused:
 		return
-	position += direction.normalized() * SPEED * delta
+	position += unit_direction * SPEED * delta
 	if grid != null:
+		if not _grid_checked:
+			_grid_checked = true
+			_has_inn_at = grid.has_method("is_inn_at")
+			_has_tavern_at = grid.has_method("is_tavern_at")
+			_has_market_at = grid.has_method("is_market_at")
 		var cell := Vector2i(int(floor(position.x / CELL_SIZE)), int(floor(position.y / CELL_SIZE)))
-		if grid.has_method("is_inn_at") and grid.is_inn_at(cell):
+		if _has_inn_at and grid.is_inn_at(cell):
 			if not _visited:
 				_visited = true
 				visited_inn.emit()
 			queue_free()
 			return
-		if grid.has_method("is_tavern_at") and grid.is_tavern_at(cell):
+		if _has_tavern_at and grid.is_tavern_at(cell):
 			if not _visited:
 				_visited = true
 				visited_tavern.emit()
 			queue_free()
 			return
-		if grid.has_method("is_market_at") and grid.is_market_at(cell):
+		if _has_market_at and grid.is_market_at(cell):
 			if not _visited:
 				_visited = true
 				visited_market.emit()

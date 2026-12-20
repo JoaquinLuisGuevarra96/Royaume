@@ -1667,6 +1667,18 @@ func _init():
 			failures.append("music did not restart when sound is on")
 		instance.audio_enabled = saved_audio_enabled
 
+	# Behavior: performance pass (T-033).
+	if not instance.has_method("_get_buildings_ref") or not instance.has_method("_refresh_building_counts"):
+		failures.append("performance pass helpers missing in main.gd")
+	if ui != null and not ui.has_method("_set_text"):
+		failures.append("performance pass _set_text helper missing in ui_shell.gd")
+	if grid != null and instance.has_method("get_courthouse_count"):
+		instance._process(2.0)
+		if instance.cached_courthouses != instance.get_courthouse_count():
+			failures.append("cached courthouse count does not match")
+		if instance.cached_counting_houses < 0:
+			failures.append("cached counting house count is negative")
+
 	if failures.size() > 0:
 		_fail(", ".join(failures))
 		return
