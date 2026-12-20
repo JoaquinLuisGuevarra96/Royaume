@@ -839,10 +839,10 @@ func get_resident_count() -> int:
 func get_resident_capacity() -> int:
 	return get_housing_count() * get_residents_per_house()
 
-func add_resident(origin: String = "passerby") -> int:
+func add_resident(origin: String = "passerby", age: String = "adult") -> int:
 	var rid: int = next_resident_id
 	next_resident_id += 1
-	residents.append({"id": rid, "origin": origin, "housing_cell": Vector2i(-1, -1), "employed_building": ""})
+	residents.append({"id": rid, "origin": origin, "age": age, "housing_cell": Vector2i(-1, -1), "employed_building": ""})
 	return rid
 
 func get_resident_record_count() -> int:
@@ -870,6 +870,21 @@ func assign_resident_job(rid: int, building: String) -> bool:
 
 func get_resident_needs() -> Dictionary:
 	return {"food": resident_needs_food, "drink": resident_needs_drink}
+
+# Population depth v2 (T-039): demographics. Counts residents by age group.
+func get_demographics() -> Dictionary:
+	var children: int = 0
+	var adults: int = 0
+	var elders: int = 0
+	for r in residents:
+		match str(r.get("age", "adult")):
+			"child":
+				children += 1
+			"elder":
+				elders += 1
+			_:
+				adults += 1
+	return {"children": children, "adults": adults, "elders": elders}
 
 # Resident entities (T-037). Moving entities; aggregate economy stays unchanged.
 func get_resident_entity_count() -> int:
@@ -1115,6 +1130,7 @@ func sell_produce(n: int = 1) -> bool:
 func on_tavern_visited() -> void:
 	var gain: int = get_tavern_income()
 	if get_farm_stock_total() > 0:
+		take_good("grain", 1)
 		gain += TAVERN_FARM_BONUS
 	var had_both: bool = get_good_stock("ale") > 0 and get_good_stock("food") > 0
 	var had_one: bool = (get_good_stock("ale") > 0) != (get_good_stock("food") > 0)
@@ -1469,7 +1485,10 @@ func load_game(slot: int = -1) -> bool:
 	if parsed.has("residents") and parsed["residents"] is Array:
 		for e in parsed["residents"]:
 			if e is Dictionary:
-				residents.append(e.duplicate())
+				var rec: Dictionary = e.duplicate()
+				if not rec.has("age"):
+					rec["age"] = "adult"
+				residents.append(rec)
 	next_resident_id = int(parsed.get("next_resident_id", 1))
 	if next_resident_id < 1:
 		next_resident_id = 1
