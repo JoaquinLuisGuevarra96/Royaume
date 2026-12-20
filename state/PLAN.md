@@ -1,7 +1,17 @@
 # Plan
 
 ## Goal
-Current: residency v2 via town hall v1 (T-038, Phase 6/7 depth). Shipped: T-037 resident movement as entities v1, T-036 values system v1, T-035 needs/wants depth v1, T-034 per-resident tracking v1, T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+Current: population depth v2 (demographics) plus economy balance v1 (T-039, Phase 6 depth). Shipped: T-038 residency v2 via town hall v1, T-037 resident movement as entities v1, T-036 values system v1, T-035 needs/wants depth v1, T-034 per-resident tracking v1, T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+
+## Agenda (step [0], accepted 2026-12-20T15:00:00Z)
+- Ready tasks: T-039 population depth v2 (demographics) + economy balance v1 (controlled, development, depends T-038). Contract T-039 v1 co-signed.
+- Blocked tasks: none.
+- Deferred tasks: content buildings (next session); inn rework v2; alignment, virtues, expectations, per-resident values; Windows packaging; production chains/economy note remainder; environmental events; seasons; politics; perf in CI; audio volume.
+- Open decisions: final v1 building list; Great Sickness trigger (future).
+- Accepted option: T-039 population depth v2 (demographics) plus economy balance v1. MINOR bump. Branch feat/population-depth-v2. Add per-resident age (child/adult/elder), get_demographics(); tavern farm bonus now consumes 1 grain. Smoke checks and docs.
+- This session will NOT do: alignment/virtues/expectations/per-resident values, content buildings, inn rework v2, economy/price changes beyond the tavern bonus costing, new goods, art/audio, packaging.
+- Predicted semver bump: MINOR (feat). Branch: feat/population-depth-v2. Hold: none.
+- Review mode: same-context (review: "same-context", fresh_context: false).
 
 ## Agenda (step [0], accepted 2026-12-20T14:00:00Z)
 - Ready tasks: T-038 residency v2 via town hall v1 (controlled, development, depends T-037). Not yet in TASKS.md; will be added at [1].
