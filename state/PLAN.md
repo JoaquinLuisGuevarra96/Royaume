@@ -1,7 +1,18 @@
 # Plan
 
 ## Goal
-Current: values system v1 (T-036, hexagonal, Phase 6 depth). Shipped: T-035 needs/wants depth v1, T-034 per-resident tracking v1, T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+Current: resident movement as entities v1 (T-037, Phase 6 depth). Shipped: T-036 values system v1, T-035 needs/wants depth v1, T-034 per-resident tracking v1, T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+
+## Agenda (step [0], accepted 2026-12-20T13:00:00Z)
+- Ready tasks: T-037 resident movement as entities v1 (controlled, development, depends T-036). Not yet in TASKS.md; will be added at [1].
+- Blocked tasks: none.
+- Deferred tasks: T-038 residency v2 via town hall; Windows packaging (later version, when playable/satisfying); inn rework v2; production chains and economy note; environmental events; seasons; politics; content buildings; perf in CI; audio volume; remaining Phase 6 depth (demographics, alignment, virtues, expectations, per-resident values).
+- Open decisions: final v1 building list; Great Sickness trigger (future).
+- Open proposals fitting the session: 'Make the game playable' (partial); residency v2; inn rework v2; production chains/economy note; perf in CI; audio volume.
+- Accepted option: T-037 resident movement as entities v1. MINOR bump. Branch feat/resident-movement. Residents become moving entities (like passerbys): spawn at housing, move toward assigned workplace, 8-direction travel, despawn on bounds, save/load positions. High risk: rendering, performance, save/load of positions.
+- This session will NOT do: residency v2, economy/price changes, new goods, art/audio, packaging, content buildings, demographics/alignment/virtues/expectations depth.
+- Predicted semver bump: MINOR (feat). Branch: feat/resident-movement. Hold: none.
+- Review mode: same-context (review: "same-context", fresh_context: false).
 
 ## Agenda (step [0], accepted 2026-12-20T12:00:00Z)
 - Ready tasks: T-036 values system v1 (controlled, development, depends T-035). Not yet in TASKS.md; will be added at [1].
@@ -297,3 +308,9 @@ Out: external audio asset files, volume sliders, dynamic music, audio settings s
 - Open tasks: none. Blockers: none.
 - Deferred to next session: T-037 resident movement as entities, T-038 residency v2 via town hall, Windows packaging (until playable/satisfying), inn rework v2, production chains/economy note, environmental events, seasons, politics, content buildings, perf in CI, audio volume, remaining Phase 6 depth (demographics, alignment, virtues, expectations).
 - Next: T-037 resident movement as entities or T-038 residency v2 via town hall.
+
+## Carry-forward (written at session close)
+- T-037 accepted: resident movement as entities v1. resident.gd with 8-direction travel, speed 60, despawn on bounds. main.gd exposes spawn_resident_entity, get_resident_entity_count, clear_resident_entities. Entities persist across save/load (positions). Smoke PASS.
+- Open tasks: none. Blockers: none.
+- Deferred to next session: T-038 residency v2 via town hall, Windows packaging (until playable/satisfying), inn rework v2, production chains/economy note, environmental events, seasons, politics, content buildings, perf in CI, audio volume, remaining Phase 6 depth (demographics, alignment, virtues, expectations, per-resident values).
+- Next: T-038 residency v2 via town hall or another deferred item.

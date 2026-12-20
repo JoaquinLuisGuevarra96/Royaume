@@ -15,6 +15,9 @@ var inn_level: int = 1
 var residents: Array = []
 var next_resident_id: int = 1
 
+# Resident entities (T-037). Moving entity nodes; aggregate economy stays unchanged.
+var resident_entities: Array = []
+
 # Resident needs (T-035). Aggregate needs per 4 residents: food and drink units demanded.
 var resident_needs_food: int = 0
 var resident_needs_drink: int = 0
@@ -842,6 +845,41 @@ func assign_resident_job(rid: int, building: String) -> bool:
 func get_resident_needs() -> Dictionary:
 	return {"food": resident_needs_food, "drink": resident_needs_drink}
 
+# Resident entities (T-037). Moving entities; aggregate economy stays unchanged.
+func get_resident_entity_count() -> int:
+	var alive: int = 0
+	for e in resident_entities:
+		if is_instance_valid(e):
+			alive += 1
+	return alive
+
+func spawn_resident_entity(pos: Vector2 = Vector2(64.0, 64.0), dir_index: int = 2) -> Node:
+	var container: Node = get_node_or_null("Residents")
+	if container == null:
+		container = self
+	var r = load("res://scripts/resident.gd").new()
+	r.position = pos
+	r.time_sys = get_node_or_null("TimeSystem")
+	var g = _get_grid()
+	r.grid = g
+	r.set_direction_8(dir_index)
+	container.add_child(r)
+	resident_entities.append(r)
+	return r
+
+func clear_resident_entities() -> void:
+	for e in resident_entities:
+		if is_instance_valid(e):
+			e.queue_free()
+	resident_entities.clear()
+
+func _resident_entities_save() -> Array:
+	var out: Array = []
+	for e in resident_entities:
+		if is_instance_valid(e):
+			out.append({"x": int(e.position.x), "y": int(e.position.y)})
+	return out
+
 # Values system (T-036, hexagonal).
 func get_values() -> Dictionary:
 	return {
@@ -1319,6 +1357,7 @@ func save_game(slot: int = -1) -> bool:
 		"next_resident_id": next_resident_id,
 		"resident_needs_food": resident_needs_food,
 		"resident_needs_drink": resident_needs_drink,
+		"resident_entities": _resident_entities_save(),
 		"value_military": value_military,
 		"value_wealth": value_wealth,
 		"value_science": value_science,
@@ -1411,6 +1450,12 @@ func load_game(slot: int = -1) -> bool:
 	# Resident needs (T-035): old saves default to 0.
 	resident_needs_food = int(parsed.get("resident_needs_food", 0))
 	resident_needs_drink = int(parsed.get("resident_needs_drink", 0))
+	# Resident entities (T-037): old saves load with none. Clear then restore positions.
+	clear_resident_entities()
+	if parsed.has("resident_entities") and parsed["resident_entities"] is Array:
+		for e in parsed["resident_entities"]:
+			if e is Dictionary:
+				spawn_resident_entity(Vector2(float(e.get("x", 0)), float(e.get("y", 0))), 2)
 	# Values system (T-036): old saves default to 0.
 	value_military = float(parsed.get("value_military", 0.0))
 	value_wealth = float(parsed.get("value_wealth", 0.0))
