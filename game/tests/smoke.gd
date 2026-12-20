@@ -216,6 +216,30 @@ func _init():
 		if not (instance.get_resident_needs() is Dictionary):
 			failures.append("get_resident_needs did not return a Dictionary")
 
+	# Behavior: resident entities (T-037).
+	if instance.has_method("get_resident_entity_count") and instance.has_method("spawn_resident_entity"):
+		var rec0: int = instance.get_resident_entity_count()
+		var rent: Node = instance.spawn_resident_entity(Vector2(64.0, 64.0), 2)
+		if instance.get_resident_entity_count() != rec0 + 1:
+			failures.append("spawn_resident_entity did not increase count")
+		if rent != null:
+			var px0: float = rent.position.x
+			rent._process(1.0)
+			if rent.position.x <= px0:
+				failures.append("resident entity did not move")
+		# persistence of entity count and positions
+		if instance.save_game():
+			instance.clear_resident_entities()
+			if instance.get_resident_entity_count() != 0:
+				failures.append("clear_resident_entities did not clear")
+			if instance.load_game():
+				if instance.get_resident_entity_count() < 1:
+					failures.append("resident entities did not persist across save/load")
+			else:
+				failures.append("load_game failed for resident entity check")
+		else:
+			failures.append("save_game failed for resident entity check")
+
 	# Behavior: values system (T-036, hexagonal).
 	if instance.has_method("get_values"):
 		var vals: Dictionary = instance.get_values()
