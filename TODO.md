@@ -25,8 +25,8 @@
 - Phase 7 slice: inn upgrade (feat/inn-upgrade). MINOR. Town-wide inn level 1 to 3; upgrade from build menu Actions (costs 100 and 250); +3 money per level on a served visit; +0.5 happiness per level on a fully served visit; level saved and clamped 1 to 3.
 
 ## Next agenda
-- Next session: choose the next item from the Future agenda. Remaining Phase 12 items are performance pass and Windows packaging.
-- 2026-12-20: performance pass v1 (Phase 12) — T-033, agenda accepted with Director amendment (baseline first). PATCH bump, branch perf/performance-pass.
+- Next session: choose the next item from the Future agenda. Remaining Phase 12 item is Windows packaging.
+- 2026-12-20: performance pass v1 (Phase 12) — T-033, accepted. PATCH bump, branch perf/performance-pass. Smoke PASS; baseline mean 3.3890 ms, after mean 1.9086 ms (-43.7%).
 
 ## Session log
 - 2026-12-20: audio pass v1 (music and sound effects) — T-032, accepted. MINOR bump, branch feat/audio-pass. Smoke PASS.
@@ -96,3 +96,5 @@
 - F-011 fixed in a follow-up session (fix/build-menu-scroll): the build menu rows ran past the panel and covered the tutorial hint. The rows now scroll inside the panel, the panel is 214 px wide, and the hint sits to the right of the panel. Seen on screen at 1280x720.
 - T-032 (audio pass v1) accepted: named code-generated sound effects (build, upgrade, denied, income, restock, research); looping code-generated background music on its own player; K toggles both; smoke PASS. Low finding F-012: audio not heard on speakers in headless checks.
 - Retro: worked - the existing play_sfx and toggle_audio hooks let the audio pass stay small; friction - audio could only be checked headlessly (streams and playback state), not heard; proposal - none.
+- T-033 (performance pass v1) accepted: HUD text diffing, hidden-panel skips, tech-list signature cache, cached building counts, in-place business timers, grid buildings read without copy, cached passerby/spawner state; perf.gd benchmark. Baseline mean 3.3890 ms, after mean 1.9086 ms over 3 runs each (-43.7%, i7-4710MQ, Godot 4.8.stable). Smoke PASS. Low finding F-013: benchmark is headless, rendering not measured.
+- Retro: worked - writing perf.gd and measuring the baseline first showed the first optimization round was inside noise and led to the real fix (grid dictionary copy and hidden-panel work); friction - laptop run variance is about 0.5 ms so 3-run means need a large gap; proposal - consider running perf.gd in CI.

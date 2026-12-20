@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: T-033 performance pass v1 (controlled, development). Theme: cut per-frame hot-loop cost with a headless benchmark and measured before/after numbers. Shipped: T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1, T-029 inn upgrade v1.
+Current: none (T-033 performance pass v1 accepted). Shipped: T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -247,3 +247,8 @@ Out: external audio asset files, volume sliders, dynamic music, audio settings s
 - T-032 accepted: audio pass v1. Named code-generated SFX (build, upgrade, denied, income, restock, research); looping code-generated music on music_player (volume -12 dB); K / toggle_audio mutes and stops both, and restores and restarts both; smoke checks; docs updated. Smoke PASS. Low finding F-012: audio not heard on speakers.
 - Open tasks: none. Blockers: none.
 - Next smallest step: choose the next item from the TODO.md Future agenda. Remaining Phase 12 items: performance pass and Windows packaging.
+
+## Carry-forward (written at session close)
+- T-033 accepted: performance pass v1. HUD labels set only when text changes; hidden budget/tech panels skip work and the tech list caches by state signature; counting-house and courthouse counts cached (0.5 s refresh); business timers update in place; grid buildings read without copying; passerbys cache unit direction and grid method checks; spawner caches node refs. perf.gd benchmark: baseline mean 3.3890 ms (3.6079 / 3.3974 / 3.1616), after mean 1.9086 ms (1.8925 / 1.9569 / 1.8763), -43.7% on this workload, 3 runs each, i7-4710MQ, Godot 4.8.stable. First optimization round was inside noise (mean 3.5330 ms) and is recorded in the report. Smoke PASS. Low finding F-013: benchmark is headless, rendering not measured.
+- Open tasks: none. Blockers: none.
+- Next smallest step: choose the next item from the TODO.md Future agenda. Remaining Phase 12 item: Windows packaging.

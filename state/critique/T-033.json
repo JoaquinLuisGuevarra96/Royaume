@@ -1,0 +1,17 @@
+{
+  "task_id": "T-033",
+  "contract_digest": "sha256:e451c337c62763c30d4fd81fba88a6707bb4cee1d0e3b7f6f541ad6f654441cf",
+  "reviewer": {"agent": "reviewer-session", "fresh_context": false, "authored": []},
+  "attempts": [
+    {"target": "AC-1", "method": "checked _set_text helper and label call sites in ui_shell.gd", "result": "criterion holds"},
+    {"target": "AC-2", "method": "checked cached counts and 0.5 s refresh in main.gd _process", "result": "criterion holds; count refresh also forced after placement"},
+    {"target": "AC-3", "method": "checked business_timers updated in place and stale cells erased", "result": "criterion holds"},
+    {"target": "AC-4", "method": "checked unit_direction updates in set_direction/set_direction_8; spawner refs cached in _ready", "result": "criterion holds"},
+    {"target": "AC-5", "method": "ran perf.gd 3 times for baseline and 3 times after, plus one extra check run", "result": "baseline mean 3.3890 ms, after mean 1.9086 ms"},
+    {"target": "AC-7", "method": "ran headless smoke test after all edits", "result": "SMOKE PASS, exit 0"},
+    {"target": "AC-8", "method": "read docs edits", "result": "criterion holds"}
+  ],
+  "findings": [
+    {"id": "F-013", "target": "AC-5", "statement": "Benchmark measures script update loops headlessly only; rendering and real frame pacing are not measured.", "severity": "low"}
+  ]
+}
