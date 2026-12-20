@@ -2,6 +2,8 @@
 
 Read this file first. Update it at the end of each session.
 
+At session start, give the Director a short project state summary before the agenda (see docs/ORCHESTRATION.md §6.1 A1.1).
+
 ## Done
 
 - Project cleanup: removed wiki/, state/, broken .githooks/. Fixed .gitignore. Revised README. Merged PR #58.
