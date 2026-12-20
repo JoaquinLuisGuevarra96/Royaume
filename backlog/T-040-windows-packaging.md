@@ -1,6 +1,6 @@
 # T-040: Windows packaging
 
-Priority: medium
+Priority: low (parked far future)
 
 ## Acceptance criteria
 
@@ -13,4 +13,4 @@ Priority: medium
 
 ## Notes
 
-Remaining Phase 12 item. Deferred. Move to inbox when started.
+Parked far away. Do not start until the Director says the game is playable. No timeline. Phase 12 item, but not near-term work. Move to inbox only when the Director asks.
