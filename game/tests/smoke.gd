@@ -240,6 +240,31 @@ func _init():
 		else:
 			failures.append("save_game failed for resident entity check")
 
+	# Behavior: residency v2 via town hall (T-038).
+	if instance.has_method("has_town_hall") and instance.has_method("apply_for_residency") and grid != null and grid.has_method("place_building"):
+		var th_cell := Vector2i(22, 9)
+		var th_house := Vector2i(23, 9)
+		if grid.place_building(th_house, "housing") and grid.place_building(th_cell, "town_hall"):
+			instance.population = 0
+			instance.money = 1000
+			if not instance.has_town_hall():
+				failures.append("has_town_hall false after placement")
+			if grid.has_method("is_town_hall_at") and not grid.is_town_hall_at(th_cell):
+				failures.append("is_town_hall_at false after placement")
+			var th_before: int = instance.population
+			if not instance.apply_for_residency():
+				failures.append("apply_for_residency failed with town hall and capacity")
+			elif instance.population != th_before + 1:
+				failures.append("apply_for_residency did not admit resident")
+			# no town hall: apply fails
+			grid.remove_building(th_cell)
+			if instance.apply_for_residency():
+				failures.append("apply_for_residency succeeded without town hall")
+			# cleanup
+			grid.remove_building(th_cell)
+			grid.remove_building(th_house)
+			instance.population = 0
+
 	# Behavior: values system (T-036, hexagonal).
 	if instance.has_method("get_values"):
 		var vals: Dictionary = instance.get_values()

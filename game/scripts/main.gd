@@ -66,6 +66,7 @@ const FARM_COST := 70
 const COUNTING_HOUSE_COST := 120
 const COUNTING_HOUSE_INCOME := 8
 const COURTHOUSE_COST := 150
+const TOWN_HALL_COST := 200
 const COURT_INTERVAL := 60.0
 const COURT_FINE := 6
 const COURT_CRIME_REDUCTION := 5.0
@@ -300,6 +301,8 @@ func get_building_cost(btype: String) -> int:
 			return COUNTING_HOUSE_COST
 		"courthouse":
 			return COURTHOUSE_COST
+		"town_hall":
+			return TOWN_HALL_COST
 		"brewery":
 			return BREWERY_COST
 		"housing":
@@ -523,6 +526,29 @@ func get_courthouse_count() -> int:
 		if str(buildings[cell]) == "courthouse":
 			n += 1
 	return n
+
+func has_town_hall() -> bool:
+	var g = _get_grid()
+	if g == null or not g.has_method("get_buildings"):
+		return false
+	var buildings: Dictionary = g.get_buildings()
+	for cell in buildings:
+		if str(buildings[cell]) == "town_hall":
+			return true
+	return false
+
+func apply_for_residency() -> bool:
+	# Residency v2 (T-038): a passerby applies at the town hall. Admits one
+	# resident when a town hall exists and housing capacity is available.
+	if not has_town_hall():
+		return false
+	if population >= get_resident_capacity():
+		return false
+	population += 1
+	money += RESIDENCY_FEE
+	total_income += RESIDENCY_FEE
+	add_resident("applicant")
+	return true
 
 func get_crime() -> float:
 	return crime

@@ -106,6 +106,8 @@ func _draw() -> void:
 					bc = Color(0.6, 0.5, 0.2)
 				"courthouse":
 					bc = Color(0.45, 0.35, 0.55)
+				"town_hall":
+					bc = Color(0.7, 0.6, 0.3)
 				"brewery":
 					bc = Color(0.55, 0.35, 0.15)
 			draw_rect(r, bc)
@@ -175,6 +177,9 @@ func is_farm_at(cell: Vector2i) -> bool:
 
 func is_courthouse_at(cell: Vector2i) -> bool:
 	return buildings.has(cell) and str(buildings[cell]) == "courthouse"
+
+func is_town_hall_at(cell: Vector2i) -> bool:
+	return buildings.has(cell) and str(buildings[cell]) == "town_hall"
 
 func remove_building(cell: Vector2i) -> void:
 	if buildings.erase(cell):
