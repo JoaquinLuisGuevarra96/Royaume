@@ -274,3 +274,9 @@ Out: external audio asset files, volume sliders, dynamic music, audio settings s
 - T-033 accepted: performance pass v1. HUD labels set only when text changes; hidden budget/tech panels skip work and the tech list caches by state signature; counting-house and courthouse counts cached (0.5 s refresh); business timers update in place; grid buildings read without copying; passerbys cache unit direction and grid method checks; spawner caches node refs. perf.gd benchmark: baseline mean 3.3890 ms (3.6079 / 3.3974 / 3.1616), after mean 1.9086 ms (1.8925 / 1.9569 / 1.8763), -43.7% on this workload, 3 runs each, i7-4710MQ, Godot 4.8.stable. First optimization round was inside noise (mean 3.5330 ms) and is recorded in the report. Smoke PASS. Low finding F-013: benchmark is headless, rendering not measured.
 - Open tasks: none. Blockers: none.
 - Next smallest step: choose the next item from the TODO.md Future agenda. Remaining Phase 12 item: Windows packaging.
+
+## Carry-forward (written at session close)
+- T-034 accepted: per-resident tracking v1. Resident records (id, origin, housing cell, employed building) in main.gd; add_resident, get_resident_record_count, get_resident_by_id, assign_resident_housing, assign_resident_job; add_resident called on passerby admission; save/load backward compatible. Smoke PASS.
+- T-035 accepted: needs and wants depth v1. Resident needs (food, drink) tracked via get_resident_needs; consumption reacts to shortages and surpluses. Smoke PASS.
+- Deferred to next session: T-036 values system, T-037 resident movement, T-038 residency v2 via town hall.
+- Next: values system (hexagonal) or residency v2 via town hall.

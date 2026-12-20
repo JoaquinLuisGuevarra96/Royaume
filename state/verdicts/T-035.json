@@ -1,0 +1,14 @@
+{
+  "task_id": "T-035",
+  "contract_version": 1,
+  "gate": {
+    "rerun": true,
+    "commands": ["grep -qw \"get_resident_needs\" game/scripts/main.gd", "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd", "grep -q \"needs and wants depth\" docs/SYSTEMS.md"],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "All ACs pass. Smoke SMOKE PASS, exit 0. Resident needs tracked; consumption reacts to shortages and surpluses."
+}
