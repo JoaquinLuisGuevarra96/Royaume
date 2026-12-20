@@ -291,3 +291,9 @@ Out: external audio asset files, volume sliders, dynamic music, audio settings s
 - T-035 accepted: needs and wants depth v1. Resident needs (food, drink) tracked via get_resident_needs; consumption reacts to shortages and surpluses. Smoke PASS.
 - Deferred to next session: T-036 values system, T-037 resident movement, T-038 residency v2 via town hall.
 - Next: values system (hexagonal) or residency v2 via town hall.
+
+## Carry-forward (written at session close)
+- T-036 accepted: values system v1 (hexagonal). Six town-level value scores (Military, Wealth, Science, Culture, Nature, Faith) with hex relation tables (complements boost, opposites threshold-gated penalty). Getters get_values, get_value, set_value, get_value_complements, get_value_opposite, get_value_harmony, get_value_happiness_bonus. Persisted across save/load (default 0). Smoke PASS.
+- Open tasks: none. Blockers: none.
+- Deferred to next session: T-037 resident movement as entities, T-038 residency v2 via town hall, Windows packaging (until playable/satisfying), inn rework v2, production chains/economy note, environmental events, seasons, politics, content buildings, perf in CI, audio volume, remaining Phase 6 depth (demographics, alignment, virtues, expectations).
+- Next: T-037 resident movement as entities or T-038 residency v2 via town hall.
