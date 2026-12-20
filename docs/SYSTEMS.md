@@ -260,8 +260,7 @@ Core rules:
 4. Complements are mutual baseline boosters.
 5. Distance-2 pairs are neutral by default.
 6. Nature means wildness/instinct/ecological embeddedness, not "the environment" or "natural resources."
-" "instructions">
-Incorporate the user's bracketed comments into SYSTEMS.md and add new sections.
+
 
 ## 14. Environmental Events
 

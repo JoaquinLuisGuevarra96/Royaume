@@ -81,5 +81,3 @@ The systems should match or try to match real medieval data. Key facts to build 
 - Exact name of the game (codename "royaume" for now).
 - Final list of buildings for v1 (see SYSTEMS.md draft).
 - Whether to include the post-Black Death event as a late-game scenario.
-" "instructions">
-Expand requirements with historical grounding, answered questions, and references to SYSTEMS.md.
