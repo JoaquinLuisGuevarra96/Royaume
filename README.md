@@ -1,5 +1,10 @@
 # Royaume
 
+> **Archived.** This combined repository was split on 2026-12-20.
+> - Game: https://github.com/JoaquinLuisGuevarra96/royaume-game
+> - Docs, research, backlog and state: https://github.com/JoaquinLuisGuevarra96/royaume-hub
+> - Wiki: https://github.com/JoaquinLuisGuevarra96/royaume-wiki
+
 ![Engine](https://img.shields.io/badge/engine-Godot%204.8-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20desktop-lightgrey)
 ![Players](https://img.shields.io/badge/players-single--player-green)
