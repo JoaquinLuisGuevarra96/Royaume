@@ -23,7 +23,7 @@ This document details each game system. It builds on REQUIREMENTS.md and ROADMAP
 - The town keeps one stock per good in `town_goods`, capped at 40 per good (GOOD_STOCK_CAP). get_good_stock, add_good and take_good read and move stock. Stock never goes below 0 and never above the cap.
 - Ore and tools are registry-only in v1: no building makes or buys them yet. Tools need the blacksmith and a buyer, both deferred.
 
-### Raw (goods, not living things)
+### Raw (Goods, Not Living Things)
 - Grain (wheat, barley, oats)
 - Wood
 - Stone
@@ -61,14 +61,14 @@ Each good has: weight, base price, storage type, spoilage (some).
 
 ## 4. Economy
 
-### Internal economy
+### Internal Economy
 - "Listing Price": the price a seller sets for a good in a shop or market. This is the official term for the internal price. The seller can be the player or an NPC shopkeeper.
 - "Market Price": the town-wide average of listing prices. Used in reports.
 - Supply and demand are influenced by economic factors (wages, taxes, events, population). They affect sales volume and profit, not the set price directly.
 - The player or an NPC can tune listing prices.
 - Council (player) can set price ceilings and floors later (politics phase). Some medieval councils did regulate prices via assizes. Optional.
 
-### External economy
+### External Economy
 - Some caravans arrive on a schedule. Others arrive at random.
 - Each caravan buys and sells goods at outside prices.
 - The player can import (buy from caravan) and export (sell to caravan).
@@ -77,7 +77,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 - v1 (T-019): outside (caravan) prices are ale buy 3 / sell 6 and food buy 2 / sell 5 money per unit. Import and export require a present caravan. A caravan arrives every 60 seconds of game time and stays for 15 seconds (caravan_present). Import (import_ale, import_food) moves stock from caravan into market stock and costs money at the outside buy price. Export (export_ale, export_food) moves stock from market stock to the caravan and grants money at the outside sell price. Market stock is shared aggregate stock.
 - Market days (v1): every 7 in-game days is a market day. On a market day the passerby spawn interval is halved and a flat stall fee of 10 money is collected once. Market day state is derived from the in-game day number (is_market_day).
 
-### Market days
+### Market Days
 - Default: weekly market days. Larger towns can run daily markets. Configurable.
 - Historical note: weekly markets were typical; daily markets existed in larger towns.
 - On market days, passerbys surge. Sellers pay stall fees.
@@ -91,7 +91,7 @@ Each good has: weight, base price, storage type, spoilage (some).
   - If they like the town and want to move, they apply for residency at the Town Hall (or other structure).
 - Residents: people who live in town. Work, consume, pay taxes.
 
-### Resident attributes
+### Resident Attributes
 - Demographics: age, gender, family, origin.
 - Alignment: lawful/chaotic, good/evil (simple axes).
 - Values: Military, Faith, Culture, Wealth, Science, Nature (six axes; "hexagonal arrangement" details TBD by designer).
@@ -114,7 +114,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 - Active buildings (managed): have a micro sim. Examples: tavern, market, farm, inn, counting house, courthouse, town hall, and production buildings.
 - Passive buildings (structural): no sim. Examples: houses, walls, roads, decorations, well.
 
-### v1 active buildings
+### v1 Active Buildings
 - Starting Inn: draws passerbys, sells ale and food, generates income. The first building.
 - Inn upgrade (T-029): the inn has one town-wide level, from 1 to 3. The build menu Actions section upgrades it for 100 money (level 2) and 250 money (level 3). Each level adds 3 money on a served visit and 0.5 happiness per level on a fully served visit (ale and food). An unserved visit gets no bonus. Base income stays 10, or 15 with hospitality. The upgrade needs at least one inn. The level is saved and clamped to 1 to 3.
 - Market: stalls for selling goods. Shows prices. Generates stall fees.
@@ -125,7 +125,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 - Courthouse: handles disputes, crime, laws. Unlocks politics later.
 - Town Hall: handles residency applications, council, records.
 
-### Later active buildings
+### Later Active Buildings
 - Blacksmith, carpenter, tailor, baker, butcher, tanner.
 - Church, school, hospital.
 - Warehouse, granary.
@@ -136,7 +136,7 @@ Each good has: weight, base price, storage type, spoilage (some).
 ### Passive buildings
 - Houses, walls, gate, roads, decorations, well.
 
-### Building attributes
+### Building Attributes
 - Level (upgrades).
 - Staff count and wages.
 - Input goods and output goods.
@@ -157,7 +157,7 @@ Medieval advances, grouped:
 
 Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 
-### Current status (full tech tree, Phase 9 / T-026)
+### Current Status (Full Tech Tree, Phase 9 / T-026)
 - The v1 sketch (T-008) and v2 present-feature techs (T-010) are replaced by a full tech tree of 20 techs. It closes D-012.
 - The full tech tree has 20 techs across 5 groups: Agriculture (heavy_plow, three_field, horse_collar, crop_rotation), Construction (stone_buildings, road_improvements, frugal_construction, stone_walls), Industry (water_mill, windmill, forge_improvements, brewing), Trade (scales_ledgers, hospitality, bookkeeping, tavern_keeping, banking), and Social (guilds, courts, schools).
 - Effects on present features and goods: farm output (+2 heavy_plow, +3 three_field, +2 water_mill, +4 crop_rotation, +3 windmill), farm interval 45s (horse_collar), residents per house 6 (stone_buildings), passerby spawn 3s (road_improvements), inn cost 35 (frugal_construction), housing cost 60 (stone_walls), farm cost 55 (forge_improvements), inn restock 7 each (brewing), market income +2 (scales_ledgers), inn income +5 (hospitality), research cost -25% (bookkeeping), tavern income +5 (tavern_keeping), export prices +1 per unit (banking), tavern income +3 (guilds), court fine +2 and crime reduction +2 (courts), research speed +25% (schools).
@@ -261,7 +261,6 @@ Core rules:
 5. Distance-2 pairs are neutral by default.
 6. Nature means wildness/instinct/ecological embeddedness, not "the environment" or "natural resources."
 
-
 ## 14. Environmental Events
 
 Planned for a future distant version (D-009). No event code in v1.
@@ -269,7 +268,7 @@ Planned for a future distant version (D-009). No event code in v1.
 - Events change the town and support environmental storytelling.
 - Event system: start, spread, end, and messages in the message log.
 
-### The Great Sickness (working name)
+### The Great Sickness (Working Name)
 
 Our version of the Black Death. It is a mid/late-game event.
 
@@ -279,7 +278,7 @@ Our version of the Black Death. It is a mid/late-game event.
 - Player response: close the inn; later, buy herbs and medicine, or build a hospital.
 - Story: alerts and messages tell the event (for example "A traveler arrives coughing").
 
-### Other events
+### Other Events
 
 Famine, fire, or a hard winter can use the same event system later: TBD.
 
