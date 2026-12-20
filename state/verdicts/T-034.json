@@ -1,0 +1,14 @@
+{
+  "task_id": "T-034",
+  "contract_version": 2,
+  "gate": {
+    "rerun": true,
+    "commands": ["grep -qw \"next_resident_id\" game/scripts/main.gd", "grep -qw \"add_resident\" game/scripts/main.gd && grep -qw \"get_resident_record_count\" game/scripts/main.gd", "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd", "grep -q \"per-resident tracking\" docs/SYSTEMS.md"],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "All ACs pass. Smoke SMOKE PASS, exit 0. add_resident called on passerby admission. Save/load backward compatible."
+}
