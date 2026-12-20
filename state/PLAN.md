@@ -308,3 +308,9 @@ Out: external audio asset files, volume sliders, dynamic music, audio settings s
 - Open tasks: none. Blockers: none.
 - Deferred to next session: T-037 resident movement as entities, T-038 residency v2 via town hall, Windows packaging (until playable/satisfying), inn rework v2, production chains/economy note, environmental events, seasons, politics, content buildings, perf in CI, audio volume, remaining Phase 6 depth (demographics, alignment, virtues, expectations).
 - Next: T-037 resident movement as entities or T-038 residency v2 via town hall.
+
+## Carry-forward (written at session close)
+- T-037 accepted: resident movement as entities v1. resident.gd with 8-direction travel, speed 60, despawn on bounds. main.gd exposes spawn_resident_entity, get_resident_entity_count, clear_resident_entities. Entities persist across save/load (positions). Smoke PASS.
+- Open tasks: none. Blockers: none.
+- Deferred to next session: T-038 residency v2 via town hall, Windows packaging (until playable/satisfying), inn rework v2, production chains/economy note, environmental events, seasons, politics, content buildings, perf in CI, audio volume, remaining Phase 6 depth (demographics, alignment, virtues, expectations, per-resident values).
+- Next: T-038 residency v2 via town hall or another deferred item.
