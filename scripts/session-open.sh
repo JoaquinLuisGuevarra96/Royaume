@@ -81,6 +81,7 @@ if [ "$current" = "$default" ]; then
 fi
 
 if [ "$issues" -eq 0 ]; then
+  echo "NEXT: step [0] AGENDA: give the Director the project state summary (docs/ORCHESTRATION.md 6.1 A1.1)."
   echo "OK: repo is clean. Safe to start planning."
   exit 0
 fi

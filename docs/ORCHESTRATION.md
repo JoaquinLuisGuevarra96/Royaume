@@ -1,9 +1,9 @@
 # Supervised Contract Orchestration (SCO)
 
-**Version:** 3.2 (repo edition)
+**Version:** 3.3 (repo edition)
 **Status:** Normative process for this repository
 **Owner:** the Director (human)
-**Supersedes:** `docs/orchestration.md` v3.1
+**Supersedes:** `docs/orchestration.md` v3.2
 
 ---
 
@@ -246,6 +246,13 @@ The goal of a session is a proposal until the Director accepts it. Use this step
   7. what this session will NOT do;
   8. the predicted semver bump and the commit types that produce it, the branch name (`<type>/<theme-slug>`), and the commit outline;
   9. any hold (§16.6) that the plan will trigger.
+- A1.1. Before the agenda items, the Planner MUST give the Director a short project state summary (about 10 to 20 lines), read from the repository and not from memory. It MUST cover:
+  1. **Game**: what plays today, the current phase and version, and the last sessions.
+  2. **Pending items**: ready, blocked and deferred tasks; open decisions.
+  3. **Opportunities**: research, design or process ideas worth doing.
+  4. **Threats and gaps**: known risks, missing tests or checks, stale docs, process defects.
+  5. **Recommended focus**: two or three options for this session, with a recommendation.
+  Every claim cites a file (`path:line`) or a command result. If state is missing, say so (A3).
 - A2. The Director asks questions, adds or removes items, and then accepts, amends, or rejects.
 - A3. The Planner answers from `state/` and the repository. If state is missing, say so; do not guess.
 - A4. On accept, the Planner logs `AGENDA_ACCEPTED`, writes the locked goal into `PLAN.md`, and the session opens at [1].
@@ -499,6 +506,7 @@ Run this at session open, at session close, and whenever a verdict is disputed.
 
 **Session open**
 
+- [ ] The project state summary was given before the agenda (A1.1).
 - [ ] The agenda lists ready, blocked and deferred tasks, open decisions, proposals, and two or three scope options.
 - [ ] The Director accepted the agenda. The goal line in `PLAN.md` is locked and logged as `AGENDA_ACCEPTED`.
 - [ ] `PLAN.md` states the goal, the budgets, and the open questions.
@@ -616,6 +624,12 @@ Run this at session open, at session close, and whenever a verdict is disputed.
 | 41 | Phase references point to `AGENTS.md` §1.3 (five in-session phases); role files are hats (§1.2). Phase-table paragraph moved out of the table. | `AGENTS.md` v1.3 renumbered and reorganized. The old paragraph split the table. |
 | 42 | Freebuff note in §1.1: same-context review is the default on tools without subagents. | State what actually happens (C5). |
 | 43 | Conformance checklist adds the session scripts, the batch co-sign record, and the terminal state (§13). | Make the new gates checkable. |
+
+### 14.6 Changes in v3.3
+
+| # | Change | Reason |
+|---|---|---|
+| 44 | A1.1: the Planner gives a project state summary at step [0] before the agenda. Conformance checklist updated. | The Director asked to see the project state (game, pending items, opportunities, threats) at session start. |
 
 ## 16. Pull request and merge process
 
