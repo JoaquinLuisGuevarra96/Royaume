@@ -28,8 +28,13 @@
 - Game name: Royaume (D-003).
 - Post-Black Death and environmental events: planned for a future distant version; trigger TBD (D-009).
 
+## Proposals
+
+- Sync the session-start state summary into `AGENTS.md` §1.1 and `roles/planner.md` (what: add one line pointing to docs/ORCHESTRATION.md §6.1 A1.1; why: AGENTS.md is a synced copy and role files are not edited on own initiative; benefit: the rule is seen even before ORCHESTRATION is read; cost: one sync edit; risk: low; measure: both files name A1.1).
+
 ## Recent Sessions
 
+- 2026-12-20: session-start state summary rule (docs/ORCHESTRATION.md v3.3 A1.1, session-open.sh hint, HANDOFF.md note). Smoke PASS.
 - 2026-12-20: performance pass v1 (T-033). Smoke PASS; baseline 3.389 ms, after 1.909 ms (-43.7%).
 - 2026-12-20: audio pass v1 (T-032). Smoke PASS.
 - 2026-12-20: population depth v2 (T-039). Smoke PASS.
