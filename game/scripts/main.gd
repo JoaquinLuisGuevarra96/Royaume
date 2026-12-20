@@ -137,6 +137,18 @@ var grid: Node2D
 var time_sys: Node
 var audio_enabled: bool = true
 var audio_player: AudioStreamPlayer
+var music_player: AudioStreamPlayer
+
+# Audio pass (T-032): one code-generated tone per named sound effect.
+const SFX_TONES := {
+	"build": [440.0, 0.09],
+	"upgrade": [660.0, 0.14],
+	"denied": [160.0, 0.16],
+	"income": [880.0, 0.07],
+	"restock": [520.0, 0.08],
+	"research": [1040.0, 0.18],
+}
+const MUSIC_VOLUME_DB := -12.0
 
 # Tutorial v2 (Phase 12, T-028): ordered guided objectives.
 const TUTORIAL_OBJECTIVES := [
@@ -154,6 +166,12 @@ func _ready() -> void:
 	audio_player = AudioStreamPlayer.new()
 	add_child(audio_player)
 	audio_player.volume_db = 0.0
+	music_player = AudioStreamPlayer.new()
+	add_child(music_player)
+	music_player.stream = _make_music()
+	music_player.volume_db = MUSIC_VOLUME_DB
+	if audio_enabled:
+		music_player.play()
 
 func _get_grid() -> Node2D:
 	if grid == null:
@@ -251,8 +269,10 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 		return false
 	var cost := get_building_cost(btype)
 	if not god_mode and money < cost:
+		play_sfx("denied")
 		return false
 	if not g.place_building(cell, btype):
+		play_sfx("denied")
 		return false
 	if not god_mode:
 		money -= cost
@@ -265,12 +285,47 @@ func toggle_audio() -> void:
 	audio_enabled = not audio_enabled
 	if audio_player != null:
 		audio_player.volume_db = 0.0 if audio_enabled else -80.0
+	if music_player != null:
+		music_player.volume_db = MUSIC_VOLUME_DB if audio_enabled else -80.0
+		if audio_enabled:
+			if not music_player.playing:
+				music_player.play()
+		else:
+			music_player.stop()
 
-func play_sfx(_name: String) -> void:
+func play_sfx(sfx_name: String) -> void:
 	if not audio_enabled or audio_player == null:
 		return
-	audio_player.stream = _make_beep()
+	var tone: Array = SFX_TONES.get(sfx_name, [440.0, 0.08])
+	audio_player.stream = _make_beep(float(tone[0]), float(tone[1]))
 	audio_player.play()
+
+# Short looping tune: eight sine notes that fade out, generated in code.
+func _make_music() -> AudioStreamWAV:
+	var sample_rate := 22050
+	var notes := [220.0, 277.18, 329.63, 277.18, 246.94, 293.66, 349.23, 293.66]
+	var note_dur := 0.4
+	var note_len := int(sample_rate * note_dur)
+	var samples := note_len * notes.size()
+	var data := PackedByteArray()
+	data.resize(samples * 2)
+	for i in range(samples):
+		var n: int = i / note_len
+		var f: float = float(notes[n % notes.size()])
+		var t: float = float(i - n * note_len) / float(sample_rate)
+		var env: float = 1.0 - min(t / note_dur, 1.0)
+		var v := int(sin(t * f * TAU) * 6000.0 * env)
+		data[i * 2] = v & 0xFF
+		data[i * 2 + 1] = (v >> 8) & 0xFF
+	var stream := AudioStreamWAV.new()
+	stream.mix_rate = sample_rate
+	stream.stereo = false
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.data = data
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_begin = 0
+	stream.loop_end = samples
+	return stream
 
 func _make_beep(freq: float = 440.0, duration: float = 0.08) -> AudioStreamWAV:
 	var sample_rate := 22050
@@ -324,7 +379,7 @@ func upgrade_inn() -> bool:
 		money -= cost
 		total_expenses += cost
 	inn_level += 1
-	play_sfx("build")
+	play_sfx("upgrade")
 	return true
 
 func get_inn_cost() -> int:
@@ -806,6 +861,7 @@ func sell_produce(n: int = 1) -> bool:
 	market_food_stock += n
 	money += n * MARKET_SELL_PRICE_FOOD
 	total_income += n * MARKET_SELL_PRICE_FOOD
+	play_sfx("restock")
 	return true
 
 func on_tavern_visited() -> void:
@@ -857,6 +913,7 @@ func on_passerby_visited() -> void:
 		happiness = max(happiness - 1.0, 0.0)
 	money += gain
 	total_income += gain
+	play_sfx("income")
 	# Residency: a passerby may settle if housing capacity is available (legal process: fee + housing).
 	if population < get_resident_capacity():
 		population += 1
@@ -871,6 +928,7 @@ func restock_inn() -> bool:
 	var amount: int = get_restock_amount()
 	add_good("ale", amount)
 	add_good("food", amount)
+	play_sfx("restock")
 	return true
 
 func get_restock_amount() -> int:
@@ -1009,6 +1067,7 @@ func _process(delta: float) -> void:
 		researched.append(current_research)
 		current_research = ""
 		research_hours_left = 0.0
+		play_sfx("research")
 
 func _save_path(slot: int) -> String:
 	return "user://save_%d.json" % slot

@@ -1,7 +1,7 @@
 # Plan
 
 ## Goal
-Current: T-031 build-menu UI pass v1 (controlled, development, depends T-030). Shipped: T-030 town interconnection model v1 (one good registry, one capped town stock, one generic business tick, farm grain, brewery). Now: make the build menu the main way to place buildings, paint zones and trigger actions; keys stay as shortcuts.
+Current: T-032 audio pass v1 (controlled, development). Theme: named sound effects and looping background music. Ship Phase 12 audio. Shipped: T-031 build-menu UI pass v1, T-030 town interconnection model v1, T-029 inn upgrade v1.
 
 ## Milestones
 - T-016: Housing and residents — contract T-016 v1 co-signed (digest sha256:b0432d0871e8fc1c6dde0946c5ce53a3c72735e4f3e4272a51d5a436ba6f757b).
@@ -17,6 +17,28 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 
 ## Open questions
 - None blocking.
+
+## Agenda (step [0], accepted 2026-12-20)
+- Ready tasks: none before this session (T-001 to T-031 accepted). New task T-032 audio pass v1 (controlled, development).
+- Blocked tasks: none.
+- Deferred tasks: performance pass and Windows packaging (Phase 12); inn rework v2, per-resident tracking, residency v2, production chains, environmental events (Future agenda).
+- Open decisions: final v1 building list (does not block audio); event trigger TBD (future).
+- Open proposal fitting the session: 'Make the game playable' (sounds and music).
+- Accepted option: Option A, audio pass v1 (music and sound effects). MINOR bump, branch feat/audio-pass.
+- This session will NOT do: new buildings, goods, techs or gameplay rules; volume settings UI; dynamic music layers; performance pass; Windows packaging; art changes.
+- Predicted semver bump: MINOR (feat). Branch: feat/audio-pass. Hold: none.
+- Review mode: same-context (review: "same-context", fresh_context: false).
+
+## Scope (T-032 audio pass v1)
+In: named code-generated SFX per gameplay event (build, upgrade, denied, income/visit, restock/sell, research done); a looping code-generated music track on its own player; K/toggle_audio mutes and restores both; smoke checks; docs (SYSTEMS.md section 10, ROADMAP.md Next Step).
+Out: external audio asset files, volume sliders, dynamic music, audio settings save, performance pass, packaging.
+
+## Commit outline (T-032)
+1. docs(state): accept T-032 plan and co-signed contract
+2. feat(audio): add named sound effects and looping music
+3. test(smoke): add audio pass checks
+4. docs(systems): describe sound effects and music
+5. docs(state): close T-032 session
 
 ## Agenda (step [0], accepted 2026-12-18T12:30:00Z)
 - Ready tasks: T-016 housing and residents (controlled, development, depends T-015).
@@ -194,3 +216,8 @@ Out: full canvas-drawn overlays; per-entity path rendering; performance profilin
 - T-029 accepted: inn upgrade v1. Town-wide inn level 1 to 3; upgrade from the build menu Actions section, costs 100 (level 2) and 250 (level 3), needs at least one inn; +3 money per level on a served visit; +0.5 happiness per level on a fully served visit; unserved visit gets no bonus; base income stays 10, or 15 with hospitality; level saved with default 1 and clamped to 1 to 3. Smoke PASS.
 - Open tasks: none. Blockers: none.
 - Next smallest step: choose the next item from the TODO.md Future agenda. Remaining Phase 12 items: audio, performance pass, Windows packaging.
+
+## Carry-forward (written at session close)
+- T-032 accepted: audio pass v1. Named code-generated SFX (build, upgrade, denied, income, restock, research); looping code-generated music on music_player (volume -12 dB); K / toggle_audio mutes and stops both, and restores and restarts both; smoke checks; docs updated. Smoke PASS. Low finding F-012: audio not heard on speakers.
+- Open tasks: none. Blockers: none.
+- Next smallest step: choose the next item from the TODO.md Future agenda. Remaining Phase 12 items: performance pass and Windows packaging.
