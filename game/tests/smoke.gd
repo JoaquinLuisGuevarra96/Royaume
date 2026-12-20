@@ -1622,6 +1622,51 @@ func _init():
 		instance.town_goods = saved_goods
 		instance.population = saved_pop
 
+	# Behavior: audio pass (T-032).
+	var ap = instance.get("audio_player")
+	var mp = instance.get("music_player")
+	if ap == null:
+		failures.append("audio_player missing")
+	if mp == null:
+		failures.append("music_player missing")
+	else:
+		if mp.stream == null:
+			failures.append("music stream missing")
+		elif mp.stream.loop_mode == AudioStreamWAV.LOOP_DISABLED:
+			failures.append("music stream does not loop")
+		if not mp.playing:
+			failures.append("music not playing when audio is on")
+	if ap != null and mp != null:
+		var saved_audio_enabled: bool = instance.audio_enabled
+		instance.audio_enabled = true
+		instance.play_sfx("build")
+		var build_len: int = ap.stream.data.size() if ap.stream != null else 0
+		instance.play_sfx("denied")
+		var denied_len: int = ap.stream.data.size() if ap.stream != null else 0
+		if build_len <= 0 or denied_len <= 0:
+			failures.append("named sfx streams are empty")
+		elif build_len == denied_len:
+			failures.append("build and denied sfx use the same tone")
+		instance.play_sfx("income")
+		if not ap.playing:
+			failures.append("play_sfx did not start audio_player")
+		# toggle_audio mutes and restores both players.
+		instance.toggle_audio()
+		if instance.audio_enabled:
+			failures.append("toggle_audio did not turn sound off")
+		if ap.volume_db > -79.0:
+			failures.append("audio_player not muted")
+		if mp.playing:
+			failures.append("music still playing when sound is off")
+		instance.toggle_audio()
+		if not instance.audio_enabled:
+			failures.append("toggle_audio did not turn sound back on")
+		if mp.volume_db < -79.0:
+			failures.append("music_player not restored")
+		if not mp.playing:
+			failures.append("music did not restart when sound is on")
+		instance.audio_enabled = saved_audio_enabled
+
 	if failures.size() > 0:
 		_fail(", ".join(failures))
 		return
