@@ -51,6 +51,10 @@ func _init():
 		failures.append("load_game() method missing")
 	if not instance.has_method("toggle_audio"):
 		failures.append("toggle_audio() method missing")
+	if not instance.has_method("add_resident"):
+		failures.append("add_resident() method missing")
+	if not instance.has_method("get_resident_needs"):
+		failures.append("get_resident_needs() method missing")
 	if ui != null and ui.get_node_or_null("BuildMenu") == null:
 		failures.append("build menu (BuildMenu) missing")
 	if ui != null:
@@ -181,6 +185,36 @@ func _init():
 		grid.remove_building(rcell)
 		grid.remove_building(rhouse)
 		instance.population = 0
+
+	# Behavior: per-resident tracking (T-034).
+	if instance.has_method("add_resident") and instance.has_method("get_resident_record_count"):
+		var rc0: int = instance.get_resident_record_count()
+		var new_id: int = instance.add_resident("test")
+		if instance.get_resident_record_count() != rc0 + 1:
+			failures.append("add_resident did not increase record count")
+		if instance.has_method("get_resident_by_id"):
+			var rec: Dictionary = instance.get_resident_by_id(new_id)
+			if rec.is_empty() or int(rec.get("id", -1)) != new_id:
+				failures.append("get_resident_by_id did not return the new record")
+		if instance.has_method("assign_resident_housing"):
+			if not instance.assign_resident_housing(new_id, Vector2i(2, 3)):
+				failures.append("assign_resident_housing failed")
+		# persistence of records
+		if instance.save_game():
+			var saved_count: int = instance.get_resident_record_count()
+			instance.residents = []
+			if instance.load_game():
+				if instance.get_resident_record_count() != saved_count:
+					failures.append("resident records did not persist across save/load")
+			else:
+				failures.append("load_game failed for resident record check")
+		else:
+			failures.append("save_game failed for resident record check")
+
+	# Behavior: resident needs tracking (T-035).
+	if instance.has_method("get_resident_needs"):
+		if not (instance.get_resident_needs() is Dictionary):
+			failures.append("get_resident_needs did not return a Dictionary")
 
 	# Behavior: tech effects (heavy_plow, three_field, stone_buildings, water_mill, scales_ledgers).
 	if instance.has_method("get_farm_amount") and instance.has_method("get_residents_per_house"):
