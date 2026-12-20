@@ -69,12 +69,10 @@ The systems should match or try to match real medieval data. Key facts to build 
 
 ## 8. Non-Goals for v1
 
-- No multiplayer.
-- No web version.
-- No modding support in v1.
-- No politics in v1.
-- No weather in v1.
-- No seasons in v1 (deferred to "The Seasons' Giving" update).
+See ROADMAP.md "Scope Limits (v1)" for the full list. Short version:
+
+- No multiplayer, no web version, no modding support.
+- No politics, weather, or seasons in v1.
 
 ## 9. Open Questions (remaining)
 
