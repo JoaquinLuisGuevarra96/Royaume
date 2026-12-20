@@ -193,6 +193,14 @@ Each tech costs money and time (research). Unlocks buildings, goods, or bonuses.
 - Performance pass (T-033): HUD labels update only when their text changes; hidden budget and tech panels skip their update work and the tech list updates only when its state changes; counting-house and courthouse counts are cached and refreshed at most every 0.5 s; business timers update in place; passerbys cache their unit direction and grid method checks; the spawner caches node references; the grid building dictionary is read without copying. Headless benchmark: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/perf.gd` runs a fixed town (20 buildings, 40 passerbys, 300 iterations) and prints PERF avg_ms and PERF PASS below 5.0 ms. T-033 result: baseline mean 3.389 ms, after mean 1.909 ms over 3 runs each.
 - Minimap (maybe later).
 
+## 11. Realism Notes
+
+- Use historical prices as base values, scaled for gameplay.
+- Crops and goods follow real production chains.
+- Occupations and roles follow historical town structure.
+- Market and trade rules follow historical practice where fun allows.
+- The game should try to be realistic, but not at the cost of fun, difficulty, or other experience.
+
 ## 12. Developer Tools
 
 Developer-only tools, not shown to the player by default (Phase 12, T-020):
@@ -201,14 +209,6 @@ Developer-only tools, not shown to the player by default (Phase 12, T-020):
 - Dashboard (F2): panel with live money, income, passerbys, and population.
 - God mode (F3): when on, building placement is free (no cost deducted). Grant 1000 money with F4 while god mode is on.
 - Developer state is runtime-only and is not persisted in saves.
-
-## 11. Realism Notes
-
-- Use historical prices as base values, scaled for gameplay.
-- Crops and goods follow real production chains.
-- Occupations and roles follow historical town structure.
-- Market and trade rules follow historical practice where fun allows.
-- The game should try to be realistic, but not at the cost of fun, difficulty, or other experience.
 
 ## 13. Values System (Hexagonal)
 
@@ -283,14 +283,14 @@ Our version of the Black Death. It is a mid/late-game event.
 
 Famine, fire, or a hard winter can use the same event system later: TBD.
 
-## Needs and wants (inn and tavern consumers, v1)
+## 15. Needs and Wants (Inn and Tavern Consumers, v1)
 
 - Needs: food (bread) and drink (ale). A consumer is fully served only when both are in stock.
 - Wants: a better drink (ale) or a better meal.
 - Effect on a visit: with both ale and food in stock the inn or tavern grants its full stock bonus and town happiness rises; with one in stock it grants a partial bonus; with none it grants base income only and town happiness falls.
 - Needs and wants are aggregate in v1; per-consumer tracking is deferred.
 
-## Market (v1)
+## 16. Market (v1)
 
 - Market building (cost 150). Grants a small fee per passerby visit.
 - Internal prices: buy ale 4, buy food 3, sell ale 2, sell food 1 (money per unit).
@@ -299,7 +299,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Buy and sell methods move stock between market and inn and adjust money.
 - Prices are fixed in v1; supply and demand adjustment is deferred.
 
-## Farm (v1)
+## 17. Farm (v1)
 
 - Farm building (cost 70). Key G places a farm.
 - The farm runs on the generic business tick (see below). Every 60 seconds of game time each farm adds 5 grain to the town stock. The agriculture techs raise the amount and shorten the interval.
@@ -308,7 +308,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Farms count as businesses for employment (4 residents per farm).
 - Production chains (v1): farms can sell produce into market food stock (sell_produce) for money; tavern visits grant a small bonus when farm stock is above zero.
 
-## Generic business tick (v1, T-030)
+## 18. Generic Business Tick (v1, T-030)
 
 - BUSINESS_DEFS in main.gd is the one place that defines a business: its inputs, outputs, interval, upkeep and cost. get_business_def() reads it.
 - _process_businesses() is the one production tick. It runs with game time, so a paused game or a missing TimeSystem stops it. Each building with a definition keeps its own timer in `business_timers` (cell -> seconds).
@@ -316,14 +316,14 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - v1 definitions: farm (no input, 5 grain every 60s, no upkeep) and brewery (3 grain to 1 ale every 30s, upkeep 3).
 - A new business is one entry in BUSINESS_DEFS, a cost, a grid look and a build menu row. The tick does not change.
 
-## Brewery (v1, T-030)
+## 19. Brewery (v1, T-030)
 
 - Brewery building (cost 140). No key: place it from the Build menu.
 - Every 30 seconds of game time it turns 3 grain into 1 ale and pays 3 money upkeep.
 - It stops when grain is short, when the ale stock is full, or when money is below the upkeep.
 - Brewery ale feeds the inn and the tavern from the same town stock.
 
-## Courthouse (v1, T-025)
+## 20. Courthouse (v1, T-025)
 
 - Courthouse building (cost 150). Key J places a courthouse.
 - Every 60 seconds of game time each courthouse holds a court session: collects a fine of 6 money and lowers crime by 5.
@@ -331,7 +331,7 @@ Famine, fire, or a hard winter can use the same event system later: TBD.
 - Curfew law: toggle with key U; requires at least one courthouse. While active, each court session lowers crime by an extra 3 per courthouse and lowers happiness by 0.5.
 - Crime, curfew state, and court timer are saved with the game.
 
-## Housing and residents (v1)
+## 21. Housing and Residents (v1)
 
 - Housing building (cost 80). Each house holds 4 residents.
 - Resident count = housing count * 4 (aggregate).
