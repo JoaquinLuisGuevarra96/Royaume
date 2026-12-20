@@ -25,7 +25,10 @@
 - Phase 7 slice: inn upgrade (feat/inn-upgrade). MINOR. Town-wide inn level 1 to 3; upgrade from build menu Actions (costs 100 and 250); +3 money per level on a served visit; +0.5 happiness per level on a fully served visit; level saved and clamped 1 to 3.
 
 ## Next agenda
-- Next session: choose the next item from the Future agenda. Remaining Phase 12 items are audio, performance pass and Windows packaging.
+- Next session: choose the next item from the Future agenda. Remaining Phase 12 items are performance pass and Windows packaging.
+
+## Session log
+- 2026-12-20: audio pass v1 (music and sound effects) — T-032, accepted agenda. MINOR bump, branch feat/audio-pass.
 
 ## Future agenda
 - Inn rework v2: more rooms, lodging capacity, and appeal details for the inn. (Roadmap Phase 7; the level upgrade shipped as T-029.)
