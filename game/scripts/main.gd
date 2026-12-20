@@ -89,6 +89,12 @@ var market_food_stock: int = 0
 var worker_assignments: Dictionary = {}  # Vector2i -> int (assigned workers per business building)
 var tax_timer: float = 0.0
 var court_timer: float = 0.0
+# Performance pass (T-033): cached building counts, refreshed at most every 0.5 s.
+const BUILDING_COUNT_REFRESH := 0.5
+var cached_counting_houses: int = 0
+var cached_courthouses: int = 0
+var _building_count_timer: float = 0.0
+var _building_counts_valid: bool = false
 var crime: float = 0.0
 var curfew_active: bool = false
 var caravan_timer: float = 0.0
@@ -277,6 +283,7 @@ func try_place_building(cell: Vector2i, btype: String = "inn") -> bool:
 	if not god_mode:
 		money -= cost
 		total_expenses += cost
+	_building_counts_valid = false
 	_sync_worker_assignments()
 	play_sfx("build")
 	return true
@@ -454,6 +461,17 @@ func get_market_count() -> int:
 		if str(buildings[cell]) == "market":
 			n += 1
 	return n
+
+func _refresh_building_counts() -> void:
+	cached_counting_houses = 0
+	cached_courthouses = 0
+	var buildings: Dictionary = _get_buildings_ref()
+	for cell in buildings:
+		var bt: String = str(buildings[cell])
+		if bt == "counting_house":
+			cached_counting_houses += 1
+		elif bt == "courthouse":
+			cached_courthouses += 1
 
 func get_courthouse_count() -> int:
 	var g = _get_grid()
@@ -645,13 +663,28 @@ func _business_timers_array() -> Array:
 	return arr
 
 # Generic business tick (T-030): each building reads its definition.
-func _process_businesses(delta: float) -> void:
+# Performance pass (T-033): read the grid building dictionary without copying it.
+func _get_buildings_ref() -> Dictionary:
 	var g = _get_grid()
-	if g == null or not g.has_method("get_buildings"):
+	if g == null:
+		return {}
+	var b = g.get("buildings")
+	if b is Dictionary:
+		return b
+	if g.has_method("get_buildings"):
+		return g.get_buildings()
+	return {}
+
+func _process_businesses(delta: float) -> void:
+	var buildings: Dictionary = _get_buildings_ref()
+	if buildings.is_empty():
 		business_timers.clear()
 		return
-	var buildings: Dictionary = g.get_buildings()
-	var timers: Dictionary = {}
+	# Performance pass (T-033): update timers in place; drop timers for removed buildings.
+	if business_timers.size() > 0:
+		for cell in business_timers.keys():
+			if not buildings.has(cell):
+				business_timers.erase(cell)
 	for cell in buildings:
 		var def: Dictionary = get_business_def(str(buildings[cell]))
 		if def.is_empty():
@@ -664,8 +697,7 @@ func _process_businesses(delta: float) -> void:
 			t -= interval
 			if not _run_business_cycle(def):
 				t = 0.0
-		timers[cell] = t
-	business_timers = timers
+		business_timers[cell] = t
 
 func _run_business_cycle(def: Dictionary) -> bool:
 	var inputs: Dictionary = def.get("inputs", {})
@@ -1026,13 +1058,14 @@ func _process(delta: float) -> void:
 			_run_consumption()
 		# Generic business production (T-030): the farm, the brewery and future businesses.
 		_process_businesses(delta * ts.speed)
+		# Performance pass (T-033): refresh cached building counts at most every 0.5 s.
+		_building_count_timer += delta * ts.speed
+		if not _building_counts_valid or _building_count_timer >= BUILDING_COUNT_REFRESH:
+			_building_count_timer = 0.0
+			_building_counts_valid = true
+			_refresh_building_counts()
 		# Tax collection from counting houses (independent timer).
-		var _ch_count: int = 0
-		var g3 = _get_grid()
-		if g3 != null and g3.has_method("get_buildings"):
-			for cell in g3.get_buildings():
-				if str(g3.get_buildings()[cell]) == "counting_house":
-					_ch_count += 1
+		var _ch_count: int = cached_counting_houses
 		if _ch_count > 0:
 			tax_timer += delta * ts.speed
 			if tax_timer >= TAX_INTERVAL:
@@ -1040,7 +1073,7 @@ func _process(delta: float) -> void:
 				money += COUNTING_HOUSE_INCOME * _ch_count
 				total_income += COUNTING_HOUSE_INCOME * _ch_count
 		# Courthouse sessions: fines and crime reduction (T-025).
-		var _court_count: int = get_courthouse_count()
+		var _court_count: int = cached_courthouses
 		if _court_count > 0:
 			court_timer += delta * ts.speed
 			if court_timer >= COURT_INTERVAL:
