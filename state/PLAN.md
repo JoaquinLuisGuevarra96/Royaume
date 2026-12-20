@@ -1,7 +1,18 @@
 # Plan
 
 ## Goal
-Current: resident movement as entities v1 (T-037, Phase 6 depth). Shipped: T-036 values system v1, T-035 needs/wants depth v1, T-034 per-resident tracking v1, T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+Current: residency v2 via town hall v1 (T-038, Phase 6/7 depth). Shipped: T-037 resident movement as entities v1, T-036 values system v1, T-035 needs/wants depth v1, T-034 per-resident tracking v1, T-033 performance pass v1, T-032 audio pass v1, T-031 build-menu UI pass v1, T-030 town interconnection model v1.
+
+## Agenda (step [0], accepted 2026-12-20T14:00:00Z)
+- Ready tasks: T-038 residency v2 via town hall v1 (controlled, development, depends T-037). Not yet in TASKS.md; will be added at [1].
+- Blocked tasks: none.
+- Deferred tasks: Windows packaging (later version, when playable/satisfying); inn rework v2; production chains and economy note; environmental events; seasons; politics; content buildings; perf in CI; audio volume; remaining Phase 6 depth (demographics, alignment, virtues, expectations, per-resident values).
+- Open decisions: final v1 building list; Great Sickness trigger (future).
+- Open proposals fitting the session: 'Make the game playable' (partial); residency v2; inn rework v2; production chains/economy note; perf in CI; audio volume.
+- Accepted option: T-038 residency v2 via town hall v1. MINOR bump. Branch feat/residency-v2. Add town hall building (TOWN_HALL_COST 200) handling residency applications via apply_for_residency; v1 inn-visit path remains.
+- This session will NOT do: pathfinding, per-resident economy effects, economy/price changes, new goods, art/audio beyond fallback, packaging, content buildings.
+- Predicted semver bump: MINOR (feat). Branch: feat/residency-v2. Hold: none.
+- Review mode: same-context (review: "same-context", fresh_context: false).
 
 ## Agenda (step [0], accepted 2026-12-20T13:00:00Z)
 - Ready tasks: T-037 resident movement as entities v1 (controlled, development, depends T-036). Not yet in TASKS.md; will be added at [1].
