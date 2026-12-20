@@ -4,11 +4,11 @@
 
 - Version: 0.3.0 (release-please pending).
 - Smoke test: PASS. Perf benchmark: about 1.35 ms (1 run).
+- Playability: below the Director's standard. Windows packaging is parked far away until the game is playable.
 - Repository cleanup in progress: removed `wiki/`, `state/`, `.githooks/`; fixed `.gitignore`; revised README.
 
 ## Next Agenda
 
-- Windows packaging (remaining Phase 12 item).
 - Agent performance observation: evaluate on 2027-01-20 (see research/agent-performance.md).
 
 ## Future Agenda
@@ -16,6 +16,7 @@
 - Inn rework v2: more rooms, lodging capacity, appeal.
 - Per-resident tracking and demographics depth.
 - Environmental events (Phase 14, future distant version).
+- Windows packaging (T-040): parked far away. Do not start until the Director says the game is playable. No timeline.
 
 ## Open Decisions
 
