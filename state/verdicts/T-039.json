@@ -1,0 +1,20 @@
+{
+  "task_id": "T-039",
+  "contract_version": 1,
+  "gate": {
+    "rerun": true,
+    "commands": [
+      "grep -q 'func add_resident' game/scripts/main.gd",
+      "grep -qw 'get_demographics' game/scripts/main.gd",
+      "grep -q 'take_good(\"grain\", 1)' game/scripts/main.gd",
+      "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd",
+      "grep -q 'Population depth v2' docs/SYSTEMS.md"
+    ],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "All ACs pass. Smoke SMOKE PASS, exit 0. Per-resident age (child/adult/elder), get_demographics, tavern farm bonus costed (consumes 1 grain), docs. Aggregate economy unchanged."
+}

@@ -341,3 +341,7 @@ Out: external audio asset files, volume sliders, dynamic music, audio settings s
 - Open tasks: none. Blockers: none.
 - Deferred to next session: Windows packaging (until playable/satisfying), inn rework v2, production chains/economy note, environmental events, seasons, politics, content buildings, perf in CI, audio volume, remaining Phase 6 depth (demographics, alignment, virtues, expectations, per-resident values).
 - Next: choose the next item from the deferred list.
+
+## Carry-forward (written at session close)
+- T-039 accepted: population depth v2 (demographics): per-resident age (child/adult/elder), add_resident accepts age, get_demographics counts, save/load (old saves default adult). Economy balance: tavern farm bonus now consumes 1 grain. Smoke PASS.
+- Next: content buildings (next session); inn rework v2; alignment/virtues/expectations/per-resident values; Windows packaging (later).
