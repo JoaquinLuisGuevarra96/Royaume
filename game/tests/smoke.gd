@@ -216,6 +216,27 @@ func _init():
 		if not (instance.get_resident_needs() is Dictionary):
 			failures.append("get_resident_needs did not return a Dictionary")
 
+	# Behavior: population depth v2 demographics (T-039).
+	if instance.has_method("get_demographics") and instance.has_method("add_resident"):
+		var dg0: Dictionary = instance.get_demographics()
+		var adults0: int = int(dg0.get("adults", 0))
+		instance.add_resident("test", "child")
+		instance.add_resident("test", "elder")
+		var dg1: Dictionary = instance.get_demographics()
+		if int(dg1.get("children", 0)) < 1 or int(dg1.get("elders", 0)) < 1:
+			failures.append("get_demographics did not count new residents")
+		# persistence of age
+		if instance.save_game():
+			instance.residents = []
+			if instance.load_game():
+				var dg2: Dictionary = instance.get_demographics()
+				if int(dg2.get("children", 0)) < 1 or int(dg2.get("elders", 0)) < 1:
+					failures.append("demographics did not persist across save/load")
+			else:
+				failures.append("load_game failed for demographics check")
+		else:
+			failures.append("save_game failed for demographics check")
+
 	# Behavior: resident entities (T-037).
 	if instance.has_method("get_resident_entity_count") and instance.has_method("spawn_resident_entity"):
 		var rec0: int = instance.get_resident_entity_count()
@@ -1120,6 +1141,8 @@ func _init():
 			var expected_tavern: int = instance.get_tavern_income() + instance.TAVERN_FARM_BONUS
 			if instance.money != tm_before + expected_tavern:
 				failures.append("tavern farm bonus wrong")
+			if instance.get_good_stock("grain") != 4:
+				failures.append("tavern farm bonus did not consume 1 grain")
 		grid.remove_building(tcell)
 		instance.town_goods["grain"] = 0
 
