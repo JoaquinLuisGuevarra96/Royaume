@@ -1,0 +1,19 @@
+{
+  "task_id": "T-038",
+  "contract_version": 1,
+  "gate": {
+    "rerun": true,
+    "commands": [
+      "grep -qw \"TOWN_HALL_COST\" game/scripts/main.gd && grep -qw \"has_town_hall\" game/scripts/main.gd && grep -qw \"apply_for_residency\" game/scripts/main.gd",
+      "grep -qw \"is_town_hall_at\" game/scripts/grid_map.gd",
+      "\"/c/Program Files/Godot/Godot_v4.8-stable_win64_console.exe\" --headless --path game --script res://tests/smoke.gd",
+      "grep -q \"Residency v2\" docs/SYSTEMS.md"
+    ],
+    "result": "pass"
+  },
+  "review": "same-context",
+  "adjudications": [],
+  "status": "accepted",
+  "next_step": 8,
+  "notes": "All ACs pass. Smoke SMOKE PASS, exit 0. Town hall building, has_town_hall and apply_for_residency, UI entry, smoke checks and docs. v1 inn-visit path unchanged."
+}

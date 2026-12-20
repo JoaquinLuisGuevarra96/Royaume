@@ -325,3 +325,9 @@ Out: external audio asset files, volume sliders, dynamic music, audio settings s
 - Open tasks: none. Blockers: none.
 - Deferred to next session: T-038 residency v2 via town hall, Windows packaging (until playable/satisfying), inn rework v2, production chains/economy note, environmental events, seasons, politics, content buildings, perf in CI, audio volume, remaining Phase 6 depth (demographics, alignment, virtues, expectations, per-resident values).
 - Next: T-038 residency v2 via town hall or another deferred item.
+
+## Carry-forward (written at session close)
+- T-038 accepted: residency v2 via town hall v1. Town hall building (TOWN_HALL_COST 200), is_town_hall_at, has_town_hall, apply_for_residency. UI build menu entry. Smoke PASS.
+- Open tasks: none. Blockers: none.
+- Deferred to next session: Windows packaging (until playable/satisfying), inn rework v2, production chains/economy note, environmental events, seasons, politics, content buildings, perf in CI, audio volume, remaining Phase 6 depth (demographics, alignment, virtues, expectations, per-resident values).
+- Next: choose the next item from the deferred list.
