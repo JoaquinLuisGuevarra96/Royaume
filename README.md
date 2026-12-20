@@ -1,21 +1,59 @@
-# royaume
+# Royaume
+
+![Engine](https://img.shields.io/badge/engine-Godot%204.8-blue)
+![Platform](https://img.shields.io/badge/platform-Windows%20desktop-lightgrey)
+![Players](https://img.shields.io/badge/players-single--player-green)
+![Version](https://img.shields.io/badge/version-0.1.0-orange)
 
 Medieval town management simulation game (codename: royaume).
 
-- Engine: Godot 4
-- Platform: Windows desktop
-- Perspective: 2.5D
-- Single player
+You are the town leader. You found the town from scratch on empty land next to a main road. You place buildings, attract passerbys and residents, produce and trade goods, earn income, and research technology. The town grows from a single inn into a living medieval settlement.
+
+## Features
+
+- 2.5D presentation with pan, zoom, and camera rotation (Q/E).
+- Core loop: place buildings, attract passerbys, earn income, research technology.
+- Economy: internal prices, town stock, external trade with caravans and market days.
+- Population: passerbys and residents with housing, employment, consumption, and happiness.
+- Technology tree: 20 techs across agriculture, construction, industry, trade, and social.
+- Developer tools: debug overlay (F1), dashboard (F2), god mode (F3/F4).
+- Save and load: multiple local save slots with autosave.
 
 ## Folders
 
-- docs/: requirements, systems, roadmap.
-- game/: Godot 4.8 project. Open game/project.godot in the Godot editor.
-- research/: benchmark, inspiration, and historical research.
-- wiki/: design notes and references.
+- `docs/`: requirements, systems, roadmap, and orchestration.
+- `game/`: Godot 4.8 project. Open `game/project.godot` in the Godot editor.
+- `research/`: benchmark, inspiration, and historical research.
 
-## Planning Docs
+## Getting Started
 
-- docs/REQUIREMENTS.md
-- docs/SYSTEMS.md
-- docs/ROADMAP.md
+1. Install Godot 4.8 (stable).
+2. Open `game/project.godot` in the Godot editor.
+3. Press Play, or run headless:
+
+   ```
+   "C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game res://scenes/main.tscn
+   ```
+
+## Verification
+
+- Smoke test: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/smoke.gd` (prints `SMOKE PASS`).
+- Performance benchmark: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --script res://tests/perf.gd` (prints `PERF PASS`).
+
+## Controls
+
+- Mouse: place buildings, pan the camera.
+- B: budget view.
+- T: tech tree.
+- K: toggle sound.
+- F1: debug overlay. F2: dashboard. F3: god mode. F4: grant money (god mode).
+
+## Documentation
+
+- `docs/REQUIREMENTS.md`
+- `docs/SYSTEMS.md`
+- `docs/ROADMAP.md`
+
+## License
+
+Not specified yet.

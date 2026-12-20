@@ -4,9 +4,9 @@ Medieval town management simulation game (codename: royaume).
 
 ## Commands
 - Open project: open `game/project.godot` in the Godot 4 editor.
-- Run empty scene (headless): `"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game res://scenes/main.tscn`
-- Import project (headless): `"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --import`
-- Version check: `"C:/Users/joaqu/Godot/Godot_v4.8-stable_win64_console.exe" --version`
+- Run empty scene (headless): `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game res://scenes/main.tscn`
+- Import project (headless): `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --headless --path game --import`
+- Version check: `"C:/Program Files/Godot/Godot_v4.8-stable_win64_console.exe" --version`
 
 ## Versioning
 - This project follows Semantic Versioning (https://semver.org/): MAJOR.MINOR.PATCH.
@@ -38,4 +38,4 @@ Medieval town management simulation game (codename: royaume).
 - Planning docs: docs/REQUIREMENTS.md, docs/SYSTEMS.md, docs/ROADMAP.md, docs/ORCHESTRATION.md
 - Research: research/*.md
 - Game: game/**
-- State: state/**, TODO.md, PLAN.md (via state/PLAN.md)
+- State: TODO.md (state/ removed for a clean agent start)
