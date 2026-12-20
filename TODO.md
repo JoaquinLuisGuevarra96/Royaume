@@ -28,7 +28,7 @@
 - Next session: choose the next item from the Future agenda. Remaining Phase 12 items are performance pass and Windows packaging.
 
 ## Session log
-- 2026-12-20: audio pass v1 (music and sound effects) — T-032, accepted agenda. MINOR bump, branch feat/audio-pass.
+- 2026-12-20: audio pass v1 (music and sound effects) — T-032, accepted. MINOR bump, branch feat/audio-pass. Smoke PASS.
 
 ## Future agenda
 - Inn rework v2: more rooms, lodging capacity, and appeal details for the inn. (Roadmap Phase 7; the level upgrade shipped as T-029.)
@@ -93,3 +93,5 @@
 - T-029 (inn upgrade v1) accepted: town-wide inn level 1 to 3 from the build menu Actions section; costs 100 and 250; +3 money per level on a served visit; +0.5 happiness per level on a fully served visit; base income stays 10 or 15 with hospitality; level saved, default 1, clamped to 1 to 3; smoke PASS. Low finding F-011 noted (menu height).
 - Retro: worked - the level bonus slotted into the existing served and unserved branches of the visit handler; friction - the first smoke run expected 26 money for a fully served visit at level 3 and got 21, because the base visit is 10, not 15; the test, not the code, was wrong; proposal - none.
 - F-011 fixed in a follow-up session (fix/build-menu-scroll): the build menu rows ran past the panel and covered the tutorial hint. The rows now scroll inside the panel, the panel is 214 px wide, and the hint sits to the right of the panel. Seen on screen at 1280x720.
+- T-032 (audio pass v1) accepted: named code-generated sound effects (build, upgrade, denied, income, restock, research); looping code-generated background music on its own player; K toggles both; smoke PASS. Low finding F-012: audio not heard on speakers in headless checks.
+- Retro: worked - the existing play_sfx and toggle_audio hooks let the audio pass stay small; friction - audio could only be checked headlessly (streams and playback state), not heard; proposal - none.

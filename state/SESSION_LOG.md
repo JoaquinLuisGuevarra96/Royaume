@@ -150,3 +150,6 @@
 | 146 | 2026-12-19T19:00:00Z | - | [8] | SESSION_CLOSED | CONSENSUS. Terminal state: Complete (pending merge). Carry-forward written. |
 | 147 | 2026-12-20T09:00:00Z | - | [0] | AGENDA_ACCEPTED | Option A: audio pass v1 (music and sound effects). MINOR bump. Branch feat/audio-pass. T-032 new controlled development task. |
 | 148 | 2026-12-20T09:10:00Z | T-032 | [2] | CO_SIGNED | Director co-signed contract T-032 v1 (digest sha256:ba0b535df2413df8497e86eccd3c72bb2c77616c9869cdcb805f146173bc9a33). Status set to active. |
+| 149 | 2026-12-20T09:20:00Z | T-032 | [4] | TEST_PASS | All 8 ACs pass; smoke SMOKE PASS exit 0. |
+| 150 | 2026-12-20T09:20:00Z | T-032 | [6] | VERDICT_ACCEPTED | status=accepted, review=same-context, next_step=8. Low finding F-012 noted (audio not heard on speakers). |
+| 151 | 2026-12-20T09:25:00Z | T-032 | [8] | FINALIZE | Task accepted. Audio pass v1: named SFX (build, upgrade, denied, income, restock, research), looping code-generated music on its own player, K mutes both, smoke checks, docs. Smoke PASS. Retro: worked - reusing the existing play_sfx/toggle_audio hooks kept the diff small; friction - the audio could only be checked headlessly, not heard; proposal - none. |

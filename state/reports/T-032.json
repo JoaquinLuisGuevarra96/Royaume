@@ -1,0 +1,27 @@
+{
+  "task_id": "T-032",
+  "contract_version": 1,
+  "contract_digest": "sha256:ba0b535df2413df8497e86eccd3c72bb2c77616c9869cdcb805f146173bc9a33",
+  "builder": {"agent": "builder-session", "fresh_context": false},
+  "artifacts_changed": [
+    {"path": "game/scripts/main.gd", "digest": "sha256:b328b25f0dd6b57df1e02e7c23fabb727db840282221c927a7b2f5c2cf896c62", "lines": "+62/-3"},
+    {"path": "game/tests/smoke.gd", "digest": "sha256:cadd1b7db48562667c22d1bf2e38dd7cc7ba6d9d89635a2e28f2f36e68b30c43", "lines": "+45/-0"},
+    {"path": "docs/SYSTEMS.md", "digest": "sha256:2d26e824d6d728a61a765f9e723bfe6d53d735049065d587adb9468d98e4d12f", "lines": "+1/-1"},
+    {"path": "docs/ROADMAP.md", "digest": "sha256:af4878cd8bcb6c38c4638779296abd91ac44fe7b283142845c66e6949497022a", "lines": "+1/-1"}
+  ],
+  "criteria_results": [
+    {"id": "AC-1", "status": "pass", "evidence": "grep SFX_TONES names build/upgrade/denied/income/restock/research and func play_sfx in main.gd: exit 0"},
+    {"id": "AC-2", "status": "pass", "evidence": "grep music_player, loop_mode, func _make_music in main.gd: exit 0"},
+    {"id": "AC-3", "status": "pass", "evidence": "grep count music_player >= 4, func toggle_audio, audio_enabled: exit 0"},
+    {"id": "AC-4", "status": "pass", "evidence": "play_sfx call count >= 4 and denied, income, upgrade calls present: exit 0"},
+    {"id": "AC-5", "status": "pass", "evidence": "smoke.gd greps music_player, audio_enabled, play_sfx: exit 0"},
+    {"id": "AC-6", "status": "pass", "evidence": "headless smoke: SMOKE PASS, exit 0"},
+    {"id": "AC-7", "status": "pass", "evidence": "SYSTEMS.md sound effects, background music, toggle with K: exit 0"},
+    {"id": "AC-8", "status": "pass", "evidence": "ROADMAP.md audio pass, performance pass, Windows packaging: exit 0"}
+  ],
+  "deviations": ["audio_player keeps its name and play_sfx signature; new music_player is added beside it"],
+  "gaps": ["audio was not listened to on speakers; headless checks confirm streams and playback state only"],
+  "risks": ["generated tones are simple sine beeps; no external audio assets"],
+  "stop_condition_hit": null,
+  "confidence": "high"
+}
